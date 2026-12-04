@@ -5,7 +5,8 @@ Exact dates are stated only where verified; historical stages use approximate pe
 
 ---
 
-## [Unreleased] – 2026-12-04 (Final Wokwi Archive, Board Images, Excel BOM, MuJoCo 3D Sim & Chronological Docs)
+## [Unreleased] – 2026-12-04 (Portfolio Polish, MuJoCo Demo GIF & Chronological Docs)
+- Rendered and embedded an animated MuJoCo 3D pick-and-score demo GIF (`simulation/mujoco-crane-sim/demo.gif`) at the top of `README.md`, along with status/role badges and an Engineering Highlights (PDCA & trade-offs) summary for portfolio presentation.
 - Archived chronological original project documents (`2026-10-11` to `2026-11-03`: mechanical design plans, engineering posters, design/control reports, Tinkercad 7-segment prototype, KR/JP control flowcharts, and Plan A JP technical review) into `docs/archive/` (and archived `Tinkercad_7seg_timer_score.ino` in `firmware/archived/`).
 - Updated `docs/development-history/timeline.md` with exact dates and checked off recovered source documents in `OPEN_ISSUES.md`.
 - Added 3D robotics physics simulation (`simulation/mujoco-crane-sim/`): MuJoCo Studio `SimPlugin`/`ViewerPlugin`, Blender CAD mesh generator (`build_crane_meshes.py`), 20 `.obj` meshes, and 4-panel physics render (`preview.png`).

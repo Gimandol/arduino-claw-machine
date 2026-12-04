@@ -1,9 +1,28 @@
 # Doshisha University – Arduino Claw Machine Project
 # 도시샤대학 기계시스템공학과 아두이노 인형뽑기 프로젝트 / 同志社大学 機械システム工学科 Arduinoクレーンゲーム製作プロジェクト
 
-> **Permanent Engineering Archive & Knowledge Base**
+![Status](https://img.shields.io/badge/Status-In%20Progress%20(Fabrication)-blue)
+![Controller](https://img.shields.io/badge/Controller-Arduino%20Uno%20R3-00979D)
+![Simulation](https://img.shields.io/badge/Simulation-Wokwi%20%7C%20MuJoCo%203D-orange)
+![Role](https://img.shields.io/badge/My%20Role-Control%20%26%20Embedded%20Lead%20(4--Member%20Team)-green)
+
+> **Mechatronics Engineering Portfolio & Permanent Archive**
 > Mechanical Systems Engineering (機械システム工学科), Doshisha University
 > Course Project: Mechanical Manufacturing & Mechatronics Integration
+
+<p align="center">
+  <img src="simulation/mujoco-crane-sim/demo.gif" alt="MuJoCo 3D Crane Game Simulation Demo" width="72%">
+</p>
+
+---
+
+## My Role & Engineering Highlights / 담당 역할 및 핵심 엔지니어링 성과 / 担当領域と技術ハイライト
+
+- **Team Structure & Role / 담당 역할 / 担当領域:** 4인 팀 중 **제어·회로·펌웨어·시뮬레이션 총괄 담당** (4名チームにて **制御・回路・ファームウェア・シミュレーション全般** を担当；기구 도면/CAD는 별도 팀원 담당)
+- **Architecture Trade-off & Redesign (PDCA):** 초기 2보드 UART 연동 구상(`Demo-1`) → 연동 신뢰성 한계 판단 후 독립 입출력 보드 분리 검토 → 제작 여건과 핀 제약을 고려해 **단일 Arduino Uno R3로 통합 및 각 축 리미트 스위치 제거**로 아키텍처 단순화 ([DR-001 / DR-002](docs/development-history/design-decisions.md))
+- **Firmware Reliability Improvements:** 비동기 `millis()` 상태 머신 구현, 릴리즈 시퀀스(`RELEASE_DOWN`/`RELEASE_UP`) 중 득점 누락 버그 발견·수정, 시작 시 오검출 방지용 센서 Arming(`scoreSensorsArmed`) 도입 ([claw_machine.ino](firmware/current/claw_machine.ino))
+- **Hardware Safety & Procurement Readiness:** 솔레노이드 연속 통전(`GRABBED`) 발열 리스크, 역기전력 플라이백 다이오드, L298N 전압 강하·방열 및 외부 전원 분리 기준을 사전 설계하고 한·일 실물 BOM 및 일본어 제출본 구축 ([BOM-notes.md](docs/bom/BOM-notes.md))
+- **End-to-End Verification Before Fabrication:** Wokwi 4단계 회로 시뮬레이션 + MuJoCo/Blender CAD 3D 물리 시뮬레이션으로 실물 조립 전 제어 로직과 파지·득점·회수 메커니즘 사전 검증 ([simulation/mujoco-crane-sim/](simulation/mujoco-crane-sim/))
 
 ---
 

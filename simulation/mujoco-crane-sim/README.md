@@ -1,5 +1,7 @@
 # 3D Physics & Robotics Simulation (MuJoCo Studio + Blender CAD) / 3D 물리 로보틱스 시뮬레이션 / 3D物理ロボティクスシミュレーション
 
+![MuJoCo 3D Crane Game Demo](demo.gif)
+
 ![MuJoCo 3D Crane Game Simulation Preview](preview.png)
 
 ## Overview / 개요 / 概要

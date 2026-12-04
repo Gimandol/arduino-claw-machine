@@ -4,6 +4,7 @@
 
 - **Project Name:** Arduino-Controlled Claw Machine (인형뽑기 / クレーンゲーム)
 - **Institution:** Doshisha University (도시샤대학 / 同志社大学)
+- **Team & Role:** 4-member student engineering team — Repository author served as **Control, Circuit, Firmware & Simulation Lead** (4인 팀 중 제어·회로·펌웨어·시뮬레이션 총괄 담당 / 4名チームにて制御・回路・ファームウェア・シミュレーションを担当)
 - **Department:** Mechanical Systems Engineering (기계시스템공학과 / 機械システム工学科)
 - **Course Context:** Mechanical Manufacturing & Mechatronics Engineering Assignment
 
