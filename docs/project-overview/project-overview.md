@@ -3,7 +3,7 @@
 ## 1. Basic Information / 기본 정보 / 基本情報
 
 - **Project Name:** Arduino-Controlled Claw Machine (인형뽑기 / クレーンゲーム)
-- **Institution:** Doshisha University (동지사대학 / 同志社大学)
+- **Institution:** Doshisha University (도시샤대학 / 同志社大学)
 - **Department:** Mechanical Systems Engineering (기계시스템공학과 / 機械システム工学科)
 - **Course Context:** Mechanical Manufacturing & Mechatronics Engineering Assignment
 

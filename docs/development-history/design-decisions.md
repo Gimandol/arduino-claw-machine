@@ -5,16 +5,16 @@
 ## DR-001: Arduino Controller Architecture (Two Boards → One Board)
 
 - **Topic:** Arduino controller architecture / 아두이노 보드 구성 / Arduinoボード構成
-- **Initial situation:** Initially designed as two interconnected Arduino Uno R3 boards ("Crane game Demo-1", Wokwi `480097044793910273`) with full X/Y/Z limit switches. After judging that inter-board linking/synchronization would be difficult to operate reliably in practice, the team next considered splitting input and output onto two independently coded and operated boards (Wokwi `480317243630920705`).
+- **Initial situation:** Initially designed as two interconnected Arduino Uno R3 boards ("Crane game Demo-1", Wokwi `480097044793910273`) with full X/Y/Z limit switches. After judging that inter-board linking/synchronization would be difficult to operate reliably in practice, the team next considered splitting input and output onto two independently coded and operated boards (Input: `480317286008085505`, Output: `480317243630920705`).
 - **Alternatives:**
   1. Two Uno R3 boards linked via UART (Stage 1: Wokwi `480097044793910273`).
-  2. Two Uno R3 boards split into independent input and output roles without tight linking (Stage 2: Wokwi `480317243630920705`).
+  2. Two Uno R3 boards split into independent input and output roles (Stage 2: Input `480317286008085505` + Output `480317243630920705`).
   3. One Uno R3 board with a streamlined pin allocation and no axis limit switches (Stage 3: Wokwi `480946866927629313`).
 - **Decision:** Move to a single Arduino Uno R3 (`D0/D1` reserved for USB Serial), finalized in Wokwi project `480946866927629313`.
 - **Reason:** Realistic fabrication and assembly constraints favored a single-board architecture; eliminates inter-board UART synchronization bugs, simplifies wiring, and reduces hardware cost/complexity.
 - **Consequences:** All I/O must fit within Uno R3 pins (`A3` remains spare); **all axis end-stop limit switches (X, Y, and Z) were intentionally removed** to fit the single-board pin budget.
 - **Status:** Finalized control/simulation architecture (pending physical integration verification).
-- **Related files:** `docs/electronics/arduino-pin-map.md`, `simulation/wokwi-input-test/`, `simulation/wokwi-output-test/`, `simulation/wokwi-current/`
+- **Related files:** `docs/electronics/arduino-pin-map.md`, `simulation/wokwi-demo1/`, `simulation/wokwi-input-test/`, `simulation/wokwi-output-test/`, `simulation/wokwi-current/`
 
 ---
 

@@ -6,8 +6,10 @@ Exact dates are stated only where verified; historical stages use approximate pe
 ---
 
 ## [Unreleased] – 2026-12-04 (Final Wokwi Archive & Stage Board Images)
+- Archived official Stage 2 input-side Wokwi project (`480317286008085505`) in `simulation/wokwi-input-test/` and moved Stage 1 (`480097044793910273`, Demo-1) into `simulation/wokwi-demo1/`.
 - Archived official final single-Arduino Wokwi project (`480946866927629313`) files (`diagram.json`, `sketch.ino`, `libraries.txt`, `l298n.chip.*`) in `simulation/wokwi-current/`.
-- Captured and embedded Wokwi circuit board screenshots (`board.png`) for all 3 architecture stages (`wokwi-input-test`, `wokwi-output-test`, `wokwi-current`) in `README.md` and each simulation README.
+- Captured and embedded Wokwi circuit board screenshots (`board.png`) for all 4 boards (`wokwi-demo1`, `wokwi-input-test`, `wokwi-output-test`, `wokwi-current`) in `README.md` and each simulation README.
+- Updated Korean university spelling across repository documentation to `도시샤대학` (Doshisha University).
 - Updated `firmware/current/claw_machine.ino` directly from the official Wokwi `480946866927629313` sketch, adding scoring detection during `RELEASE_DOWN`/`RELEASE_UP` and startup sensor arming (`scoreSensorsArmed`).
 - Documented the exact 3-stage board evolution (two-board linked demo → independent input/output board split → single Arduino Uno R3 without axis limit switches) in `README.md` and `docs/development-history/design-decisions.md`.
 

@@ -1,5 +1,5 @@
 # Doshisha University – Arduino Claw Machine Project
-# 동지사대학 기계시스템공학과 아두이노 인형뽑기 프로젝트 / 同志社大学 機械システム工学科 Arduinoクレーンゲーム製作プロジェクト
+# 도시샤대학 기계시스템공학과 아두이노 인형뽑기 프로젝트 / 同志社大学 機械システム工学科 Arduinoクレーンゲーム製作プロジェクト
 
 > **Permanent Engineering Archive & Knowledge Base**
 > Mechanical Systems Engineering (機械システム工学科), Doshisha University
@@ -9,7 +9,7 @@
 
 ## 1. Project Overview / 프로젝트 개요 / プロジェクト概要
 
-**KR:** 본 저장소는 동지사대학 기계시스템공학과 기계설계제작 과제로 진행 중인 **아두이노 기반 물리적 인형뽑기(크레인 게임) 제작 프로젝트**의 공식 엔지니어링 아카이브입니다. 초기 기계 설계 구상, 2보드 UART 프로토타입, Wokwi 시뮬레이션, 단일 보드 전환, 센서·솔레노이드 제어 로직 개정, BOM 및 검증 계획까지 전 개발 이력을 보존합니다.
+**KR:** 본 저장소는 도시샤대학 기계시스템공학과 기계설계제작 과제로 진행 중인 **아두이노 기반 물리적 인형뽑기(크레인 게임) 제작 프로젝트**의 공식 엔지니어링 아카이브입니다. 초기 기계 설계 구상, 2보드 UART 프로토타입, Wokwi 시뮬레이션, 단일 보드 전환, 센서·솔레노이드 제어 로직 개정, BOM 및 검증 계획까지 전 개발 이력을 보존합니다.
 
 **JP:** 本リポジトリは、同志社大学 機械システム工学科の機械設計製作課題として進めている **Arduino制御の物理クレーンゲーム製作プロジェクト** の公式エンジニアリングアーカイブです。初期機械構想、2ボードUART試作、Wokwiシミュレーション、シングルボード化、センサ・ソレノイド制御ロジック改訂、BOMおよび検証計画まで、全開発履歴を体系的に記録・保存します。
 
@@ -109,14 +109,18 @@ stateDiagram-v2
 | Stage / 단계 | Wokwi Project | Architecture & Rationale / 구성 및 배경 |
 |---|---|---|
 | **Stage 1 (Demo-1)** | [480097044793910273](https://wokwi.com/projects/480097044793910273) | 초기 2보드 연동 구상 (X/Y/Z 리미트 스위치 포함, 두 Arduino Uno 간 UART 연동) |
-| **Stage 2 (Split Test)** | [480317243630920705](https://wokwi.com/projects/480317243630920705) | 두 보드 연동의 현실적 어려움을 판단해 입력/출력 보드를 독립 코딩·작동으로 분리 검토 (출력 보드 독립 테스트) |
+| **Stage 2 (Input Board)** | [480317286008085505](https://wokwi.com/projects/480317286008085505) | 두 보드 연동의 현실적 어려움을 판단해 입력/출력 보드를 독립 코딩·작동으로 분리 검토 — **입력 측 보드** (조이스틱, 버튼, 센서 3개, X/Y 리미트 스위치) |
+| **Stage 2 (Output Board)** | [480317243630920705](https://wokwi.com/projects/480317243630920705) | 입력/출력 분리 검토 — **출력 측 보드** (모터 LED 6개, 릴레이/솔레노이드, 부저, LCD, Z 리미트 스위치) |
 | **Stage 3 (Final)** | [480946866927629313](https://wokwi.com/projects/480946866927629313) | 현실적 제작 여건상 **단일 Arduino Uno R3**로 통합하고, 핀 제약 해결을 위해 **각 축 끝 리미트 스위치 제거** |
 
 ### Stage 1: Initial Two-Board Linked Demo (`480097044793910273`)
-![Stage 1 Board](simulation/wokwi-input-test/board.png)
+![Stage 1 Demo-1 Board](simulation/wokwi-demo1/board.png)
 
-### Stage 2: Independent Output-Side Board Split (`480317243630920705`)
-![Stage 2 Board](simulation/wokwi-output-test/board.png)
+### Stage 2 (Input): Independent Input-Side Board (`480317286008085505`)
+![Stage 2 Input Board](simulation/wokwi-input-test/board.png)
+
+### Stage 2 (Output): Independent Output-Side Board (`480317243630920705`)
+![Stage 2 Output Board](simulation/wokwi-output-test/board.png)
 
 ### Stage 3 (Final): Single Arduino Uno R3 Without Limit Switches (`480946866927629313`)
 ![Stage 3 Final Board](simulation/wokwi-current/board.png)
@@ -139,9 +143,10 @@ stateDiagram-v2
 ## 6. Key Links & Repository Navigation / 주요 링크 / 主要リンク
 
 - **Wokwi Simulations:**
-  - Stage 1 – Initial two-board demo (Project A, archived): https://wokwi.com/projects/480097044793910273 → [simulation/wokwi-input-test/](simulation/wokwi-input-test/)
-  - Stage 2 – Independent output-side test (Project B, archived): https://wokwi.com/projects/480317243630920705 → [simulation/wokwi-output-test/](simulation/wokwi-output-test/)
-  - **Stage 3 – Final single-Arduino build (Current):** https://wokwi.com/projects/480946866927629313 → [simulation/wokwi-current/](simulation/wokwi-current/)
+  - Stage 1 – Initial two-board demo (`Demo-1`, archived): https://wokwi.com/projects/480097044793910273 → [simulation/wokwi-demo1/](simulation/wokwi-demo1/)
+  - Stage 2 – Independent input-side board (`input`, archived): https://wokwi.com/projects/480317286008085505 → [simulation/wokwi-input-test/](simulation/wokwi-input-test/)
+  - Stage 2 – Independent output-side board (archived): https://wokwi.com/projects/480317243630920705 → [simulation/wokwi-output-test/](simulation/wokwi-output-test/)
+  - **Stage 3 – Final single-Arduino build (`Final one`, Current):** https://wokwi.com/projects/480946866927629313 → [simulation/wokwi-current/](simulation/wokwi-current/)
 - **Firmware:**
   - Final single-board firmware (derived from Wokwi `480946866927629313` with release-phase scoring & sensor-arming fixes): [firmware/current/claw_machine.ino](firmware/current/claw_machine.ino)
   - Untouched Wokwi final snapshot: [simulation/wokwi-current/sketch.ino](simulation/wokwi-current/sketch.ino)
