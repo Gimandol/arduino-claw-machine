@@ -1,0 +1,21 @@
+# Safety Checklist & Engineering Limitations / 안전 체크리스트 및 공학적 한계 / 安全チェックリストと制約
+
+> **IMPORTANT:** This machine does **NOT** have a certified hardware emergency-stop (E-stop) circuit in the current design. Always keep the main external power switch/plug immediately accessible during testing.
+
+## Pre-Power-On Electrical Safety Checklist / 통전 전 전기 안전 체크리스트 / 通電前電気安全チェック
+- [ ] Arduino 5V is **NOT** connected to motor power or solenoid coil power.
+- [ ] External motor power supply voltage & current capacity verified against actual DC motor specs.
+- [ ] External solenoid power supply voltage & current capacity verified against actual solenoid specs.
+- [ ] Common ground verified between Arduino and L298N logic ground.
+- [ ] L298N current and thermal limits compared against motor startup/stall currents.
+- [ ] Solenoid continuous-duty rating (or safe max ON duration) verified before extended `GRABBED` testing.
+- [ ] Relay contact rating verified for DC inductive load.
+- [ ] Solenoid flyback diode presence and polarity verified.
+- [ ] High-current motor and solenoid wiring uses appropriately rated conductors (no breadboard in high-current paths).
+- [ ] Firmware turns solenoid OFF and stops all motors on boot (`setup()`) and on `GAME_OVER`.
+
+## Mechanical Safety Checklist / 기계 안전 체크리스트 / 機械安全チェック
+- [ ] Physical mechanical end-stops installed for X, Y, and Z axes (mandatory because time-based Z control has no position feedback).
+- [ ] Moving gantry, belts, pulleys, and Z-axis drum inspected for pinch and entanglement hazards.
+- [ ] Initial Z-axis timing (`700 ms`) tested under low-risk conditions (claw unloaded / power hand-ready) before full-stroke operation.
+- [ ] All fasteners (bolts/nuts) checked for tightness before powered tests.
