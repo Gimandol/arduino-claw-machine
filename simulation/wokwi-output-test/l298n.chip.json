@@ -1,0 +1,11 @@
+{
+  "name": "l298n",
+  "author": "",
+  "pins": [
+    "VCC",
+    "GND",
+    "IN",
+    "OUT"
+  ],
+  "controls": []
+}
