@@ -1,0 +1,31 @@
+﻿date,folder,filename,description,status,size_bytes,sha256
+2026-10-11,01_기계설계,Claw_Machine_Design_Plan_KO_JA.docx,초기 한일 병기 기계 설계 계획서,포함,50738,15d73cadf9ad8e4171e3e10b92b729bccd264183097e55f6a82a136f337e1915
+2026-10-11,01_기계설계,Claw_Machine_Design_Plan_KO_JA_Revised.docx,기계 설계 계획서 수정본,포함,54057,db665f945b39929a31ffd04148000071911e3feb9b2b03372f2e11e6ffd58919
+2026-10-11,01_기계설계,Claw_Machine_Design_Plan_KO_JA_Revised_MaterialSpecs.docx,알루미늄 소재 사양 반영 수정본,포함,59106,30c594c10b0d590772554e98e0c76aad6f61afd2586d6e3d413da8cfcfcd4912
+2026-10-14,02_기계설계_시각자료,Claw_Machine_Design_Plan_KO_JA_Revised_MaterialSpecs_PLC.docx,소재 사양 및 PLC 검토를 반영한 설계 계획서,포함,62763,475df32e7588acaa85d9396d535cd9e28227baacf717c3371fc51b244a17656b
+2026-10-14,02_기계설계_시각자료,a_wide_poster_engineering_presentation_board_layou.png,와이드 엔지니어링 발표 보드 이미지,포함,1976058,2641f0816162c4c20ff2686b8f053a34072728146cc787f94f53aa055708a3d7
+2026-10-14,02_기계설계_시각자료,a_clean_technical_engineering_poster_infographic_l.png,기술 포스터 인포그래픽,포함,1989662,34255368355e350fa8b0d1ff6e23a5e852446df740bf7f24e92a9c4d9fdbe033
+2026-10-14,02_기계설계_시각자료,a_clean_technical_presentation_poster_infographic.png,기술 발표 포스터,포함,1886703,9a9c811b753a234e5e00dd81a8e25d08ec290f440805d491fa177a157fcaf067
+2026-10-14,02_기계설계_시각자료,a_clean_technical_engineering_drawing_diagram_shee.png,기계 개념 설계도 이미지,포함,1757847,987b7f418487faac7f79e0a39bfd111aa77b0a4470b7ae1f8d7325c6085f8eec
+2026-10-14,02_기계설계_시각자료,a_clean_technical_poster_engineering_design_board.png,기계 설계 포스터 보드,포함,1830121,619ee8548c562e3ed1b7758b76c03c314359daaff09f1075f1c993b10e23a056
+2026-10-21,03_제어설계_보고서_다이어그램,득점형_크레인게임_설계제어_보고서.docx,득점형 크레인게임 설계 및 제어 보고서,포함,129023,ebd35b5468fddd5a62ace17484bc98de6371f71f42320fb25c8ff406679544c4
+2026-10-21,03_제어설계_보고서_다이어그램,claw_control_flow.png,제어 흐름도 이미지,원본 파일을 현재 작업공간에서 찾지 못함,,
+2026-10-21,03_제어설계_보고서_다이어그램,claw_scoring_board.png,득점 보드 이미지,원본 파일을 현재 작업공간에서 찾지 못함,,
+2026-10-21,03_제어설계_보고서_다이어그램,claw_system_architecture.png,시스템 아키텍처 이미지,원본 파일을 현재 작업공간에서 찾지 못함,,
+2026-10-21,03_제어설계_보고서_다이어그램,クレーンゲーム_回路・制御計画書_日本語.docx,일본어 회로 및 제어 계획서,포함,39869,b97e29700d917b04dc61ca7e2433c04f36c95ecc108e331ee6ff15289905e152
+2026-10-21,03_제어설계_보고서_다이어그램,wide_high_resolution_technical_schematic_poster_i.png,고해상도 회로·시스템 개요 포스터,포함,1901199,c1bb96b318818e2cec1726531dfaa18ff6843aace12a7752a0922f53058e7238
+2026-10-21,04_Tinkercad_7세그먼트,Tinkercad_7seg_circuit_guide.png,7세그먼트 회로 가이드,포함,156170,cd144d020ccf6f2dcfbfbeb8aa11ad97adbf781b6c5e79664354ecb98f9ac464
+2026-10-21,04_Tinkercad_7세그먼트,Tinkercad_7seg_starter_files.zip,7세그먼트 스타터 파일 묶음,포함,132078,126a69f1c13d911b5a6233da95896248c3d9c8cd9b39f1cdedd60b0c386ad0dc
+2026-10-21,04_Tinkercad_7세그먼트,Tinkercad_7seg_timer_score.ino,7세그먼트 타이머·점수 Arduino 스케치,포함,1675,6b4279247b98b37c977c6231c80af6612ba348c409b268206511b717a975fa71
+2026-10-21,04_Tinkercad_7세그먼트,Tinkercad_7seg_wiring_guide.txt,7세그먼트 배선 안내 텍스트,포함,852,97296b4b0bd3214fb04ec0f096e19a956f600e7fdae768c7933a648fef01a727
+2026-10-26,05_제어플로차트_한일,a_clean_diagram_flowchart_image_on_a_white_backgro.png,제어 플로차트 이미지 초안,포함,1541257,04945b94c3bfd5453af9d9f51b5ab2e4f1226327cdc95f5f18d15b9d5feb9c2d
+2026-10-26,05_제어플로차트_한일,a_clean_technical_flowchart_diagram_on_a_white_bac.png,일본어 제어 플로차트 이미지,포함,1539559,4f17e9b5274ed763a13433ffd47d0b767c77ae0eb35fc6b61062419546631307
+2026-10-26,05_제어플로차트_한일,a_clean_technical_diagram_flowchart_image_no_pe.png,제어 로직 플로차트 이미지,포함,1623137,cc38bce1061557e2913d3e2af13399a2cd383fab7ea521883672ad927038a818
+2026-10-26,05_제어플로차트_한일,クレーンゲーム制御フロー_日本語編集版.docx,일본어 제어 플로우 편집본,포함,40295,dc531ca357a9588301cf38edc430f13068f3dfb1bbc73a3ef1d3aebe9f5e03d6
+2026-10-26,05_제어플로차트_한일,크레인게임_제어플로우_한국어_일본어_워드파일.zip,한일 워드 파일 묶음,포함,76003,ae19e56cb7d83c4fc9140fb69fed93c0fce0501bc8d2eb4e86f75a3423829e2a
+2026-10-26,05_제어플로차트_한일,크레인게임_제어플로우_한국어_편집본.docx,한국어 제어 플로우 편집본,포함,40188,535fe92da10c2e2e645364808fda974efd7bcc2557a3739463a05e508cc2c5dc
+2026-10-26,05_제어플로차트_한일,a_clean_technical_diagram_image_on_a_white_backgro.png,제어 논리 다이어그램 이미지,포함,1562389,ff046836ba759da0103358dc1b2ab18b7da78b0c29d6b91c7a070d11c368bfab
+2026-10-26,05_제어플로차트_한일,a_clean_technical_infographic_flowchart_diagram.png,제어 플로차트 인포그래픽,포함,1550935,7a63b45e3fc10cc65afad9e1ac6dd4d3dd5b7f21ac5f98a58265962c2e5eba4f
+2026-11-03,06_제어설계_A안_일본어,クレーンゲーム制御設計_A案_日本語訳.docx,제어 설계 A안 일본어 번역,포함,41532,306bf444ed0945359c1d3ee7baa09282688fc8e0be5db9067a27fadefe7d8ca0
+2026-11-03,06_제어설계_A안_일본어,クレーンゲーム制御設計_技術検討資料_日本語.docx,제어 설계 기술 검토 자료 일본어판,포함,41975,7cacdf81e14a7900fe4ea84b8d3e74d8dd16ab74f888655ae1a3396e6ba3bcad
+2026-11-30,07_최신_BOM,Crane_Game_Arduino_BOM_KR_JP.xlsx,최신 Arduino 부품 리스트 한일 병기,포함,13539,ad2e6f5f63a3a0f4513be0f6bb5219d1818eac76e59315bab465025ba70a7e9c

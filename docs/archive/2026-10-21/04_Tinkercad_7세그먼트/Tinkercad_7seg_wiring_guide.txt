@@ -1,0 +1,18 @@
+TINKERCAD CIRCUITS — 7-SEGMENT TIMER + SCORE
+Assumptions: Arduino Uno; two single-digit COMMON CATHODE displays.
+Each a-g segment needs its own 220–330 ohm series resistor.
+
+PIN MAP
+Timer segments a,b,c,d,e,f,g -> D2,D3,D4,D5,D6,D7,D8
+Score segments a,b,c,d,e,f,g -> D9,D10,D11,D12,D13,A0,A1
+Buzzer + -> A2; buzzer - -> GND
+START button between A3 and GND
+SCORE TEST button between A4 and GND
+Each display's common cathode pin(s) -> GND (check exact component pinout)
+
+NOTES
+- Verify that the display is common cathode. For common-anode displays, invert the segment logic.
+- Do not connect segments directly without resistors.
+- The timer starts at 9 seconds. The score is one digit and wraps 9 -> 0.
+- The score button is only a test input; later replace it with the hole sensors.
+- Confirm actual component pin labels in Tinkercad before wiring.

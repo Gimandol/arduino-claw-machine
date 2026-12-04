@@ -44,10 +44,10 @@ This file tracks all technical parameters, physical verifications, and missing s
 
 ## 4. Missing Source Materials & Documentation / 누락된 원본 자료 / 未回収の原本資料
 The following original files referenced in the project history were **not present** in the cloned repository and must be added by the team when available:
-- [ ] `Claw_Machine_Design_Plan_KO_JA.docx` (Original design plan)
-- [ ] `Claw_Machine_Design_Plan_KO_JA_Revised.docx` (Revised design plan)
-- [ ] `크레인게임_제어플로우_한국어_편집본.docx` (Original Korean control flowchart)
-- [ ] `인형뽑기-제어설계-A안.pdf` (Control design Plan A)
+- [x] `Claw_Machine_Design_Plan_KO_JA.docx` (Archived in `docs/archive/2026-10-11/01_기계설계/`)
+- [x] `Claw_Machine_Design_Plan_KO_JA_Revised.docx` (Archived in `docs/archive/2026-10-11/01_기계설계/`, along with `_MaterialSpecs` and `_PLC` revisions)
+- [x] `크레인게임_제어플로우_한국어_편집본.docx` (Archived in `docs/archive/2026-10-26/05_제어플로차트_한일/`, along with JP edition and flowchart PNGs)
+- [ ] `인형뽑기-제어설계-A안.pdf` (Korean original PDF still unarchived; Japanese translation & technical review `.docx` are archived in `docs/archive/2026-11-03/06_제어설계_A안_일본어/`)
 - [ ] School-provided aluminum material specification PDFs (exact available stock dimensions)
 - [ ] School-provided bolt/nut specification PDFs
 - [x] Original complete single-Arduino `.ino` source file (archived from Wokwi `480946866927629313` at `simulation/wokwi-current/sketch.ino`; hardware-adjusted version at `firmware/current/claw_machine.ino`)

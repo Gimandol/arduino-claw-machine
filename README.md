@@ -161,6 +161,7 @@ stateDiagram-v2
 - **Mechanical Design:** [docs/mechanical/mechanical-overview.md](docs/mechanical/mechanical-overview.md)
 - **Electronics & Safety:** [docs/electronics/system-architecture.md](docs/electronics/system-architecture.md) | [docs/electronics/safety-checklist.md](docs/electronics/safety-checklist.md)
 - **Physical BOM (Excel & CSV):** [docs/bom/BOM-notes.md](docs/bom/BOM-notes.md) | [Crane_Game_Arduino_BOM_KR_JP.xlsx](docs/bom/Crane_Game_Arduino_BOM_KR_JP.xlsx) | [Crane_Game_Arduino_BOM_JP_Submission.xlsx](docs/bom/Crane_Game_Arduino_BOM_JP_Submission.xlsx) | [BOM_KR_JP.csv](docs/bom/BOM_KR_JP.csv)
+- **Chronological Original Documents Archive (2026-10-11 ~ 2026-11-03):** [docs/archive/INDEX.md](docs/archive/INDEX.md) (design plans, posters, Tinkercad 7-seg prototype, KR/JP control flowcharts, Plan A JP docs)
 - **Hardware Validation Tests:** [tests/integration-test.md](tests/integration-test.md)
 - **Unresolved Items & Missing Source Files:** [OPEN_ISSUES.md](OPEN_ISSUES.md)
 
