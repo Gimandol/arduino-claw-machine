@@ -10,4 +10,4 @@
 - **TCRT5000 5V Reflective IR Sensor Module:** https://alpha3dlab.com/products/tcrt5000-ir-sensor-5v-1-way-line-tracking-module
 
 ## Repository
-- **GitHub Repository:** https://github.com/Gimandol/claw-machine-for-
+- **GitHub Repository:** https://github.com/Gimandol/arduino-claw-machine
