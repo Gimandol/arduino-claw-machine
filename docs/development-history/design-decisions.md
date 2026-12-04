@@ -1,0 +1,136 @@
+# Design Decision Records / 설계 의사결정 기록 / 設計意思決定記録
+
+---
+
+## DR-001: Arduino Controller Architecture (Two Boards → One Board)
+
+- **Topic:** Arduino controller architecture / 아두이노 보드 구성 / Arduinoボード構成
+- **Initial situation:** Two Arduino Uno R3 boards (Input board + Output board via `SoftwareSerial` UART) were considered due to I/O pin limitations.
+- **Alternatives:**
+  1. Two Uno R3 boards communicating over UART (tested in Wokwi Project A & B).
+  2. One Uno R3 board with a streamlined pin allocation.
+- **Decision:** Move to a single Arduino Uno R3 (`D0/D1` reserved for USB Serial).
+- **Reason:** Eliminates inter-board UART synchronization bugs, simplifies wiring, and reduces hardware cost/complexity.
+- **Consequences:** All I/O must fit within Uno R3 pins (`A3` remains spare); Z-axis limit switches were dropped from the current pin map.
+- **Status:** Current design direction (pending physical integration verification).
+- **Related files:** `docs/electronics/arduino-pin-map.md`, `simulation/wokwi-input-test/`, `simulation/wokwi-output-test/`
+
+---
+
+## DR-002: Z-Axis Positioning (Limit Switches → Preset Time-Based Control)
+
+- **Topic:** Z-axis travel control / Z축 승강 제어 / Z軸昇降制御
+- **Initial situation:** Early control flowchart and Wokwi Project B used upper/lower limit switches (`Z_UPPER=A2`, `Z_LOWER=A3`) for Z-axis end detection.
+- **Alternatives:**
+  1. Upper/lower limit switches with timeout fault detection.
+  2. Preset time-based open-loop motor run (`Z_DOWN_TIME`, `Z_UP_TIME`).
+- **Decision:** Adopt preset time-based Z-axis movement (`700 ms` initial placeholder values) in the current single-board pin map.
+- **Reason:** Simplifies mechanical switch mounting and frees I/O pins on the single Uno R3.
+- **Consequences:** Controller has **no position feedback**. Travel distance varies with voltage, load, and friction; mechanical end-stops and physical timing calibration are mandatory.
+- **Status:** Current design direction (unverified on hardware; known limitation).
+- **Related files:** `docs/control-system/z-axis-sequence.md`, `docs/mechanical/z-axis-mechanism.md`
+
+---
+
+## DR-003: Scoring Sensor Selection (Wokwi LDR → TCRT5000 Reflective IR)
+
+- **Topic:** Scoring hole ball detection sensor / 득점 센서 선정 / 得点センサ選定
+- **Initial situation:** Early Wokwi tests used photoresistor (LDR) modules, which suffered from ambient light sensitivity and immediate startup false triggers.
+- **Alternatives:**
+  1. LDR photoresistor with mechanical elastic light-shield membranes.
+  2. Break-beam IR pair.
+  3. TCRT5000 5V reflective IR sensor module (x3).
+- **Decision:** Select TCRT5000 reflective IR sensor module (x3) for physical construction.
+- **Reason:** Compact 5V digital output module with 1–25 mm reflective detection range and adjustable sensitivity potentiometer.
+- **Consequences:** Reflective behavior depends on ball color, reflectivity, distance, and ambient light; output polarity (`LOW` vs `HIGH`) and housing cover must be tested physically.
+- **Status:** Selected for physical build (polarity and sensitivity unverified on hardware).
+- **Related files:** `docs/electronics/sensor-system.md`, `docs/development-history/abandoned-designs.md`
+
+---
+
+## DR-004: GRAB & RELEASE User Input (Separate/Sequential → Single Combined Button)
+
+- **Topic:** Player claw control button / GRAB·RELEASE 버튼 구성 / ボタン構成
+- **Initial situation:** Early flowchart treated GRAB (Z down → grip → Z up) and RELEASE as separate phases/actions.
+- **Alternatives:**
+  1. Separate GRAB and RELEASE pushbuttons.
+  2. Single combined GRAB/RELEASE pushbutton (`D3`, `INPUT_PULLUP`) toggling state.
+- **Decision:** Use a single combined GRAB/RELEASE button on `D3`.
+- **Reason:** Simpler user interface and fewer panel inputs.
+- **Consequences:** Firmware must cleanly debounce `D3` and ignore inputs during `RELEASE_DOWN` and `RELEASE_UP`.
+- **Status:** Current design direction.
+- **Related files:** `docs/control-system/state-machine.md`
+
+---
+
+## DR-005: Solenoid Actuation (500 ms Pulse → Continuous ON in GRABBED State)
+
+- **Topic:** Solenoid energization duration / 솔레노이드 통전 방식 / ソレノイド通電方式
+- **Initial situation:** An early test firmware energized the relay for a short 500 ms pulse.
+- **Alternatives:**
+  1. Short 500 ms pulse.
+  2. Continuous ON from 1st GRAB/RELEASE press (`GRABBED`) until 2nd press (`RELEASE_DOWN`) or `GAME_OVER`.
+- **Decision:** Keep the solenoid continuously ON throughout the `GRABBED` state while allowing X/Y joystick movement; turn OFF on 2nd press or game expiration.
+- **Reason:** Matches the player-intended claw holding operation during X/Y transport.
+- **Consequences:** **Critical thermal verification required** — solenoid must support continuous duty or safe operating duration without overheating.
+- **Status:** Current firmware requirement (hardware thermal safety unverified).
+- **Related files:** `docs/electronics/solenoid-control.md`, `OPEN_ISSUES.md`
+
+---
+
+## DR-006: Motor Representation (Simulation LEDs → L298N + DC Geared Motors)
+
+- **Topic:** Motor actuation hardware / 모터 구동 방식 / モータ駆動方式
+- **Initial situation:** Wokwi simulations represented X/Y/Z motor directions using 6 LEDs + 220Ω resistors (plus experimental custom `l298n.chip.*` stubs).
+- **Alternatives:**
+  1. Keep LEDs as indicators.
+  2. Drive 3 physical DC geared motors via 2x L298N modules (`#1` Ch A/B for X/Y, `#2` Ch A for Z).
+- **Decision:** Use 2x L298N motor drivers for physical hardware; exclude simulation LEDs/resistors from BOM.
+- **Reason:** Physical motors require H-bridge external power drivers.
+- **Consequences:** Must verify motor voltage, startup/stall current, L298N voltage drop, and heat dissipation.
+- **Status:** Current hardware architecture (motor electrical specs unverified).
+- **Related files:** `docs/electronics/motor-driver.md`, `docs/bom/BOM-notes.md`
+
+---
+
+## DR-007: Claw Actuation Concept (Early Servo Gripper → Solenoid-Based Concept)
+
+- **Topic:** Claw/gripper actuation / 클로(집게) 구동 방식 / グリッパ駆動方式
+- **Initial situation:** Phase 1 mechanical discussions considered an aluminum gripper with servo actuation. Later control stages introduced a relay-driven solenoid.
+- **Alternatives:**
+  1. Servo-driven mechanical gripper.
+  2. Solenoid-driven gripping/releasing mechanism.
+- **Decision:** Current electrical/firmware architecture drives a solenoid via relay on `D13`.
+- **Reason:** Aligns with current control logic (`GRABBED` ON / `RELEASE` OFF).
+- **Consequences:** Exact mechanical coupling between the solenoid and physical claw remains **unverified** and must be finalized in mechanical drawings.
+- **Status:** Unverified / pending mechanical coupling confirmation.
+- **Related files:** `docs/mechanical/claw-mechanism.md`, `OPEN_ISSUES.md`
+
+---
+
+## DR-008: Startup Sensor False-Positive Prevention (Sensor Arming)
+
+- **Topic:** Preventing immediate scoring at game start / 시작 시 오득점 방지 / 開始時誤得点防止
+- **Initial situation:** Early simulations added points immediately upon starting the game when sensors started active.
+- **Alternatives:**
+  1. Initialize previous state to `HIGH` and hope sensors are clear.
+  2. Explicit startup arming (`scoreSensorsArmed = false` until all 3 sensors are confirmed inactive).
+- **Decision:** Implement `scoreSensorsArmed` gating at `startGame()`.
+- **Reason:** Guarantees no false score if a ball is resting in a hole or a sensor boots active.
+- **Consequences:** Scoring remains disarmed until all 3 sensors read inactive simultaneously.
+- **Status:** Implemented in reconstructed firmware (pending hardware test).
+- **Related files:** `docs/control-system/scoring-logic.md`
+
+---
+
+## DR-009: Physical BOM Scope (Exclusion of Wokwi Test & Generic Consumables)
+
+- **Topic:** BOM contents / BOM 구성 범위 / BOM記載範囲
+- **Initial situation:** Early parts lists mixed simulation-only LEDs/resistors and generic jumper wires/breadboards with build hardware.
+- **Alternatives:**
+  1. List every test component and consumable.
+  2. Focus BOM strictly on physical construction components plus justified protection parts (e.g. flyback diode).
+- **Decision:** Exclude Wokwi LEDs (6 motor + 1 relay), 220Ω resistors, breadboard, jumper wires, and generic connectors from the physical BOM.
+- **Reason:** Keeps procurement clear and prevents high-current motor/solenoid circuits from being built on breadboards.
+- **Status:** Adopted in current BOM.
+- **Related files:** `docs/bom/BOM-notes.md`, `docs/bom/BOM_KR_JP.csv`

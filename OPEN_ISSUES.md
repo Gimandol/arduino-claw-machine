@@ -1,0 +1,57 @@
+# Open Issues & Unverified Items / 미해결 과제 및 미확인 항목 / 未解決課題・未確認事項
+
+This file tracks all technical parameters, physical verifications, and missing source artifacts that **must not be assumed or fabricated**. Update each item only when verified with measurements, datasheets, or original source files.
+
+---
+
+## 1. Mechanical / 기계 설계 / 機械設計
+- [ ] Exact overall frame dimensions (W × D × H)
+- [ ] Exact X-axis and Y-axis travel distances
+- [ ] Belt type/pitch and pulley specifications (or alternative linear drive mechanism)
+- [ ] Z-axis winding drum diameter and width
+- [ ] Wire/cord material, diameter, and load rating
+- [ ] Final claw/gripper mechanical design
+- [ ] Physical mechanical coupling between solenoid and claw mechanism
+- [ ] Target ball diameter, mass, surface finish, and color
+- [ ] Scoring-hole diameters and ball-passage clearances (3 holes)
+- [ ] Physical mechanical end-stop locations for X, Y, and Z axes
+- [ ] Actual mounting dimensions for motors, L298N boards, relay, Arduino, LCD, and TCRT5000 brackets
+
+## 2. Electrical / 전기·회로 / 電気・回路
+- [ ] Actual DC geared motor rated voltage (X, Y, Z)
+- [ ] Actual DC geared motor rated current (no-load & loaded)
+- [ ] Actual DC geared motor stall current (compare against L298N continuous/peak limits)
+- [ ] L298N ENA/ENB jumper configuration (fixed speed vs. PWM) and thermal dissipation under load
+- [ ] Actual solenoid rated voltage and steady-state current
+- [ ] **Mandatory:** Verify solenoid continuous-duty rating (100% duty cycle) or safe maximum ON duration in `GRABBED` state
+- [ ] External motor DC power supply voltage and current capacity
+- [ ] External solenoid DC power supply voltage and current capacity (and whether supplies can be shared or must remain isolated)
+- [ ] Relay module contact rating for DC inductive load
+- [ ] Verify whether relay module/solenoid includes a flyback diode; if not, size and install an external flyback diode with verified polarity
+- [ ] Confirm actual 1602 LCD I2C address (`0x27` vs. `0x3F`) via I2C scanner on physical hardware
+
+## 3. Firmware / 펌웨어 / ファームウェア
+- [ ] Verify actual TCRT5000 digital output polarity (`LOW` vs. `HIGH` on ball detection)
+- [ ] Calibrate TCRT5000 potentiometer sensitivity threshold with the actual ball and ambient lighting
+- [ ] Calibrate joystick center offset and dead-zone thresholds on physical hardware
+- [ ] Verify X/Y/Z motor rotation direction mapping against `IN1/IN2` polarity
+- [ ] Calibrate `Z_DOWN_TIME` and `Z_UP_TIME` on the assembled mechanism (current `700 ms` is a placeholder)
+- [ ] Finalize buzzer frequencies and durations for start, grab, score, and game-over events
+- [ ] Verify startup sensor-arming (`scoreSensorsArmed`) behavior on real hardware
+- [ ] Define and test policy when multiple scoring sensors trigger simultaneously
+- [ ] Define and test behavior if a ball remains stationary inside a scoring hole
+- [ ] Verify clean shutdown behavior if the 60 s timer expires while in `GRABBED`, `RELEASE_DOWN`, or `RELEASE_UP`
+
+## 4. Missing Source Materials & Documentation / 누락된 원본 자료 / 未回収の原本資料
+The following original files referenced in the project history were **not present** in the cloned repository and must be added by the team when available:
+- [ ] `Claw_Machine_Design_Plan_KO_JA.docx` (Original design plan)
+- [ ] `Claw_Machine_Design_Plan_KO_JA_Revised.docx` (Revised design plan)
+- [ ] `크레인게임_제어플로우_한국어_편집본.docx` (Original Korean control flowchart)
+- [ ] `인형뽑기-제어설계-A안.pdf` (Control design Plan A)
+- [ ] School-provided aluminum material specification PDFs (exact available stock dimensions)
+- [ ] School-provided bolt/nut specification PDFs
+- [ ] Original complete single-Arduino `.ino` source file (current `firmware/current/claw_machine.ino` is a clearly labeled reconstruction)
+- [ ] Current single-Arduino Wokwi `diagram.json` (only historical Project A & Project B were publicly linked and recovered)
+- [ ] Final CAD / 2D mechanical drawings (`hardware/mechanical-drawings/`)
+- [ ] Physical circuit schematic & wiring photos (`hardware/circuit-diagrams/`, `hardware/photos/`)
+- [ ] Physical bench test records (`tests/*.md` are currently `Not tested`)

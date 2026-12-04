@@ -1,0 +1,40 @@
+# Changelog / 변경 이력 / 変更履歴
+
+All notable design revisions and repository updates are recorded chronologically below.
+Exact dates are stated only where verified; historical stages use approximate periods.
+
+---
+
+## [Unreleased] – 2026-12-04 (Repository Construction)
+- Initialized structured engineering repository on `main` branch.
+- Recovered and archived original Wokwi simulation files (`diagram.json`, `sketch.ino`, custom `l298n.chip.*`, `libraries.txt`) from:
+  - Project A (`480097044793910273` – input-side `SoftwareSerial` test)
+  - Project B (`480317243630920705` – output-side LED/LCD/relay/limit-switch test)
+- Created bilingual (Korean/Japanese) documentation covering project overview, development history, decision records (DR-001 to DR-009), mechanical design, electronics, control system, BOM, safety checklist, and hardware test plans.
+- Added clearly labeled reconstructed single-Arduino firmware (`firmware/current/claw_machine.ino`) matching the current pin map, continuous solenoid `GRABBED` behavior, timed Z-axis sequence, and startup sensor-arming logic.
+- Created `OPEN_ISSUES.md` tracking unverified mechanical, electrical, firmware, and missing-source items.
+
+## Phase 6 – BOM & Hardware Refinement (Late 2026)
+- Removed Wokwi-only indicator LEDs (6 motor-direction LEDs, 1 relay LED, 220Ω resistors) and generic wiring consumables from the physical BOM.
+- Selected TCRT5000 reflective IR sensor module (x3) for physical scoring detection.
+- Documented L298N thermal/current caveats, external power separation, and solenoid flyback/continuous-duty verification requirements.
+
+## Phase 5 – Single-Board Architecture & Game Logic Revision (Late 2026)
+- Consolidated from two Arduino Uno boards to a single Arduino Uno R3 with `D0/D1` reserved for USB Serial.
+- Combined GRAB and RELEASE into a single button (`D3`).
+- Replaced early 500 ms solenoid pulse concept with continuous solenoid energization during `GRABBED`.
+- Replaced limit-switch-based Z-axis control with preset time-based Z-axis down/up sequence (`700 ms` initial test values).
+- Defined startup sensor-arming mechanism (`scoreSensorsArmed`) to prevent false scoring at game start.
+
+## Phase 4 – Wokwi Two-Board Simulation & Troubleshooting (Late 2026)
+- Built Wokwi Project A (`480097044793910273`) testing joystick analog read and `SoftwareSerial` UART transmission (`RX=D3, TX=D2`).
+- Built Wokwi Project B (`480317243630920705`) testing LED motor indicators, `LiquidCrystal_I2C(0x27, 16, 2)`, relay, buzzer, and `Z_UPPER`/`Z_LOWER` limit switches (`A2/A3`).
+- Debugged initial UART baseline output (`512,512,1,1`), button/sensor wiring issues, LDR false startup scoring, and nested `buttonPressed()` logic.
+
+## Phase 3 – Control Flowchart Development (Late 2026)
+- Authored Korean control flowchart (`크레인게임_제어플로우_한국어_편집본.docx`) defining `millis()` timer, limit-switch Z control, abnormal-state handling, and scoring rules.
+
+## Phase 1–2 – Initial Mechanical Concept & Design Plan (Approx. October 2026)
+- Defined Doshisha University Mechanical Systems Engineering claw machine concept (X/Y gantry, Z-axis drum lift, claw, 3 scoring holes).
+- Prioritized school-provided aluminum stock materials and bolt-and-nut modular fastening.
+- Authored `Claw_Machine_Design_Plan_KO_JA.docx` and `Claw_Machine_Design_Plan_KO_JA_Revised.docx`.

@@ -1,1 +1,148 @@
-# claw-machine-for-
+# Doshisha University – Arduino Claw Machine Project
+# 동지사대학 기계시스템공학과 아두이노 인형뽑기 프로젝트 / 同志社大学 機械システム工学科 Arduinoクレーンゲーム製作プロジェクト
+
+> **Permanent Engineering Archive & Knowledge Base**
+> Mechanical Systems Engineering (機械システム工学科), Doshisha University
+> Course Project: Mechanical Manufacturing & Mechatronics Integration
+
+---
+
+## 1. Project Overview / 프로젝트 개요 / プロジェクト概要
+
+**KR:** 본 저장소는 동지사대학 기계시스템공학과 기계설계제작 과제로 진행 중인 **아두이노 기반 물리적 인형뽑기(크레인 게임) 제작 프로젝트**의 공식 엔지니어링 아카이브입니다. 초기 기계 설계 구상, 2보드 UART 프로토타입, Wokwi 시뮬레이션, 단일 보드 전환, 센서·솔레노이드 제어 로직 개정, BOM 및 검증 계획까지 전 개발 이력을 보존합니다.
+
+**JP:** 本リポジトリは、同志社大学 機械システム工学科の機械設計製作課題として進めている **Arduino制御の物理クレーンゲーム製作プロジェクト** の公式エンジニアリングアーカイブです。初期機械構想、2ボードUART試作、Wokwiシミュレーション、シングルボード化、センサ・ソレノイド制御ロジック改訂、BOMおよび検証計画まで、全開発履歴を体系的に記録・保存します。
+
+- Detailed overview: [docs/project-overview/project-overview.md](docs/project-overview/project-overview.md)
+- Objectives & Requirements: [docs/project-overview/project-objectives.md](docs/project-overview/project-objectives.md) | [docs/project-overview/project-requirements.md](docs/project-overview/project-requirements.md)
+
+---
+
+## 2. System Architecture / 시스템 아키텍처 / システム構成
+
+> **Note:** Conceptual architecture diagram for the **current single-Arduino Uno R3 direction**. Verify exact power rails, common ground, and L298N ENA/ENB jumpers on physical hardware before energizing.
+
+```mermaid
+flowchart TD
+    A[Arduino Uno R3]
+    B[Analog Joystick<br/>A0 HORZ / A1 VERT]
+    C[Buttons INPUT_PULLUP<br/>D2 START / D3 GRAB-RELEASE]
+    D[TCRT5000 IR Sensors x3<br/>D4 / D5 / D6]
+    E1[L298N Driver #1<br/>X: D7-D8 / Y: D9-D10]
+    E2[L298N Driver #2<br/>Z: D11-D12]
+    F1[DC Geared Motors<br/>X-Axis & Y-Axis]
+    F2[DC Geared Motor<br/>Z-Axis Drum]
+    G[Relay Module<br/>D13]
+    H[Solenoid<br/>Continuous ON in GRABBED]
+    I[1602 LCD I2C<br/>A4 SDA / A5 SCL]
+    J[Passive Buzzer<br/>A2]
+    P1[External Motor DC Power]
+    P2[External Solenoid DC Power]
+
+    B --> A
+    C --> A
+    D --> A
+    A --> E1
+    A --> E2
+    P1 --> E1
+    P1 --> E2
+    E1 --> F1
+    E2 --> F2
+    A --> G
+    P2 --> G
+    G --> H
+    A --> I
+    A --> J
+```
+
+---
+
+## 3. Current Single-Arduino Pin Map / 현재 단일 아두이노 핀 배치 / 現行Arduinoピン配置
+
+| Function / 기능 / 機能 | Arduino Pin | Connection / 연결 / 接続先 | Notes |
+|---|---|---|---|
+| Joystick X | `A0` | Joystick `HORZ` | Analog input |
+| Joystick Y | `A1` | Joystick `VERT` | Analog input |
+| START button | `D2` | Push button | `INPUT_PULLUP` |
+| GRAB/RELEASE button | `D3` | Push button | `INPUT_PULLUP` (combined button) |
+| Scoring sensor 1 | `D4` | TCRT5000 `OUT` | 10 pts (configurable) |
+| Scoring sensor 2 | `D5` | TCRT5000 `OUT` | 20 pts (configurable) |
+| Scoring sensor 3 | `D6` | TCRT5000 `OUT` | 30 pts (configurable) |
+| X-axis motor | `D7` / `D8` | L298N #1 `IN1` / `IN2` | Channel A |
+| Y-axis motor | `D9` / `D10` | L298N #1 `IN3` / `IN4` | Channel B |
+| Z-axis motor | `D11` / `D12` | L298N #2 `IN1` / `IN2` | Channel A (Channel B unused) |
+| Solenoid relay | `D13` | Relay `IN` | Continuous ON in `GRABBED` |
+| Buzzer | `A2` | Passive buzzer | `tone()` output |
+| Spare | `A3` | Unused | Reserved |
+| LCD SDA | `A4` | I2C `SDA` | 1602 LCD (`0x27` provisional) |
+| LCD SCL | `A5` | I2C `SCL` | 1602 LCD (`0x27` provisional) |
+| USB Serial | `D0` / `D1` | Reserved | USB debugging & upload |
+
+Full electronics docs: [docs/electronics/arduino-pin-map.md](docs/electronics/arduino-pin-map.md)
+
+---
+
+## 4. Game Operation & State Machine / 게임 동작 및 상태 머신 / ゲーム動作と状態遷移
+
+```mermaid
+stateDiagram-v2
+    [*] --> WAIT_START
+    WAIT_START --> READY: START pressed (reset score & 60s timer)
+    READY --> GRABBED: GRAB/RELEASE 1st press (Solenoid ON, X/Y enabled)
+    GRABBED --> RELEASE_DOWN: GRAB/RELEASE 2nd press (Solenoid OFF, Z down)
+    RELEASE_DOWN --> RELEASE_UP: Z_DOWN_TIME elapsed (700ms initial)
+    RELEASE_UP --> READY: Z_UP_TIME elapsed (700ms initial)
+    READY --> GAME_OVER: 60s timer expired
+    GRABBED --> GAME_OVER: 60s timer expired (Solenoid OFF, motors STOP)
+    RELEASE_DOWN --> GAME_OVER: 60s timer expired (all motors STOP)
+    RELEASE_UP --> GAME_OVER: 60s timer expired (all motors STOP)
+    GAME_OVER --> READY: START pressed (new game)
+```
+
+- **Scoring Rules:** 3 reflective IR sensors (`TCRT5000`, 1–25 mm range) detect a ball passing each scoring hole (`10 / 20 / 30` pts). Startup sensor-arming (`scoreSensorsArmed`) prevents false scoring if a ball is already present at game start.
+- Control system docs: [docs/control-system/game-flow.md](docs/control-system/game-flow.md) | [docs/control-system/state-machine.md](docs/control-system/state-machine.md)
+
+---
+
+## 5. Development History Summary / 개발 이력 요약 / 開発履歴サマリー
+
+| Topic | Earlier Stage (Archived) | Current Direction |
+|---|---|---|
+| Controller | Two Arduino Uno boards via `SoftwareSerial` UART | Single Arduino Uno R3 (`D0/D1` reserved) |
+| Scoring Sensors | Wokwi photoresistor (LDR) modules | TCRT5000 reflective IR modules (x3) |
+| Motor Simulation | 6 LEDs + 220Ω resistors | 2x L298N drivers + 3x DC geared motors |
+| Z-Axis Control | Upper/lower limit switches (`A2/A3`) | Preset time-based movement (`700ms` initial, requires calibration) |
+| GRAB/RELEASE | Separate/sequential logic in early flowchart | Single combined button (`D3`) |
+| Solenoid Actuation | 500 ms pulse in early test | Continuous ON throughout `GRABBED` state |
+| Claw Concept | Early aluminum + servo gripper discussion | Solenoid-based actuation (coupling TBD) |
+
+- Full timeline & Decision Records: [docs/development-history/timeline.md](docs/development-history/timeline.md) | [docs/development-history/design-decisions.md](docs/development-history/design-decisions.md) | [CHANGELOG.md](CHANGELOG.md)
+
+---
+
+## 6. Key Links & Repository Navigation / 주요 링크 / 主要リンク
+
+- **Wokwi Simulations (Original Archived):**
+  - Input-side test (Project A): https://wokwi.com/projects/480097044793910273 → [simulation/wokwi-input-test/](simulation/wokwi-input-test/)
+  - Output-side test (Project B): https://wokwi.com/projects/480317243630920705 → [simulation/wokwi-output-test/](simulation/wokwi-output-test/)
+  - Current single-Arduino simulation notes: [simulation/wokwi-current/](simulation/wokwi-current/)
+- **Firmware:**
+  - Reconstructed current single-board firmware: [firmware/current/claw_machine.ino](firmware/current/claw_machine.ino)
+  - Recovered historical prototypes: [firmware/prototypes/](firmware/prototypes/)
+- **Mechanical Design:** [docs/mechanical/mechanical-overview.md](docs/mechanical/mechanical-overview.md)
+- **Electronics & Safety:** [docs/electronics/system-architecture.md](docs/electronics/system-architecture.md) | [docs/electronics/safety-checklist.md](docs/electronics/safety-checklist.md)
+- **Physical BOM:** [docs/bom/BOM-notes.md](docs/bom/BOM-notes.md) | [docs/bom/BOM_KR_JP.csv](docs/bom/BOM_KR_JP.csv)
+- **Hardware Validation Tests:** [tests/integration-test.md](tests/integration-test.md)
+- **Unresolved Items & Missing Source Files:** [OPEN_ISSUES.md](OPEN_ISSUES.md)
+
+---
+
+## 7. Current Limitations & Safety Notes / 현재 한계 및 안전 주의사항 / 現在の制約・安全上の注意
+
+- **No Z-axis position feedback:** Time-based Z control (`700 ms`) cannot sense physical end-stops; mechanical stops and real-hardware timing calibration are mandatory.
+- **Continuous solenoid heating risk:** Keeping the solenoid energized throughout `GRABBED` requires verifying its continuous-duty rating and thermal limits.
+- **No certified emergency stop:** The current design does not include a hardware E-stop switch.
+- **External power mandatory:** Never power DC motors or the solenoid from the Arduino 5V rail; verify inductive flyback protection and common ground.
+- **Hardware not yet verified:** All physical tests in `tests/` are currently `Not tested` until assembly and bench testing occur.
+
+See [docs/electronics/safety-checklist.md](docs/electronics/safety-checklist.md) and [OPEN_ISSUES.md](OPEN_ISSUES.md) for the complete list.
