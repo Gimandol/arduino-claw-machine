@@ -1,6 +1,12 @@
 # Physical Hardware BOM & Notes / 실물 하드웨어 BOM / 実機ハードウェアBOM
 
-> **CSV export for Excel:** [BOM_KR_JP.csv](BOM_KR_JP.csv)
+> **Excel BOM Files & Generator:**
+> - Bilingual Detailed BOM (KR/JP): [Crane_Game_Arduino_BOM_KR_JP.xlsx](Crane_Game_Arduino_BOM_KR_JP.xlsx)
+> - Instructor Submission BOM (JP only, print-ready): [Crane_Game_Arduino_BOM_JP_Submission.xlsx](Crane_Game_Arduino_BOM_JP_Submission.xlsx)
+> - CSV Export: [BOM_KR_JP.csv](BOM_KR_JP.csv)
+> - Reproducible Excel Generator Script: [generate_bom.py](generate_bom.py)
+>
+> **Summary:** 총 16개 품목 — 필수(必須) 8 / 사양 확인 후 결정(仕様確認後に決定) 5 / 제작 필요(製作が必要) 2 / 추가 확인(要確認) 1
 
 ## 1. Construction Components / 실제 제작 부품 목록 / 製作部品一覧
 
@@ -8,7 +14,7 @@
 |---|---|---|---|---:|---|
 | Control | Arduino Uno R3 | 아두이노 우노 R3 | Arduino Uno R3 | 1 | Single-board controller (`D0/D1` USB reserved) |
 | Display | 1602 LCD | 1602 캐릭터 LCD | 1602 LCD | 1 | 16×2 display |
-| Display | I2C backpack for LCD | LCD용 I2C 백팩 | LCD用I2Cモジュール | 1 | Verify I2C address (`0x27` or `0x3F`) |
+| Display | I2C backpack for LCD (KKHMF / PCF8574T) | LCD용 I2C 백팩 모듈 (KKHMF / PCF8574T) | LCD用 I2Cシリアルインタフェースモジュール（KKHMF / PCF8574T） | 1 | Confirmed spec: 5V, default I2C address `0x27` (A0–A2 jumpers `0x20–0x27`), contrast pot & backlight jumper (1 used from 2-pack) |
 | Input | Analog joystick module | 아날로그 조이스틱 모듈 | アナログジョイスティック | 1 | `A0` (HORZ), `A1` (VERT) |
 | Input | Pushbutton | 푸시버튼 | 押しボタンスイッチ | 2 | `D2` (START), `D3` (GRAB/RELEASE) |
 | Sensor | TCRT5000 reflective IR module | TCRT5000 반사형 적외선 센서 | TCRT5000反射型赤外線センサ | 3 | 5V, 1–25 mm; [product ref](https://alpha3dlab.com/products/tcrt5000-ir-sensor-5v-1-way-line-tracking-module); verify polarity |

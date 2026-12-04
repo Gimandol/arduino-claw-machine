@@ -28,7 +28,7 @@ This file tracks all technical parameters, physical verifications, and missing s
 - [ ] External solenoid DC power supply voltage and current capacity (and whether supplies can be shared or must remain isolated)
 - [ ] Relay module contact rating for DC inductive load
 - [ ] Verify whether relay module/solenoid includes a flyback diode; if not, size and install an external flyback diode with verified polarity
-- [ ] Confirm actual 1602 LCD I2C address (`0x27` vs. `0x3F`) via I2C scanner on physical hardware
+- [ ] Confirm actual 1602 LCD I2C address (`0x27` default confirmed for selected KKHMF / PCF8574T module; verify via I2C scanner once assembled on physical hardware)
 
 ## 3. Firmware / 펌웨어 / ファームウェア
 - [ ] Verify actual TCRT5000 digital output polarity (`LOW` vs. `HIGH` on ball detection)

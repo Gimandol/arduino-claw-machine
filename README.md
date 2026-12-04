@@ -153,7 +153,7 @@ stateDiagram-v2
   - Recovered historical prototypes: [firmware/prototypes/](firmware/prototypes/)
 - **Mechanical Design:** [docs/mechanical/mechanical-overview.md](docs/mechanical/mechanical-overview.md)
 - **Electronics & Safety:** [docs/electronics/system-architecture.md](docs/electronics/system-architecture.md) | [docs/electronics/safety-checklist.md](docs/electronics/safety-checklist.md)
-- **Physical BOM:** [docs/bom/BOM-notes.md](docs/bom/BOM-notes.md) | [docs/bom/BOM_KR_JP.csv](docs/bom/BOM_KR_JP.csv)
+- **Physical BOM (Excel & CSV):** [docs/bom/BOM-notes.md](docs/bom/BOM-notes.md) | [Crane_Game_Arduino_BOM_KR_JP.xlsx](docs/bom/Crane_Game_Arduino_BOM_KR_JP.xlsx) | [Crane_Game_Arduino_BOM_JP_Submission.xlsx](docs/bom/Crane_Game_Arduino_BOM_JP_Submission.xlsx) | [BOM_KR_JP.csv](docs/bom/BOM_KR_JP.csv)
 - **Hardware Validation Tests:** [tests/integration-test.md](tests/integration-test.md)
 - **Unresolved Items & Missing Source Files:** [OPEN_ISSUES.md](OPEN_ISSUES.md)
 

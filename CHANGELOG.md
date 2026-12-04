@@ -5,7 +5,8 @@ Exact dates are stated only where verified; historical stages use approximate pe
 
 ---
 
-## [Unreleased] – 2026-12-04 (Final Wokwi Archive & Stage Board Images)
+## [Unreleased] – 2026-12-04 (Final Wokwi Archive, Stage Board Images & Excel BOM)
+- Added styled Excel BOM workbooks (`docs/bom/Crane_Game_Arduino_BOM_KR_JP.xlsx` bilingual detailed BOM and `docs/bom/Crane_Game_Arduino_BOM_JP_Submission.xlsx` Japanese submission BOM) along with the reproducible generator script (`docs/bom/generate_bom.py`), including confirmed `KKHMF / PCF8574T` I2C backpack specs (`5V`, default `0x27`).
 - Archived official Stage 2 input-side Wokwi project (`480317286008085505`) in `simulation/wokwi-input-test/` and moved Stage 1 (`480097044793910273`, Demo-1) into `simulation/wokwi-demo1/`.
 - Archived official final single-Arduino Wokwi project (`480946866927629313`) files (`diagram.json`, `sketch.ino`, `libraries.txt`, `l298n.chip.*`) in `simulation/wokwi-current/`.
 - Captured and embedded Wokwi circuit board screenshots (`board.png`) for all 4 boards (`wokwi-demo1`, `wokwi-input-test`, `wokwi-output-test`, `wokwi-current`) in `README.md` and each simulation README.

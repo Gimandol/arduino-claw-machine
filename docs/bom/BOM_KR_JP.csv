@@ -1,7 +1,7 @@
 Category,Component_EN,Component_KR,Component_JP,Qty,Status_Notes
 Control,Arduino Uno R3,아두이노 우노 R3,Arduino Uno R3,1,Single-board controller (D0/D1 reserved)
 Display,1602 LCD,1602 캐릭터 LCD,1602 LCD,1,16x2 character display
-Display,I2C backpack for LCD,LCD용 I2C 백팩,LCD用I2Cモジュール,1,Verify address (0x27 or 0x3F)
+Display,I2C backpack for LCD (KKHMF / PCF8574T),LCD용 I2C 백팩 모듈 (KKHMF / PCF8574T),LCD用 I2Cシリアルインタフェースモジュール（KKHMF / PCF8574T）,1,Confirmed spec: 5V / default 0x27 (A0-A2 jumpers 0x20-0x27) / 1 used from 2-pack
 Input,Analog joystick module,아날로그 조이스틱 모듈,アナログジョイスティック,1,A0 HORZ / A1 VERT
 Input,Pushbutton,푸시버튼,押しボタンスイッチ,2,D2 START / D3 GRAB-RELEASE
 Sensor,TCRT5000 reflective IR module,TCRT5000 반사형 적외선 센서,TCRT5000反射型赤外線センサ,3,5V 1-25mm; verify output polarity
