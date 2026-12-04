@@ -13,5 +13,5 @@ Actuator,Solenoid,솔레노이드,ソレノイド,1,Verify continuous-duty ratin
 Power,External motor DC power supply,외부 모터용 DC 전원,モータ用外部DC電源,1,Capacity TBD; never use Arduino 5V
 Power,External solenoid DC power supply,외부 솔레노이드용 DC 전원,ソレノイド用外部DC電源,1,Capacity TBD
 Protection,Solenoid flyback diode,솔레노이드 플라이백 다이오드,フライバックダイオード,1,If required by actual circuit; verify polarity
-Mechanical,Sensor mounting brackets and opaque covers,센서 장착 브래킷 및 차광 커버,センサ取付ブラケット・遮光カバー,3 sets,Must not block IR path
+Mechanical,Sensor mounting brackets (bare hole / no opaque cover),센서 고정 브래킷 (차광 커버 미사용),センサ取付ブラケット（遮光カバーなし）,3 sets,Bare-hole setup without opaque cover; tune TCRT5000 sensitivity under ambient light
 Mechanical,Motor/driver mounting hardware,모터/드라이버 고정 부품,モータ・ドライバ固定金具,As required,School-provided fasteners
