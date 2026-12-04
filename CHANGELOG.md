@@ -5,7 +5,8 @@ Exact dates are stated only where verified; historical stages use approximate pe
 
 ---
 
-## [Unreleased] – 2026-12-04 (Final Wokwi Archive, Stage Board Images & Excel BOM)
+## [Unreleased] – 2026-12-04 (Final Wokwi Archive, Board Images, Excel BOM & MuJoCo 3D Sim)
+- Added 3D robotics physics simulation (`simulation/mujoco-crane-sim/`): MuJoCo Studio `SimPlugin`/`ViewerPlugin`, Blender CAD mesh generator (`build_crane_meshes.py`), 20 `.obj` meshes, and 4-panel physics render (`preview.png`).
 - Added styled Excel BOM workbooks (`docs/bom/Crane_Game_Arduino_BOM_KR_JP.xlsx` bilingual detailed BOM and `docs/bom/Crane_Game_Arduino_BOM_JP_Submission.xlsx` Japanese submission BOM) along with the reproducible generator script (`docs/bom/generate_bom.py`), including confirmed `KKHMF / PCF8574T` I2C backpack specs (`5V`, default `0x27`).
 - Archived official Stage 2 input-side Wokwi project (`480317286008085505`) in `simulation/wokwi-input-test/` and moved Stage 1 (`480097044793910273`, Demo-1) into `simulation/wokwi-demo1/`.
 - Archived official final single-Arduino Wokwi project (`480946866927629313`) files (`diagram.json`, `sketch.ino`, `libraries.txt`, `l298n.chip.*`) in `simulation/wokwi-current/`.

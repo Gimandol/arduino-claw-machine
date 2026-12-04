@@ -125,6 +125,11 @@ stateDiagram-v2
 ### Stage 3 (Final): Single Arduino Uno R3 Without Limit Switches (`480946866927629313`)
 ![Stage 3 Final Board](simulation/wokwi-current/board.png)
 
+### 3D Physics & Robotics Simulation (MuJoCo Studio + Blender CAD)
+![MuJoCo 3D Crane Game Simulation](simulation/mujoco-crane-sim/preview.png)
+
+> 2020 알루미늄 프레임, X/Y 벨트-풀리 갠트리, 10/20/30점 3홀 득점판 및 하부 리턴 슈트, 윈치·솔레노이드·3발 클로 물리 파지를 MuJoCo + Blender 메시로 검증한 3D 시뮬레이션입니다. → [simulation/mujoco-crane-sim/](simulation/mujoco-crane-sim/)
+
 | Topic | Earlier Stage (Archived) | Current Direction (Final) |
 |---|---|---|
 | Controller | Two Arduino Uno boards (linked UART → independent I/O split) | Single Arduino Uno R3 (`D0/D1` reserved) |
@@ -147,6 +152,8 @@ stateDiagram-v2
   - Stage 2 – Independent input-side board (`input`, archived): https://wokwi.com/projects/480317286008085505 → [simulation/wokwi-input-test/](simulation/wokwi-input-test/)
   - Stage 2 – Independent output-side board (archived): https://wokwi.com/projects/480317243630920705 → [simulation/wokwi-output-test/](simulation/wokwi-output-test/)
   - **Stage 3 – Final single-Arduino build (`Final one`, Current):** https://wokwi.com/projects/480946866927629313 → [simulation/wokwi-current/](simulation/wokwi-current/)
+- **3D Robotics Physics Simulation (MuJoCo + Blender CAD):**
+  - Interactive MuJoCo Studio simulation, CAD meshes, and preview: [simulation/mujoco-crane-sim/](simulation/mujoco-crane-sim/)
 - **Firmware:**
   - Final single-board firmware (derived from Wokwi `480946866927629313` with release-phase scoring & sensor-arming fixes): [firmware/current/claw_machine.ino](firmware/current/claw_machine.ino)
   - Untouched Wokwi final snapshot: [simulation/wokwi-current/sketch.ino](simulation/wokwi-current/sketch.ino)
