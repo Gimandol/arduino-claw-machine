@@ -50,8 +50,8 @@ The following original files referenced in the project history were **not presen
 - [ ] `인형뽑기-제어설계-A안.pdf` (Control design Plan A)
 - [ ] School-provided aluminum material specification PDFs (exact available stock dimensions)
 - [ ] School-provided bolt/nut specification PDFs
-- [ ] Original complete single-Arduino `.ino` source file (current `firmware/current/claw_machine.ino` is a clearly labeled reconstruction)
-- [ ] Current single-Arduino Wokwi `diagram.json` (only historical Project A & Project B were publicly linked and recovered)
+- [x] Original complete single-Arduino `.ino` source file (archived from Wokwi `480946866927629313` at `simulation/wokwi-current/sketch.ino`; hardware-adjusted version at `firmware/current/claw_machine.ino`)
+- [x] Current single-Arduino Wokwi `diagram.json` (archived from Wokwi `480946866927629313` at `simulation/wokwi-current/diagram.json`, with board screenshots for all 3 stages)
 - [ ] Final CAD / 2D mechanical drawings (`hardware/mechanical-drawings/`)
 - [ ] Physical circuit schematic & wiring photos (`hardware/circuit-diagrams/`, `hardware/photos/`)
 - [ ] Physical bench test records (`tests/*.md` are currently `Not tested`)

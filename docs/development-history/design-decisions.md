@@ -5,30 +5,31 @@
 ## DR-001: Arduino Controller Architecture (Two Boards → One Board)
 
 - **Topic:** Arduino controller architecture / 아두이노 보드 구성 / Arduinoボード構成
-- **Initial situation:** Two Arduino Uno R3 boards (Input board + Output board via `SoftwareSerial` UART) were considered due to I/O pin limitations.
+- **Initial situation:** Initially designed as two interconnected Arduino Uno R3 boards ("Crane game Demo-1", Wokwi `480097044793910273`) with full X/Y/Z limit switches. After judging that inter-board linking/synchronization would be difficult to operate reliably in practice, the team next considered splitting input and output onto two independently coded and operated boards (Wokwi `480317243630920705`).
 - **Alternatives:**
-  1. Two Uno R3 boards communicating over UART (tested in Wokwi Project A & B).
-  2. One Uno R3 board with a streamlined pin allocation.
-- **Decision:** Move to a single Arduino Uno R3 (`D0/D1` reserved for USB Serial).
-- **Reason:** Eliminates inter-board UART synchronization bugs, simplifies wiring, and reduces hardware cost/complexity.
-- **Consequences:** All I/O must fit within Uno R3 pins (`A3` remains spare); Z-axis limit switches were dropped from the current pin map.
-- **Status:** Current design direction (pending physical integration verification).
-- **Related files:** `docs/electronics/arduino-pin-map.md`, `simulation/wokwi-input-test/`, `simulation/wokwi-output-test/`
+  1. Two Uno R3 boards linked via UART (Stage 1: Wokwi `480097044793910273`).
+  2. Two Uno R3 boards split into independent input and output roles without tight linking (Stage 2: Wokwi `480317243630920705`).
+  3. One Uno R3 board with a streamlined pin allocation and no axis limit switches (Stage 3: Wokwi `480946866927629313`).
+- **Decision:** Move to a single Arduino Uno R3 (`D0/D1` reserved for USB Serial), finalized in Wokwi project `480946866927629313`.
+- **Reason:** Realistic fabrication and assembly constraints favored a single-board architecture; eliminates inter-board UART synchronization bugs, simplifies wiring, and reduces hardware cost/complexity.
+- **Consequences:** All I/O must fit within Uno R3 pins (`A3` remains spare); **all axis end-stop limit switches (X, Y, and Z) were intentionally removed** to fit the single-board pin budget.
+- **Status:** Finalized control/simulation architecture (pending physical integration verification).
+- **Related files:** `docs/electronics/arduino-pin-map.md`, `simulation/wokwi-input-test/`, `simulation/wokwi-output-test/`, `simulation/wokwi-current/`
 
 ---
 
-## DR-002: Z-Axis Positioning (Limit Switches → Preset Time-Based Control)
+## DR-002: Axis Limit Switches & Z-Axis Positioning (Limit Switches → Removed / Preset Time-Based Control)
 
-- **Topic:** Z-axis travel control / Z축 승강 제어 / Z軸昇降制御
-- **Initial situation:** Early control flowchart and Wokwi Project B used upper/lower limit switches (`Z_UPPER=A2`, `Z_LOWER=A3`) for Z-axis end detection.
+- **Topic:** Axis end-stop switches & Z-axis travel control / 각 축 리미트 스위치 제거 및 Z축 승강 제어 / 各軸リミットスイッチ廃止・Z軸昇降制御
+- **Initial situation:** Early control flowchart and Wokwi Project A/B included X/Y/Z limit switches (with `Z_UPPER=A2`, `Z_LOWER=A3` on the output board).
 - **Alternatives:**
-  1. Upper/lower limit switches with timeout fault detection.
-  2. Preset time-based open-loop motor run (`Z_DOWN_TIME`, `Z_UP_TIME`).
-- **Decision:** Adopt preset time-based Z-axis movement (`700 ms` initial placeholder values) in the current single-board pin map.
-- **Reason:** Simplifies mechanical switch mounting and frees I/O pins on the single Uno R3.
-- **Consequences:** Controller has **no position feedback**. Travel distance varies with voltage, load, and friction; mechanical end-stops and physical timing calibration are mandatory.
-- **Status:** Current design direction (unverified on hardware; known limitation).
-- **Related files:** `docs/control-system/z-axis-sequence.md`, `docs/mechanical/z-axis-mechanism.md`
+  1. Keep X/Y/Z limit switches (requires 2 Arduino boards or I/O expander).
+  2. Remove axis end-stop switches and use manual joystick control (X/Y) + preset time-based open-loop motor run (`Z_DOWN_TIME`, `Z_UP_TIME`) on a single Arduino Uno R3.
+- **Decision:** Remove all axis limit switches and adopt preset time-based Z-axis movement (`700 ms` initial placeholder values) in the final single-board design (`480946866927629313`).
+- **Reason:** Realistic fabrication environment constraints required consolidating to a single Arduino Uno R3; removing axis limit switches freed the necessary I/O pins and simplified mechanical switch mounting.
+- **Consequences:** Controller has **no position feedback** on X, Y, or Z axes. Travel distance varies with voltage, load, and friction; physical mechanical end-stops and real-hardware timing calibration are mandatory.
+- **Status:** Finalized control/simulation direction (unverified on hardware; known limitation).
+- **Related files:** `docs/control-system/z-axis-sequence.md`, `docs/mechanical/z-axis-mechanism.md`, `simulation/wokwi-current/`
 
 ---
 

@@ -104,11 +104,27 @@ stateDiagram-v2
 
 ---
 
-## 5. Development History Summary / 개발 이력 요약 / 開発履歴サマリー
+## 5. Development History & Board Evolution / 개발 이력 및 단계별 보드 변천 / 開発履歴とボード構成の変遷
 
-| Topic | Earlier Stage (Archived) | Current Direction |
+| Stage / 단계 | Wokwi Project | Architecture & Rationale / 구성 및 배경 |
 |---|---|---|
-| Controller | Two Arduino Uno boards via `SoftwareSerial` UART | Single Arduino Uno R3 (`D0/D1` reserved) |
+| **Stage 1 (Demo-1)** | [480097044793910273](https://wokwi.com/projects/480097044793910273) | 초기 2보드 연동 구상 (X/Y/Z 리미트 스위치 포함, 두 Arduino Uno 간 UART 연동) |
+| **Stage 2 (Split Test)** | [480317243630920705](https://wokwi.com/projects/480317243630920705) | 두 보드 연동의 현실적 어려움을 판단해 입력/출력 보드를 독립 코딩·작동으로 분리 검토 (출력 보드 독립 테스트) |
+| **Stage 3 (Final)** | [480946866927629313](https://wokwi.com/projects/480946866927629313) | 현실적 제작 여건상 **단일 Arduino Uno R3**로 통합하고, 핀 제약 해결을 위해 **각 축 끝 리미트 스위치 제거** |
+
+### Stage 1: Initial Two-Board Linked Demo (`480097044793910273`)
+![Stage 1 Board](simulation/wokwi-input-test/board.png)
+
+### Stage 2: Independent Output-Side Board Split (`480317243630920705`)
+![Stage 2 Board](simulation/wokwi-output-test/board.png)
+
+### Stage 3 (Final): Single Arduino Uno R3 Without Limit Switches (`480946866927629313`)
+![Stage 3 Final Board](simulation/wokwi-current/board.png)
+
+| Topic | Earlier Stage (Archived) | Current Direction (Final) |
+|---|---|---|
+| Controller | Two Arduino Uno boards (linked UART → independent I/O split) | Single Arduino Uno R3 (`D0/D1` reserved) |
+| Axis Limit Switches | X/Y/Z limit switches included | All axis end-stop limit switches removed |
 | Scoring Sensors | Wokwi photoresistor (LDR) modules | TCRT5000 reflective IR modules (x3) |
 | Motor Simulation | 6 LEDs + 220Ω resistors | 2x L298N drivers + 3x DC geared motors |
 | Z-Axis Control | Upper/lower limit switches (`A2/A3`) | Preset time-based movement (`700ms` initial, requires calibration) |
@@ -122,12 +138,13 @@ stateDiagram-v2
 
 ## 6. Key Links & Repository Navigation / 주요 링크 / 主要リンク
 
-- **Wokwi Simulations (Original Archived):**
-  - Input-side test (Project A): https://wokwi.com/projects/480097044793910273 → [simulation/wokwi-input-test/](simulation/wokwi-input-test/)
-  - Output-side test (Project B): https://wokwi.com/projects/480317243630920705 → [simulation/wokwi-output-test/](simulation/wokwi-output-test/)
-  - Current single-Arduino simulation notes: [simulation/wokwi-current/](simulation/wokwi-current/)
+- **Wokwi Simulations:**
+  - Stage 1 – Initial two-board demo (Project A, archived): https://wokwi.com/projects/480097044793910273 → [simulation/wokwi-input-test/](simulation/wokwi-input-test/)
+  - Stage 2 – Independent output-side test (Project B, archived): https://wokwi.com/projects/480317243630920705 → [simulation/wokwi-output-test/](simulation/wokwi-output-test/)
+  - **Stage 3 – Final single-Arduino build (Current):** https://wokwi.com/projects/480946866927629313 → [simulation/wokwi-current/](simulation/wokwi-current/)
 - **Firmware:**
-  - Reconstructed current single-board firmware: [firmware/current/claw_machine.ino](firmware/current/claw_machine.ino)
+  - Final single-board firmware (derived from Wokwi `480946866927629313` with release-phase scoring & sensor-arming fixes): [firmware/current/claw_machine.ino](firmware/current/claw_machine.ino)
+  - Untouched Wokwi final snapshot: [simulation/wokwi-current/sketch.ino](simulation/wokwi-current/sketch.ino)
   - Recovered historical prototypes: [firmware/prototypes/](firmware/prototypes/)
 - **Mechanical Design:** [docs/mechanical/mechanical-overview.md](docs/mechanical/mechanical-overview.md)
 - **Electronics & Safety:** [docs/electronics/system-architecture.md](docs/electronics/system-architecture.md) | [docs/electronics/safety-checklist.md](docs/electronics/safety-checklist.md)

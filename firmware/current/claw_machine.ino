@@ -1,72 +1,96 @@
 /*
  * ============================================================================
  * Doshisha University – Mechanical Systems Engineering
- * Arduino Claw Machine Controller (Single Arduino Uno R3 Architecture)
+ * Arduino Claw Machine Controller (Final Single Arduino Uno R3 Architecture)
  *
- * [IMPORTANT NOTICE / 중요 안내 / 重要事項]
- * This file is a RECONSTRUCTED IMPLEMENTATION based on the current single-board
- * specification (Phase 5+). It is NOT an unverified historical original file.
- * - Initial timing values (Z_DOWN_TIME, Z_UP_TIME = 700 ms) are placeholders
- *   and MUST be calibrated on physical hardware.
- * - LCD I2C address (0x27), TCRT5000 active polarity, relay trigger polarity,
- *   and motor direction polarity MUST be verified before full-power operation.
+ * Base Source: Official Wokwi Project 480946866927629313
+ *   https://wokwi.com/projects/480946866927629313
+ *   (Untouched Wokwi snapshot: simulation/wokwi-current/sketch.ino)
+ *
+ * Improvements applied over the Wokwi snapshot for physical hardware:
+ *   1. updateSensors(): Allow scoring during RELEASE_DOWN and RELEASE_UP
+ *      (only skip WAIT_START and GAME_OVER) so balls dropped during the
+ *      Z-axis release sequence are not missed.
+ *   2. scoreSensorsArmed: Wait until all 3 sensors read inactive after
+ *      startGame() to prevent false scoring on startup.
+ *
+ * Pre-operation hardware checks:
+ *   - Verify LCD I2C address (0x27 vs 0x3F), SENSOR_ACTIVE_STATE,
+ *     RELAY_ACTIVE_LOW, and X/Y/Z motor directions.
+ *   - Calibrate Z_DOWN_TIME and Z_UP_TIME (700 ms initial values) on hardware.
  * ============================================================================
  */
 
 #include <Wire.h>
 #include <LiquidCrystal_I2C.h>
 
-// ============================================================================
-// ピン定義 (핀 정의)
-// ============================================================================
-const int PIN_JOY_X        = A0; // ジョイスティックX軸 (조이스틱 X축)
-const int PIN_JOY_Y        = A1; // ジョイスティックY軸 (조이스틱 Y축)
-const int PIN_BUZZER       = A2; // パッシブブザー (패시브 부저)
-// A3: 予備ピン (예비 핀)
-// A4: I2C SDA, A5: I2C SCL
-
-const int PIN_BTN_START    = 2;  // STARTボタン (START 버튼, INPUT_PULLUP)
-const int PIN_BTN_GRAB     = 3;  // GRAB/RELEASE統合ボタン (통합 버튼, INPUT_PULLUP)
-
-const int PIN_SENSOR_1     = 4;  // 得点センサ1 (득점 센서 1: 10점)
-const int PIN_SENSOR_2     = 5;  // 得点センサ2 (득점 센서 2: 20점)
-const int PIN_SENSOR_3     = 6;  // 得点センサ3 (득점 센서 3: 30점)
-
-const int PIN_X_IN1        = 7;  // L298N #1 IN1 (X軸モータ)
-const int PIN_X_IN2        = 8;  // L298N #1 IN2 (X軸モータ)
-const int PIN_Y_IN1        = 9;  // L298N #1 IN3 (Y軸モータ)
-const int PIN_Y_IN2        = 10; // L298N #1 IN4 (Y軸モータ)
-const int PIN_Z_IN1        = 11; // L298N #2 IN1 (Z軸モータ)
-const int PIN_Z_IN2        = 12; // L298N #2 IN2 (Z軸モータ)
-
-const int PIN_SOLENOID     = 13; // ソレノイドリレー制御 (솔레노이드 릴레이 제어)
-
-// ============================================================================
-// 設定パラメータ・極性定数 (설정 파라미터 및 극성 상수 - 실기 검증 필요)
-// ============================================================================
-const unsigned long GAME_TIME    = 60000UL; // 制限時間60秒 (제한 시간 60초)
-const unsigned long Z_DOWN_TIME  = 700UL;   // Z軸下降時間・初期値 (Z축 하강 시간·초기값)
-const unsigned long Z_UP_TIME    = 700UL;   // Z軸上昇時間・初期値 (Z축 상승 시간·초기값)
-const unsigned long DEBOUNCE_MS  = 40UL;    // ボタンチャタリング防止 (버튼 디바운스)
-const unsigned long SERIAL_MS    = 500UL;   // デバッグ出力周期 (시리얼 디버그 주기)
-
-const int JOY_CENTER             = 512;
-const int JOY_DEADZONE           = 120;     // ジョイスティック不感帯 (조이스틱 데드존)
-
-// 実機テストで極性を確認すること (실기 테스트로 극성 확인 필수)
-const int SENSOR_ACTIVE_STATE    = LOW;     // TCRT5000検出時の出力 (검출 시 출력 극성)
-const int RELAY_ON_STATE         = HIGH;    // リレーON極性 (릴레이 ON 극성)
-const int RELAY_OFF_STATE        = LOW;     // リレーOFF極性 (릴레이 OFF 극성)
-
-const int SENSOR_PINS[3]         = { PIN_SENSOR_1, PIN_SENSOR_2, PIN_SENSOR_3 };
-const int SENSOR_POINTS[3]       = { 10, 20, 30 };
-
-// LCDアドレス 0x27 は暫定値 (0x3F の可能性あり、実機で確認)
+// =====================================
+// LCD
+// =====================================
 LiquidCrystal_I2C lcd(0x27, 16, 2);
 
-// ============================================================================
-// ゲーム状態定義 (게임 상태 정의)
-// ============================================================================
+// =====================================
+// Input pins
+// =====================================
+const int JOY_X = A0;
+const int JOY_Y = A1;
+
+const int START_BTN = 2;
+const int GRAB_BTN  = 3;
+
+const int SENSOR_1 = 4;
+const int SENSOR_2 = 5;
+const int SENSOR_3 = 6;
+
+// =====================================
+// Output pins
+// =====================================
+const int X_FORWARD  = 7;
+const int X_BACKWARD = 8;
+
+const int Y_FORWARD  = 9;
+const int Y_BACKWARD = 10;
+
+const int Z_DOWN = 11;
+const int Z_UP   = 12;
+
+const int RELAY_PIN  = 13;
+const int BUZZER_PIN = A2;
+
+// =====================================
+// Settings
+// =====================================
+
+// 릴레이 작동 논리
+const bool RELAY_ACTIVE_LOW = false;
+
+// 센서 감지 논리
+// 센서 값이 LOW일 때 감지되면 LOW 유지
+// HIGH일 때 감지되면 HIGH로 변경
+const int SENSOR_ACTIVE_STATE = LOW;
+
+// 게임 제한 시간
+const unsigned long GAME_TIME = 60000UL; // 60초
+
+// 득점
+const int SCORE_1 = 10;
+const int SCORE_2 = 20;
+const int SCORE_3 = 30;
+
+// Z축 이동 시간 (실기 캘리브레이션 필요)
+const unsigned long Z_DOWN_TIME = 700;
+const unsigned long Z_UP_TIME   = 700;
+
+// 조이스틱 임계값
+const int JOY_LOW  = 350;
+const int JOY_HIGH = 670;
+
+// 버튼 채터링 방지
+const unsigned long DEBOUNCE_TIME = 40;
+
+// =====================================
+// Game state
+// =====================================
 enum GameState {
   WAIT_START,
   READY,
@@ -76,416 +100,440 @@ enum GameState {
   GAME_OVER
 };
 
-GameState currentState = WAIT_START;
+GameState gameState = WAIT_START;
 
-// ============================================================================
-// 状態変数 (상태 변수)
-// ============================================================================
-unsigned long gameStartMillis  = 0;
-unsigned long zPhaseStartMillis = 0;
-unsigned long lastSerialMillis = 0;
+unsigned long gameStartTime  = 0;
+unsigned long stateStartTime = 0;
 
-unsigned long score            = 0;
-int lastDisplayedSec           = -1;
-unsigned long lastDisplayedScore = 999999UL;
-GameState lastDisplayedState   = GAME_OVER;
+unsigned long remainingTime = GAME_TIME;
 
-// センサ開始時誤検知防止用フラグ (센서 시작 시 오검출 방지 플래그)
-bool scoreSensorsArmed         = false;
-bool prevSensorActive[3]       = { false, false, false };
+int score = 0;
 
-// ボタンデバウンス構造体 (버튼 디바운스 구조체)
-struct DebouncedButton {
-  int pin;
-  bool lastReading;
-  bool stableState;
-  unsigned long lastChangeMillis;
-};
+// =====================================
+// Button states
+// =====================================
+bool startStable = HIGH;
+bool grabStable  = HIGH;
 
-DebouncedButton btnStart = { PIN_BTN_START, HIGH, HIGH, 0 };
-DebouncedButton btnGrab  = { PIN_BTN_GRAB,  HIGH, HIGH, 0 };
+bool startLastReading = HIGH;
+bool grabLastReading  = HIGH;
 
-// ============================================================================
-// ヘルパー関数: ボタン・モータ・ソレノイド (헬퍼 함수: 버튼·모터·솔레노이드)
-// ============================================================================
+unsigned long startChangeTime = 0;
+unsigned long grabChangeTime  = 0;
 
-// ボタンの押下エッジ(HIGH -> LOW)を1ループにつき1回だけ検出する
-// (버튼의 눌림 에지(HIGH -> LOW)를 루프당 1회만 검출한다)
-bool pollButtonPressed(DebouncedButton &btn, unsigned long now) {
-  bool reading = digitalRead(btn.pin);
-  if (reading != btn.lastReading) {
-    btn.lastChangeMillis = now;
-    btn.lastReading = reading;
+// =====================================
+// Sensor states
+// =====================================
+bool scoreSensorsArmed = false;
+bool sensor1WasActive  = false;
+bool sensor2WasActive  = false;
+bool sensor3WasActive  = false;
+
+// =====================================
+// Update timers
+// =====================================
+unsigned long lastDisplayTime = 0;
+unsigned long lastSerialTime  = 0;
+
+// =====================================
+// Basic control
+// =====================================
+void allMotorLedsOff() {
+  digitalWrite(X_FORWARD, LOW);
+  digitalWrite(X_BACKWARD, LOW);
+
+  digitalWrite(Y_FORWARD, LOW);
+  digitalWrite(Y_BACKWARD, LOW);
+
+  digitalWrite(Z_DOWN, LOW);
+  digitalWrite(Z_UP, LOW);
+}
+
+void relayControl(bool on) {
+  if (RELAY_ACTIVE_LOW) {
+    digitalWrite(RELAY_PIN, on ? LOW : HIGH);
+  } else {
+    digitalWrite(RELAY_PIN, on ? HIGH : LOW);
   }
-  if ((now - btn.lastChangeMillis) >= DEBOUNCE_MS) {
-    if (reading != btn.stableState) {
-      btn.stableState = reading;
-      if (btn.stableState == LOW) {
+}
+
+void stopAllOutputs() {
+  allMotorLedsOff();
+  relayControl(false);
+  noTone(BUZZER_PIN);
+}
+
+// =====================================
+// Button debounce
+// =====================================
+bool buttonPressed(
+  int pin,
+  bool &stableState,
+  bool &lastReading,
+  unsigned long &changeTime
+) {
+  bool reading = digitalRead(pin);
+
+  if (reading != lastReading) {
+    changeTime = millis();
+    lastReading = reading;
+  }
+
+  if (millis() - changeTime >= DEBOUNCE_TIME) {
+    if (reading != stableState) {
+      stableState = reading;
+
+      if (stableState == LOW) {
         return true;
       }
     }
   }
+
   return false;
 }
 
-// ソレノイドリレーの出力を設定する
-// (솔레노이드 릴레이 출력을 설정한다)
-void setSolenoid(bool on) {
-  digitalWrite(PIN_SOLENOID, on ? RELAY_ON_STATE : RELAY_OFF_STATE);
-}
-
-// X/Y軸モータを停止する
-// (X/Y축 모터를 정지한다)
-void stopXYMotors() {
-  digitalWrite(PIN_X_IN1, LOW);
-  digitalWrite(PIN_X_IN2, LOW);
-  digitalWrite(PIN_Y_IN1, LOW);
-  digitalWrite(PIN_Y_IN2, LOW);
-}
-
-// Z軸モータを停止する
-// (Z축 모터를 정지한다)
-void stopZMotor() {
-  digitalWrite(PIN_Z_IN1, LOW);
-  digitalWrite(PIN_Z_IN2, LOW);
-}
-
-// 全モータを停止する
-// (모든 모터를 정지한다)
-void stopAllMotors() {
-  stopXYMotors();
-  stopZMotor();
-}
-
-// ============================================================================
-// 主要制御関数 (주요 제어 함수)
-// ============================================================================
-
-// ゲーム開始時の初期化処理
-// (게임 시작 시 초기화 처리)
-void startGame(unsigned long now) {
-  stopAllMotors();
-  setSolenoid(false);
+// =====================================
+// Start game
+// =====================================
+void startGame() {
+  stopAllOutputs();
 
   score = 0;
-  gameStartMillis = now;
+  remainingTime = GAME_TIME;
+
   scoreSensorsArmed = false;
-  for (int i = 0; i < 3; i++) {
-    prevSensorActive[i] = false;
-  }
+  sensor1WasActive  = false;
+  sensor2WasActive  = false;
+  sensor3WasActive  = false;
 
-  currentState = READY;
-  lastDisplayedSec = -1;
-  lastDisplayedScore = 999999UL;
+  gameStartTime = millis();
 
-  tone(PIN_BUZZER, 1200, 120);
-  Serial.println(F("[EVENT] GAME START"));
+  gameState = READY;
+
+  tone(BUZZER_PIN, 1500, 150);
+
+  Serial.println("GAME START");
 }
 
-// ゲーム終了時の安全停止処理
-// (게임 종료 시 안전 정지 처리)
-void endGame() {
-  stopAllMotors();
-  setSolenoid(false);
-  currentState = GAME_OVER;
+// =====================================
+// GRAB / RELEASE control
+// =====================================
+void handleGrabRelease() {
+  if (gameState == READY) {
+    // 첫 번째 입력: GRAB
+    // 솔레노이드 ON 상태를 계속 유지
+    relayControl(true);
 
-  tone(PIN_BUZZER, 600, 300);
-  Serial.print(F("[EVENT] GAME OVER | FINAL SCORE: "));
-  Serial.println(score);
-}
+    gameState = GRABBED;
 
-// 残り時間の更新とタイムアップ判定（最優先）
-// (남은 시간 갱신 및 타임업 판정 - 최우선)
-void updateGameTimer(unsigned long now) {
-  if (currentState == WAIT_START || currentState == GAME_OVER) {
-    return;
+    tone(BUZZER_PIN, 1200, 100);
+
+    Serial.println("GRAB: SOLENOID ON");
   }
-  if ((now - gameStartMillis) >= GAME_TIME) {
-    endGame();
-  }
-}
+  else if (gameState == GRABBED) {
+    // 두 번째 입력: RELEASE
+    // 솔레노이드 OFF
+    relayControl(false);
 
-// ジョイスティックによるX/Y軸手動制御
-// (조이스틱에 의한 X/Y축 수동 제어)
-void updateJoystick() {
-  // READY と GRABBED 状態のみX/Y移動を許可
-  // (READY 및 GRABBED 상태에서만 X/Y 이동 허용)
-  if (currentState != READY && currentState != GRABBED) {
-    stopXYMotors();
-    return;
-  }
+    // Z축 하강 시작
+    allMotorLedsOff();
 
-  int joyX = analogRead(PIN_JOY_X);
-  int joyY = analogRead(PIN_JOY_Y);
+    digitalWrite(Z_DOWN, HIGH);
 
-  // X軸方向制御 (X축 방향 제어)
-  if (joyX < (JOY_CENTER - JOY_DEADZONE)) {
-    digitalWrite(PIN_X_IN1, HIGH);
-    digitalWrite(PIN_X_IN2, LOW);
-  } else if (joyX > (JOY_CENTER + JOY_DEADZONE)) {
-    digitalWrite(PIN_X_IN1, LOW);
-    digitalWrite(PIN_X_IN2, HIGH);
-  } else {
-    digitalWrite(PIN_X_IN1, LOW);
-    digitalWrite(PIN_X_IN2, LOW);
-  }
+    gameState = RELEASE_DOWN;
+    stateStartTime = millis();
 
-  // Y軸方向制御 (Y축 방향 제어)
-  if (joyY < (JOY_CENTER - JOY_DEADZONE)) {
-    digitalWrite(PIN_Y_IN1, HIGH);
-    digitalWrite(PIN_Y_IN2, LOW);
-  } else if (joyY > (JOY_CENTER + JOY_DEADZONE)) {
-    digitalWrite(PIN_Y_IN1, LOW);
-    digitalWrite(PIN_Y_IN2, HIGH);
-  } else {
-    digitalWrite(PIN_Y_IN1, LOW);
-    digitalWrite(PIN_Y_IN2, LOW);
+    tone(BUZZER_PIN, 800, 100);
+
+    Serial.println("RELEASE: SOLENOID OFF, Z DOWN");
   }
 }
 
-// GRAB/RELEASE 統合ボタンの状態遷移処理
-// (GRAB/RELEASE 통합 버튼 상태 전이 처리)
-void handleGrabRelease(bool grabPressed, unsigned long now) {
-  if (!grabPressed) {
-    return;
-  }
+// =====================================
+// Z-axis sequence
+// =====================================
+void updateZAxis() {
+  unsigned long now = millis();
 
-  if (currentState == READY) {
-    // 1回目押下: ソレノイドを連続ONにし、GRABBED状態へ
-    // (1차 입력: 솔레노이드를 연속 ON하고 GRABBED 상태로 전이)
-    setSolenoid(true);
-    currentState = GRABBED;
-    tone(PIN_BUZZER, 1500, 80);
-    Serial.println(F("[STATE] READY -> GRABBED (Solenoid ON)"));
-  } else if (currentState == GRABBED) {
-    // 2回目押下: ソレノイドをOFFにし、Z軸下降シーケンス開始
-    // (2차 입력: 솔레노이드를 OFF하고 Z축 하강 시퀀스 시작)
-    setSolenoid(false);
-    stopXYMotors();
-    digitalWrite(PIN_Z_IN1, HIGH);
-    digitalWrite(PIN_Z_IN2, LOW);
-    zPhaseStartMillis = now;
-    currentState = RELEASE_DOWN;
-    tone(PIN_BUZZER, 1000, 80);
-    Serial.println(F("[STATE] GRABBED -> RELEASE_DOWN (Solenoid OFF)"));
-  }
-  // RELEASE_DOWN / RELEASE_UP 中の追加押下は無視する
-  // (RELEASE_DOWN / RELEASE_UP 중 추가 입력은 무시)
-}
+  switch (gameState) {
+    case RELEASE_DOWN:
+      if (now - stateStartTime >= Z_DOWN_TIME) {
+        digitalWrite(Z_DOWN, LOW);
+        digitalWrite(Z_UP, HIGH);
 
-// Z軸の時間制御昇降シーケンス
-// (Z축 시간 기반 승강 시퀀스)
-void updateZAxis(unsigned long now) {
-  if (currentState == RELEASE_DOWN) {
-    if ((now - zPhaseStartMillis) >= Z_DOWN_TIME) {
-      stopZMotor();
-      digitalWrite(PIN_Z_IN1, LOW);
-      digitalWrite(PIN_Z_IN2, HIGH);
-      zPhaseStartMillis = now;
-      currentState = RELEASE_UP;
-      Serial.println(F("[STATE] RELEASE_DOWN -> RELEASE_UP"));
-    }
-  } else if (currentState == RELEASE_UP) {
-    if ((now - zPhaseStartMillis) >= Z_UP_TIME) {
-      stopZMotor();
-      currentState = READY;
-      Serial.println(F("[STATE] RELEASE_UP -> READY"));
-    }
-  }
-}
+        gameState = RELEASE_UP;
+        stateStartTime = now;
 
-// 得点センサの読み取り・Arming・立ち上がりエッジ検出
-// (득점 센서 읽기·Arming·상승 에지 검출)
-void updateSensors() {
-  if (currentState == WAIT_START || currentState == GAME_OVER) {
-    return;
-  }
-
-  bool activeNow[3];
-  bool anyActive = false;
-  for (int i = 0; i < 3; i++) {
-    activeNow[i] = (digitalRead(SENSOR_PINS[i]) == SENSOR_ACTIVE_STATE);
-    if (activeNow[i]) {
-      anyActive = true;
-    }
-  }
-
-  // 開始時誤検知防止: 全センサが非検出状態になるまでArmしない
-  // (시작 시 오검출 방지: 모든 센서가 비검출 상태가 될 때까지 Arm 보류)
-  if (!scoreSensorsArmed) {
-    if (!anyActive) {
-      scoreSensorsArmed = true;
-      for (int i = 0; i < 3; i++) {
-        prevSensorActive[i] = false;
+        Serial.println("Z UP");
       }
-      Serial.println(F("[SENSOR] All sensors clear -> ARMED"));
-    }
-    return;
-  }
+      break;
 
-  // 非検出 -> 検出の遷移時のみ1回加算
-  // (비검출 -> 검출 전이 시에만 1회 가산)
-  for (int i = 0; i < 3; i++) {
-    if (activeNow[i] && !prevSensorActive[i]) {
-      score += SENSOR_POINTS[i];
-      tone(PIN_BUZZER, 1800, 100);
-      Serial.print(F("[SCORE] Sensor "));
-      Serial.print(i + 1);
-      Serial.print(F(" +"));
-      Serial.print(SENSOR_POINTS[i]);
-      Serial.print(F(" -> Total: "));
-      Serial.println(score);
-    }
-    prevSensorActive[i] = activeNow[i];
+    case RELEASE_UP:
+      if (now - stateStartTime >= Z_UP_TIME) {
+        digitalWrite(Z_UP, LOW);
+
+        gameState = READY;
+
+        Serial.println("RELEASE COMPLETE");
+      }
+      break;
+
+    default:
+      break;
   }
 }
 
-// LCD表示の更新（ちらつき防止のため変化時のみ描画）
-// (LCD 표시 갱신 - 깜빡임 방지를 위해 값 변경 시에만 출력)
-void updateLCD(unsigned long now) {
-  if (currentState == WAIT_START) {
-    if (lastDisplayedState != WAIT_START) {
-      lcd.clear();
-      lcd.setCursor(0, 0);
-      lcd.print("CLAW MACHINE");
-      lcd.setCursor(0, 1);
-      lcd.print("PRESS START");
-      lastDisplayedState = WAIT_START;
+// =====================================
+// Joystick control
+// =====================================
+void updateJoystick() {
+  // 게임 중이 아니거나 Z축 동작 중이면 정지
+  if (gameState != READY && gameState != GRABBED) {
+    digitalWrite(X_FORWARD, LOW);
+    digitalWrite(X_BACKWARD, LOW);
+    digitalWrite(Y_FORWARD, LOW);
+    digitalWrite(Y_BACKWARD, LOW);
+    return;
+  }
+
+  int xValue = analogRead(JOY_X);
+  int yValue = analogRead(JOY_Y);
+
+  // X axis
+  digitalWrite(X_FORWARD, LOW);
+  digitalWrite(X_BACKWARD, LOW);
+
+  if (xValue < JOY_LOW) {
+    digitalWrite(X_BACKWARD, HIGH);
+  }
+  else if (xValue > JOY_HIGH) {
+    digitalWrite(X_FORWARD, HIGH);
+  }
+
+  // Y axis
+  digitalWrite(Y_FORWARD, LOW);
+  digitalWrite(Y_BACKWARD, LOW);
+
+  if (yValue < JOY_LOW) {
+    digitalWrite(Y_FORWARD, HIGH);
+  }
+  else if (yValue > JOY_HIGH) {
+    digitalWrite(Y_BACKWARD, HIGH);
+  }
+}
+
+// =====================================
+// Sensor scoring
+// =====================================
+void updateSensors() {
+  // 게임 진행 중(READY, GRABBED, RELEASE_DOWN, RELEASE_UP) 모두 득점 감지
+  if (gameState == WAIT_START || gameState == GAME_OVER) {
+    return;
+  }
+
+  bool s1 = (digitalRead(SENSOR_1) == SENSOR_ACTIVE_STATE);
+  bool s2 = (digitalRead(SENSOR_2) == SENSOR_ACTIVE_STATE);
+  bool s3 = (digitalRead(SENSOR_3) == SENSOR_ACTIVE_STATE);
+
+  // 시작 시 오검출 방지: 모든 센서가 비감지 상태일 때 Arm
+  if (!scoreSensorsArmed) {
+    if (!s1 && !s2 && !s3) {
+      scoreSensorsArmed = true;
+      sensor1WasActive  = false;
+      sensor2WasActive  = false;
+      sensor3WasActive  = false;
+      Serial.println("SENSORS ARMED");
     }
     return;
   }
 
-  if (currentState == GAME_OVER) {
-    if (lastDisplayedState != GAME_OVER) {
-      lcd.clear();
-      lcd.setCursor(0, 0);
-      lcd.print("GAME OVER");
-      lcd.setCursor(0, 1);
-      char buf[17];
-      snprintf(buf, sizeof(buf), "SCORE: %06lu", score);
-      lcd.print(buf);
-      lastDisplayedState = GAME_OVER;
-    }
+  // Sensor 1
+  if (s1 && !sensor1WasActive) {
+    score += SCORE_1;
+    tone(BUZZER_PIN, 1000, 150);
+    Serial.println("SENSOR 1: +10");
+  }
+
+  // Sensor 2
+  if (s2 && !sensor2WasActive) {
+    score += SCORE_2;
+    tone(BUZZER_PIN, 1300, 150);
+    Serial.println("SENSOR 2: +20");
+  }
+
+  // Sensor 3
+  if (s3 && !sensor3WasActive) {
+    score += SCORE_3;
+    tone(BUZZER_PIN, 1600, 150);
+    Serial.println("SENSOR 3: +30");
+  }
+
+  // 감지 상태 기억: 계속 가려져 있어도 중복 득점하지 않음
+  sensor1WasActive = s1;
+  sensor2WasActive = s2;
+  sensor3WasActive = s3;
+}
+
+// =====================================
+// Game timer
+// =====================================
+void updateGameTimer() {
+  if (gameState == WAIT_START || gameState == GAME_OVER) {
     return;
   }
 
-  unsigned long elapsed = now - gameStartMillis;
-  int remainingSec = (elapsed >= GAME_TIME) ? 0 : (int)((GAME_TIME - elapsed + 999UL) / 1000UL);
+  unsigned long elapsed = millis() - gameStartTime;
 
-  if (lastDisplayedState == WAIT_START || lastDisplayedState == GAME_OVER) {
+  if (elapsed >= GAME_TIME) {
+    remainingTime = 0;
+
+    stopAllOutputs();
+
+    gameState = GAME_OVER;
+
     lcd.clear();
-    lastDisplayedSec = -1;
-    lastDisplayedScore = 999999UL;
-  }
-  lastDisplayedState = currentState;
 
-  if (remainingSec != lastDisplayedSec) {
-    char line0[17];
-    snprintf(line0, sizeof(line0), "TIME: %2d sec    ", remainingSec);
-    lcd.setCursor(0, 0);
-    lcd.print(line0);
-    lastDisplayedSec = remainingSec;
-  }
+    Serial.println("GAME OVER");
 
-  if (score != lastDisplayedScore) {
-    char line1[17];
-    snprintf(line1, sizeof(line1), "SCORE: %06lu   ", score);
-    lcd.setCursor(0, 1);
-    lcd.print(line1);
-    lastDisplayedScore = score;
-  }
-}
+    tone(BUZZER_PIN, 500, 500);
 
-// シリアルモニタへの定期デバッグ出力
-// (시리얼 모니터 주기적 디버그 출력)
-void updateSerial(unsigned long now) {
-  if ((now - lastSerialMillis) < SERIAL_MS) {
     return;
   }
-  lastSerialMillis = now;
 
-  Serial.print(F("STATE="));
-  Serial.print((int)currentState);
-  Serial.print(F(" | JOY=("));
-  Serial.print(analogRead(PIN_JOY_X));
-  Serial.print(F(","));
-  Serial.print(analogRead(PIN_JOY_Y));
-  Serial.print(F(") | SENS=("));
-  Serial.print(digitalRead(PIN_SENSOR_1));
-  Serial.print(F(","));
-  Serial.print(digitalRead(PIN_SENSOR_2));
-  Serial.print(F(","));
-  Serial.print(digitalRead(PIN_SENSOR_3));
-  Serial.print(F(") | ARMED="));
-  Serial.print(scoreSensorsArmed ? 1 : 0);
-  Serial.print(F(" | SCORE="));
-  Serial.println(score);
+  remainingTime = GAME_TIME - elapsed;
 }
 
-// ============================================================================
-// setup() / loop()
-// ============================================================================
+// =====================================
+// LCD display
+// =====================================
+void updateLCD() {
+  unsigned long now = millis();
+
+  if (now - lastDisplayTime < 200) {
+    return;
+  }
+
+  lastDisplayTime = now;
+
+  unsigned long seconds = (remainingTime + 999) / 1000;
+
+  char line1[17];
+  char line2[17];
+
+  snprintf(line1, sizeof(line1), "TIME: %02lu sec    ", seconds);
+  snprintf(line2, sizeof(line2), "SCORE: %06d   ", score);
+
+  lcd.setCursor(0, 0);
+  lcd.print(line1);
+
+  lcd.setCursor(0, 1);
+  lcd.print(line2);
+}
+
+// =====================================
+// Serial Monitor
+// =====================================
+void updateSerial() {
+  unsigned long now = millis();
+
+  if (now - lastSerialTime < 500) {
+    return;
+  }
+
+  lastSerialTime = now;
+
+  Serial.print("TIME: ");
+  Serial.print((remainingTime + 999) / 1000);
+
+  Serial.print(" | SCORE: ");
+  Serial.print(score);
+
+  Serial.print(" | X: ");
+  Serial.print(analogRead(JOY_X));
+
+  Serial.print(" | Y: ");
+  Serial.print(analogRead(JOY_Y));
+
+  Serial.print(" | STATE: ");
+  Serial.println((int)gameState);
+}
+
+// =====================================
+// Setup
+// =====================================
 void setup() {
-  Serial.begin(115200);
+  Serial.begin(9600);
 
-  pinMode(PIN_BTN_START, INPUT_PULLUP);
-  pinMode(PIN_BTN_GRAB,  INPUT_PULLUP);
+  pinMode(START_BTN, INPUT_PULLUP);
+  pinMode(GRAB_BTN, INPUT_PULLUP);
 
-  pinMode(PIN_SENSOR_1, INPUT);
-  pinMode(PIN_SENSOR_2, INPUT);
-  pinMode(PIN_SENSOR_3, INPUT);
+  pinMode(SENSOR_1, INPUT);
+  pinMode(SENSOR_2, INPUT);
+  pinMode(SENSOR_3, INPUT);
 
-  pinMode(PIN_X_IN1, OUTPUT);
-  pinMode(PIN_X_IN2, OUTPUT);
-  pinMode(PIN_Y_IN1, OUTPUT);
-  pinMode(PIN_Y_IN2, OUTPUT);
-  pinMode(PIN_Z_IN1, OUTPUT);
-  pinMode(PIN_Z_IN2, OUTPUT);
+  pinMode(X_FORWARD, OUTPUT);
+  pinMode(X_BACKWARD, OUTPUT);
 
-  pinMode(PIN_SOLENOID, OUTPUT);
-  pinMode(PIN_BUZZER, OUTPUT);
+  pinMode(Y_FORWARD, OUTPUT);
+  pinMode(Y_BACKWARD, OUTPUT);
 
-  stopAllMotors();
-  setSolenoid(false);
-  noTone(PIN_BUZZER);
+  pinMode(Z_DOWN, OUTPUT);
+  pinMode(Z_UP, OUTPUT);
+
+  pinMode(RELAY_PIN, OUTPUT);
+  pinMode(BUZZER_PIN, OUTPUT);
+
+  stopAllOutputs();
 
   lcd.init();
   lcd.backlight();
 
-  Serial.println(F("Claw Machine Controller Initialized (Reconstructed Single-Uno Firmware)"));
+  lcd.setCursor(0, 0);
+  lcd.print("TIME: 60 sec    ");
+
+  lcd.setCursor(0, 1);
+  lcd.print("SCORE: 000000   ");
+
+  Serial.println("CRANE TEST READY");
 }
 
+// =====================================
+// Main loop
+// =====================================
 void loop() {
-  unsigned long now = millis();
-
-  // 1. ボタン読み取り（デバウンス付き・1ループ1回）
-  // (버튼 읽기 - 디바운스 포함, 루프당 1회)
-  bool startPressed = pollButtonPressed(btnStart, now);
-  bool grabPressed  = pollButtonPressed(btnGrab, now);
-
-  if (startPressed && (currentState == WAIT_START || currentState == GAME_OVER)) {
-    startGame(now);
+  // START button
+  if (buttonPressed(
+    START_BTN,
+    startStable,
+    startLastReading,
+    startChangeTime
+  )) {
+    if (gameState == WAIT_START || gameState == GAME_OVER) {
+      startGame();
+    }
   }
 
-  // 2. ゲームタイマ更新（タイムアップ最優先）
-  // (게임 타이머 갱신 - 타임업 최우선)
-  updateGameTimer(now);
+  // GRAB / RELEASE button
+  if (buttonPressed(
+    GRAB_BTN,
+    grabStable,
+    grabLastReading,
+    grabChangeTime
+  )) {
+    if (gameState == READY || gameState == GRABBED) {
+      handleGrabRelease();
+    }
+  }
 
-  // 3. ジョイスティック制御 (조이스틱 제어)
-  updateJoystick();
+  updateGameTimer();
 
-  // 4. GRAB/RELEASE状態遷移 (GRAB/RELEASE 상태 전이)
-  handleGrabRelease(grabPressed, now);
+  // 게임 종료 시 나머지 제어 중단
+  if (gameState != GAME_OVER) {
+    updateZAxis();
+    updateJoystick();
+    updateSensors();
+  }
 
-  // 5. Z軸昇降シーケンス (Z축 승강 시퀀스)
-  updateZAxis(now);
-
-  // 6. 得点センサ処理 (득점 센서 처리)
-  updateSensors();
-
-  // 7. LCD表示更新 (LCD 표시 갱신)
-  updateLCD(now);
-
-  // 8. シリアルデバッグ出力 (시리얼 디버그 출력)
-  updateSerial(now);
+  updateLCD();
+  updateSerial();
 }
