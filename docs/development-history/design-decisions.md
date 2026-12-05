@@ -25,10 +25,10 @@
 - **Alternatives:**
   1. Keep X/Y/Z limit switches (requires 2 Arduino boards or I/O expander).
   2. Remove axis end-stop switches and use manual joystick control (X/Y) + preset time-based open-loop motor run (`Z_DOWN_TIME`, `Z_UP_TIME`) on a single Arduino Uno R3.
-- **Decision:** Remove all axis limit switches and adopt preset time-based Z-axis movement (`700 ms` initial placeholder values) in the final single-board design (`480946866927629313`).
+- **Decision:** Remove all axis limit switches and adopt preset fixed-time Z-axis movement (`[CONFIRMED]` control method; `700 ms` values are `[TEMPORARY]` placeholders, final timing `[PENDING]` hardware experiment) in the final single-board design (`480946866927629313`).
 - **Reason:** Realistic fabrication environment constraints required consolidating to a single Arduino Uno R3; removing axis limit switches freed the necessary I/O pins and simplified mechanical switch mounting.
-- **Consequences:** Controller has **no position feedback** on X, Y, or Z axes. Travel distance varies with voltage, load, and friction; physical mechanical end-stops and real-hardware timing calibration are mandatory.
-- **Status:** Finalized control/simulation direction (unverified on hardware; known limitation).
+- **Consequences:** Controller has **no position feedback** on X, Y, or Z axes. Travel distance varies with voltage, load, and friction; physical mechanical end-stops and experimental timing determination after parts arrival are mandatory (`700 ms` is not a verified final spec).
+- **Status:** `[CONFIRMED]` fixed-time Z-axis approach / `[TEMPORARY]` `700 ms` / `[PENDING]` final experimental timing.
 - **Related files:** `docs/control-system/z-axis-sequence.md`, `docs/mechanical/z-axis-mechanism.md`, `simulation/wokwi-current/`
 
 ---
@@ -71,10 +71,10 @@
 - **Alternatives:**
   1. Short 500 ms pulse.
   2. Continuous ON from 1st GRAB/RELEASE press (`GRABBED`) until 2nd press (`RELEASE_DOWN`) or `GAME_OVER`.
-- **Decision:** Keep the solenoid continuously ON throughout the `GRABBED` state while allowing X/Y joystick movement; turn OFF on 2nd press or game expiration.
+- **Decision:** Keep the solenoid ON during the `GRABBED` state while allowing X/Y joystick movement; turn OFF on 2nd press or game expiration.
 - **Reason:** Matches the player-intended claw holding operation during X/Y transport.
-- **Consequences:** **Critical thermal verification required** — solenoid must support continuous duty or safe operating duration without overheating.
-- **Status:** Current firmware requirement (hardware thermal safety unverified).
+- **Consequences (2026-12-05 Update):** Real gameplay does not operate the solenoid continuously for prolonged periods, so excessive continuous-duty thermal countermeasures are not treated as the primary design blocker. However, repeated-operation reliability and coil heating remain **`[PENDING]`** physical testing after parts arrival (do not assume zero heating before testing).
+- **Status:** Current firmware logic (`[PENDING]` repeated-operation reliability & thermal test).
 - **Related files:** `docs/electronics/solenoid-control.md`, `OPEN_ISSUES.md`
 
 ---
@@ -88,8 +88,8 @@
   2. Drive 3 physical DC geared motors via 2x L298N modules (`#1` Ch A/B for X/Y, `#2` Ch A for Z).
 - **Decision:** Use 2x L298N motor drivers for physical hardware; exclude simulation LEDs/resistors from BOM.
 - **Reason:** Physical motors require H-bridge external power drivers.
-- **Consequences:** Must verify motor voltage, startup/stall current, L298N voltage drop, and heat dissipation.
-- **Status:** Current hardware architecture (motor electrical specs unverified).
+- **Consequences:** Must verify motor rated voltage, rated current, startup/stall current, L298N current limits, motor-drive heat dissipation, and power supply conditions once actual motor specs are obtained from mechanical drawings.
+- **Status:** Current hardware architecture (`[PENDING]` actual motor specs & L298N suitability review).
 - **Related files:** `docs/electronics/motor-driver.md`, `docs/bom/BOM-notes.md`
 
 ---
@@ -135,3 +135,18 @@
 - **Reason:** Keeps procurement clear and prevents high-current motor/solenoid circuits from being built on breadboards.
 - **Status:** Adopted in current BOM.
 - **Related files:** `docs/bom/BOM-notes.md`, `docs/bom/BOM_KR_JP.csv`
+
+---
+
+## DR-010: X/Y Direct Joystick Control & Exclusion of Virtual Position Tracking / Auto-Homing (2026-12-05)
+
+- **Topic:** X/Y axis movement & boundary handling / X·Y축 이동 제어 및 원점 복귀 방침 / X・Y軸移動制御と原点復帰方針
+- **Initial situation:** Virtual coordinate-based position tracking, distance calculation, auto-centering, and auto-homing were previously considered as options for X/Y motion.
+- **Alternatives:**
+  1. Software virtual coordinate tracking + auto-centering / auto-homing.
+  2. Direct joystick drive (forward/reverse on tilt, stop on neutral) with physical mechanical stoppers for travel limits.
+- **Decision (`[CONFIRMED]` 2026-12-05):** Do **not** implement virtual coordinate tracking, distance calculation, auto-centering, or auto-homing. Drive X/Y motors directly from joystick inputs and rely on mechanical stoppers at travel limits.
+- **Reason:** Matches the single-Arduino open-loop architecture without encoders/limit switches, keeps firmware simple and reliable, and avoids drift-induced software position errors.
+- **Consequences:** Mechanical end-stoppers must be installed on the physical gantry; `claw_machine.ino` preserves direct `updateJoystick()` control without virtual coordinates.
+- **Status:** **`[CONFIRMED]`** (2026-12-05).
+- **Related files:** `firmware/current/claw_machine.ino`, `docs/control-system/joystick-control.md`, `docs/mechanical/xy-gantry.md`

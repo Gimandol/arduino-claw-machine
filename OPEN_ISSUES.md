@@ -18,13 +18,13 @@ This file tracks all technical parameters, physical verifications, and missing s
 - [ ] Actual mounting dimensions for motors, L298N boards, relay, Arduino, LCD, and TCRT5000 brackets
 
 ## 2. Electrical / 전기·회로 / 電気・回路
-- [ ] Actual DC geared motor rated voltage (X, Y, Z)
-- [ ] Actual DC geared motor rated current (no-load & loaded)
-- [ ] Actual DC geared motor stall current (compare against L298N continuous/peak limits)
-- [ ] L298N ENA/ENB jumper configuration (fixed speed vs. PWM) and thermal dissipation under load
-- [ ] Actual solenoid rated voltage and steady-state current
-- [ ] **Mandatory:** Verify solenoid continuous-duty rating (100% duty cycle) or safe maximum ON duration in `GRABBED` state
-- [ ] External motor DC power supply voltage and current capacity
+- [ ] `[PENDING]` Actual DC geared motor rated voltage (X, Y, Z)
+- [ ] `[PENDING]` Actual DC geared motor rated current (no-load & loaded)
+- [ ] `[PENDING]` Actual DC geared motor startup and stall current (compare against L298N continuous/peak current limits)
+- [ ] `[PENDING]` L298N ENA/ENB jumper configuration (fixed speed vs. PWM), thermal dissipation under motor load, and overall L298N suitability (do not assume L298N is sufficient before checking actual motor specs)
+- [ ] `[PENDING]` Actual solenoid rated voltage and steady-state current
+- [ ] `[PENDING]` Verify solenoid repeated-operation reliability and thermal behavior under actual gameplay duty after parts arrival (do not assume zero heating before physical testing)
+- [ ] `[PENDING]` External motor DC power supply voltage and current capacity (power supply conditions)
 - [ ] External solenoid DC power supply voltage and current capacity (and whether supplies can be shared or must remain isolated)
 - [ ] Relay module contact rating for DC inductive load
 - [ ] Verify whether relay module/solenoid includes a flyback diode; if not, size and install an external flyback diode with verified polarity
@@ -34,8 +34,8 @@ This file tracks all technical parameters, physical verifications, and missing s
 - [ ] Verify actual TCRT5000 digital output polarity (`LOW` vs. `HIGH` on ball detection)
 - [ ] Calibrate TCRT5000 potentiometer sensitivity threshold with the actual ball and ambient lighting
 - [ ] Calibrate joystick center offset and dead-zone thresholds on physical hardware
-- [ ] Verify X/Y/Z motor rotation direction mapping against `IN1/IN2` polarity
-- [ ] Calibrate `Z_DOWN_TIME` and `Z_UP_TIME` on the assembled mechanism (current `700 ms` is a placeholder)
+- [ ] `[PENDING]` Verify X/Y/Z motor rotation direction mapping against `IN1/IN2` polarity and motor drive speed
+- [ ] `[TEMPORARY → PENDING]` Experimentally determine `Z_DOWN_TIME` and `Z_UP_TIME` on physical parts/mechanism (current `700 ms` is a **TEMPORARY** placeholder, not a final spec)
 - [ ] Finalize buzzer frequencies and durations for start, grab, score, and game-over events
 - [ ] Verify startup sensor-arming (`scoreSensorsArmed`) behavior on real hardware
 - [ ] Define and test policy when multiple scoring sensors trigger simultaneously

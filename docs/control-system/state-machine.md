@@ -22,12 +22,12 @@ enum GameState {
 | `RELEASE_UP` | Stopped | Up (`Z_UP_TIME`) | OFF | Ignored | Active (once armed) |
 | `GAME_OVER` | Stopped | Stopped | **OFF** | Ignored (`START` restarts) | Disabled |
 
-## Non-Blocking Loop Order / 논블로킹 메인 루프 순서
-1. Read and debounce `START` and `GRAB/RELEASE` buttons once per loop.
-2. Update `millis()` game timer; if expired, immediately transition to `GAME_OVER` (highest priority).
-3. Update joystick X/Y motor control (`READY` and `GRABBED` only).
-4. Handle `GRAB/RELEASE` button edge (`handleGrabRelease()`).
-5. Advance timed Z-axis state (`updateZAxis()`).
-6. Read and process scoring sensors (`updateSensors()`).
-7. Refresh LCD only on changed values (`updateLCD()`).
-8. Emit periodic Serial debug status (`updateSerial()`).
+## Non-Blocking Loop Order / 논블로킹 메인 루프 순서 (`claw_machine.ino`)
+1. Read and debounce `START` (`D2`) and `GRAB/RELEASE` (`D3`) buttons (`buttonPressed()`), calling `startGame()` or `handleGrabRelease()` on valid press.
+2. Update `millis()` game timer (`updateGameTimer()`); if expired, immediately transition to `GAME_OVER` (highest priority).
+3. When `gameState != GAME_OVER`:
+   - Advance timed Z-axis state (`updateZAxis()`).
+   - Update direct joystick X/Y motor control (`updateJoystick()`, active in `READY` and `GRABBED` only; no virtual coordinates or auto-homing).
+   - Read and process scoring sensors (`updateSensors()`, armed via `scoreSensorsArmed`).
+4. Refresh LCD at 200 ms intervals (`updateLCD()`).
+5. Emit periodic Serial debug status at 500 ms intervals (`updateSerial()`).

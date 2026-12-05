@@ -7,8 +7,8 @@
 - [ ] External motor power supply voltage & current capacity verified against actual DC motor specs.
 - [ ] External solenoid power supply voltage & current capacity verified against actual solenoid specs.
 - [ ] Common ground verified between Arduino and L298N logic ground.
-- [ ] L298N current and thermal limits compared against motor startup/stall currents.
-- [ ] Solenoid continuous-duty rating (or safe max ON duration) verified before extended `GRABBED` testing.
+- [ ] `[PENDING]` L298N suitability verified against actual motor specs (rated voltage, rated current, startup/stall current, driver current rating, heat, and power supply conditions).
+- [ ] `[PENDING]` Solenoid repeated-operation reliability & thermal behavior verified under actual gameplay conditions after parts arrival (do not assume zero heating before testing).
 - [ ] Relay contact rating verified for DC inductive load.
 - [ ] Solenoid flyback diode presence and polarity verified.
 - [ ] High-current motor and solenoid wiring uses appropriately rated conductors (no breadboard in high-current paths).
@@ -17,5 +17,5 @@
 ## Mechanical Safety Checklist / 기계 안전 체크리스트 / 機械安全チェック
 - [ ] Physical mechanical end-stops installed for X, Y, and Z axes (mandatory because time-based Z control has no position feedback).
 - [ ] Moving gantry, belts, pulleys, and Z-axis drum inspected for pinch and entanglement hazards.
-- [ ] Initial Z-axis timing (`700 ms`) tested under low-risk conditions (claw unloaded / power hand-ready) before full-stroke operation.
+- [ ] `[TEMPORARY → PENDING]` Initial Z-axis timing (`700 ms` temporary placeholder) tested under low-risk conditions (claw unloaded / power hand-ready) to determine final `Z_DOWN_TIME` and `Z_UP_TIME`.
 - [ ] All fasteners (bolts/nuts) checked for tightness before powered tests.

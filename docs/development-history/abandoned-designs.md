@@ -31,3 +31,7 @@
 ## 6. Early Servo-Actuated Aluminum Gripper Concept
 - **Description:** Phase 1 mechanical discussions explored a servo-driven aluminum claw.
 - **Status:** Superseded in the electrical design by a relay-controlled solenoid (`D13`), though the final physical solenoid-to-claw mechanical coupling still requires verification.
+
+## 7. Virtual Coordinate Position Tracking & Auto-Centering / Auto-Homing (Rejected 2026-12-05)
+- **Description:** Software-based virtual X/Y coordinate tracking, travel distance estimation, automatic center return, and automatic home-position return.
+- **Why superseded (`[CONFIRMED]` 2026-12-05):** Confirmed not to be implemented. X/Y axes use direct joystick forward/reverse drive, stop immediately when the joystick is released, and rely on physical mechanical stoppers for travel limits (`DR-010`).

@@ -9,13 +9,13 @@
 2. **Game Start (`START` button on `D2`):**
    - Reset `score = 0`, start 60 s countdown (`GAME_TIME = 60000 ms`), set `scoreSensorsArmed = false`, enter `READY`.
 3. **Positioning (`READY`):**
-   - Player moves X/Y gantry freely using the analog joystick (`A0`/`A1`).
+   - **[CONFIRMED]** Player moves X/Y gantry directly using the analog joystick (`A0`/`A1`); releasing the joystick stops X/Y motors immediately. No virtual coordinates, software position tracking, auto-centering, or auto-homing are used (travel limits rely on mechanical stoppers).
 4. **First `GRAB/RELEASE` Press (`D3`) → `GRABBED`:**
    - Turn solenoid **ON** and keep it **continuously ON**.
-   - Player may continue moving X/Y with the joystick while holding the target.
+   - Player may continue moving X/Y directly with the joystick while holding the target.
 5. **Second `GRAB/RELEASE` Press (`D3`) → `RELEASE_DOWN` → `RELEASE_UP` → `READY`:**
    - Turn solenoid **OFF**.
-   - Run Z-axis downward for `Z_DOWN_TIME` (`700 ms` initial), stop, then run Z-axis upward for `Z_UP_TIME` (`700 ms` initial), stop, and return to `READY`.
+   - **[CONFIRMED / TEMPORARY]** Run Z-axis downward for `Z_DOWN_TIME` (`700 ms` **[TEMPORARY]** placeholder, final value **[PENDING]** hardware experiment), then run Z-axis upward for `Z_UP_TIME` (`700 ms` **[TEMPORARY]** placeholder, final value **[PENDING]** hardware experiment), stop, and return to `READY`.
    - Ignore additional `GRAB/RELEASE` presses and disable X/Y joystick movement during the Z sequence.
 6. **Repeat & Score:**
    - Repeat steps 3–5 until the 60 s timer expires.

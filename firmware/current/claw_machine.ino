@@ -13,11 +13,26 @@
  *      Z-axis release sequence are not missed.
  *   2. scoreSensorsArmed: Wait until all 3 sensors read inactive after
  *      startGame() to prevent false scoring on startup.
+ *   3. updateJoystick(): Use explicit if/else if/else per axis to prevent
+ *      microsecond LOW glitches on L298N IN1-IN4 during held joystick inputs.
+ *
+ * 2026-12-05 Design Alignment:
+ *   - [CONFIRMED] X/Y axes: Direct joystick drive (forward/reverse), stop on
+ *     neutral, mechanical stoppers for travel limits. No virtual coordinates,
+ *     no software position/distance tracking, no auto-centering/auto-homing.
+ *   - [CONFIRMED] Z axis: Fixed-time open-loop control via top-level constants
+ *     (Z_DOWN_TIME, Z_UP_TIME).
+ *   - [TEMPORARY] Z_DOWN_TIME = 700 ms and Z_UP_TIME = 700 ms are uncalibrated
+ *     placeholder values (NOT a finalized specification). Determine final
+ *     values experimentally after receiving physical parts.
+ *   - [PENDING] Actual DC motor specs & L298N suitability, experimental Z-axis
+ *     down/up times, solenoid repeated-operation reliability & heating, and
+ *     full physical hardware validation.
  *
  * Pre-operation hardware checks:
  *   - Verify LCD I2C address (0x27 vs 0x3F), SENSOR_ACTIVE_STATE,
  *     RELAY_ACTIVE_LOW, and X/Y/Z motor directions.
- *   - Calibrate Z_DOWN_TIME and Z_UP_TIME (700 ms initial values) on hardware.
+ *   - Determine Z_DOWN_TIME and Z_UP_TIME experimentally on hardware.
  * ============================================================================
  */
 
@@ -77,7 +92,7 @@ const int SCORE_1 = 10;
 const int SCORE_2 = 20;
 const int SCORE_3 = 30;
 
-// Z축 이동 시간 (실기 캘리브레이션 필요)
+// [TEMPORARY] Z축 이동 시간 (임시 설정값 - 확정 사양 아님, 부품 수령 후 실험으로 결정 예정)
 const unsigned long Z_DOWN_TIME = 700;
 const unsigned long Z_UP_TIME   = 700;
 
@@ -299,26 +314,32 @@ void updateJoystick() {
   int xValue = analogRead(JOY_X);
   int yValue = analogRead(JOY_Y);
 
-  // X axis
-  digitalWrite(X_FORWARD, LOW);
-  digitalWrite(X_BACKWARD, LOW);
-
+  // X axis (직접 구동, 중립 시 정지, 이동 범위는 기계적 스토퍼 사용)
   if (xValue < JOY_LOW) {
+    digitalWrite(X_FORWARD, LOW);
     digitalWrite(X_BACKWARD, HIGH);
   }
   else if (xValue > JOY_HIGH) {
     digitalWrite(X_FORWARD, HIGH);
+    digitalWrite(X_BACKWARD, LOW);
+  }
+  else {
+    digitalWrite(X_FORWARD, LOW);
+    digitalWrite(X_BACKWARD, LOW);
   }
 
-  // Y axis
-  digitalWrite(Y_FORWARD, LOW);
-  digitalWrite(Y_BACKWARD, LOW);
-
+  // Y axis (직접 구동, 중립 시 정지, 이동 범위는 기계적 스토퍼 사용)
   if (yValue < JOY_LOW) {
     digitalWrite(Y_FORWARD, HIGH);
+    digitalWrite(Y_BACKWARD, LOW);
   }
   else if (yValue > JOY_HIGH) {
+    digitalWrite(Y_FORWARD, LOW);
     digitalWrite(Y_BACKWARD, HIGH);
+  }
+  else {
+    digitalWrite(Y_FORWARD, LOW);
+    digitalWrite(Y_BACKWARD, LOW);
   }
 }
 

@@ -20,9 +20,9 @@
 | Sensor | TCRT5000 reflective IR module | TCRT5000 반사형 적외선 센서 | TCRT5000反射型赤外線センサ | 3 | 5V, 1–25 mm; [product ref](https://alpha3dlab.com/products/tcrt5000-ir-sensor-5v-1-way-line-tracking-module); verify polarity |
 | Output | Passive buzzer | 패시브 부저 | パッシブブザー | 1 | Driven via `tone()` on `A2` |
 | Output | Relay module | 릴레이 모듈 | リレーモジュール | 1 | Driven by `D13`; verify DC inductive contact rating |
-| Motor driver | L298N | L298N 모터 드라이버 | L298Nモータドライバ | 2 | #1: X/Y axes, #2: Z axis (Ch B unused) |
-| Motor | DC geared motor | DC 기어드 모터 | DCギヤードモータ | 3 | Voltage, rated & stall current **TBD (measure)** |
-| Actuator | Solenoid | 솔레노이드 | ソレノイド | 1 | Voltage, current & **continuous-duty rating TBD** |
+| Motor driver | L298N | L298N 모터 드라이버 | L298Nモータドライバ | 2 | #1: X/Y axes, #2: Z axis (Ch B unused); **suitability `[PENDING]` actual motor specs from mechanical drawings** |
+| Motor | DC geared motor | DC 기어드 모터 | DCギヤードモータ | 3 | Rated voltage, rated current & startup/stall current **`[PENDING]` (measure/confirm)** |
+| Actuator | Solenoid | 솔레노이드 | ソレノイド | 1 | Voltage, current, repeated-operation reliability & heating **`[PENDING]` (verify after parts arrival)** |
 | Power | External motor DC power supply | 외부 모터용 DC 전원 | モータ用外部DC電源 | 1 | Capacity **TBD**; never use Arduino 5V |
 | Power | External solenoid DC power supply | 외부 솔레노이드용 DC 전원 | ソレノイド用外部DC電源 | 1 | Capacity **TBD**; evaluate isolation vs shared supply |
 | Protection | Solenoid flyback diode | 솔레노이드 플라이백 다이오드 | フライバックダイオード | 1 | Include if relay/solenoid lacks built-in protection; verify polarity |
