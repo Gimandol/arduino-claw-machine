@@ -9,7 +9,7 @@
 2. **Game Start (`START` button on `D2`):**
    - Reset `score = 0`, start 60 s countdown (`GAME_TIME = 60000 ms`), set `scoreSensorsArmed = false`, enter `READY`.
 3. **Positioning (`READY`):**
-   - **[CONFIRMED]** Player moves X/Y gantry directly using the analog joystick (`A0`/`A1`); releasing the joystick stops X/Y motors immediately. No virtual coordinates, software position tracking, auto-centering, or auto-homing are used (travel limits rely on mechanical stoppers).
+   - **[CONFIRMED]** Player moves X/Y gantry directly using the analog joystick (`A0`/`A1`); releasing the joystick stops X/Y motors immediately. No virtual coordinates, software position tracking, auto-centering, auto-homing, or separate mechanical stoppers are used.
 4. **First `GRAB/RELEASE` Press (`D3`) → `GRABBED`:**
    - Turn solenoid **ON** and keep it **continuously ON**.
    - Player may continue moving X/Y directly with the joystick while holding the target.

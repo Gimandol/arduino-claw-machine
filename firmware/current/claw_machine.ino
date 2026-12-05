@@ -18,8 +18,8 @@
  *
  * 2026-12-05 Design Alignment:
  *   - [CONFIRMED] X/Y axes: Direct joystick drive (forward/reverse), stop on
- *     neutral, mechanical stoppers for travel limits. No virtual coordinates,
- *     no software position/distance tracking, no auto-centering/auto-homing.
+ *     neutral. No separate mechanical stoppers, no virtual coordinates, no
+ *     software position/distance tracking, no auto-centering/auto-homing.
  *   - [CONFIRMED] Z axis: Fixed-time open-loop control via top-level constants
  *     (Z_DOWN_TIME, Z_UP_TIME).
  *   - [TEMPORARY] Z_DOWN_TIME = 700 ms and Z_UP_TIME = 700 ms are uncalibrated
@@ -314,7 +314,7 @@ void updateJoystick() {
   int xValue = analogRead(JOY_X);
   int yValue = analogRead(JOY_Y);
 
-  // X axis (직접 구동, 중립 시 정지, 이동 범위는 기계적 스토퍼 사용)
+  // X axis (직접 구동, 중립 시 정지; 별도 스토퍼·가상좌표 없음)
   if (xValue < JOY_LOW) {
     digitalWrite(X_FORWARD, LOW);
     digitalWrite(X_BACKWARD, HIGH);
@@ -328,7 +328,7 @@ void updateJoystick() {
     digitalWrite(X_BACKWARD, LOW);
   }
 
-  // Y axis (직접 구동, 중립 시 정지, 이동 범위는 기계적 스토퍼 사용)
+  // Y axis (직접 구동, 중립 시 정지; 별도 스토퍼·가상좌표 없음)
   if (yValue < JOY_LOW) {
     digitalWrite(Y_FORWARD, HIGH);
     digitalWrite(Y_BACKWARD, LOW);

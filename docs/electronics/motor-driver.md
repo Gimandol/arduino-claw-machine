@@ -20,7 +20,7 @@
 |---|---|---|
 | **모터 정격 전압 (Rated Voltage)** | `PENDING` | 실제 X/Y/Z DC 기어드 모터 정격 전압 확인 |
 | **정격 전류 (Rated Current)** | `PENDING` | 무부하 및 부하 구동 시 연속 전류 측정/확인 |
-| **기동 및 스톨 전류 (Startup & Stall Current)** | `PENDING` | 기동 돌입 전류 및 스토퍼 도달 시 스톨 전류 확인 |
+| **기동 및 스톨 전류 (Startup & Stall Current)** | `PENDING` | 기동 돌입 전류 및 프레임 끝단 구속 시 스톨 전류 확인 |
 | **L298N 전류 허용 범위 (Current Rating)** | `PENDING` | L298N 채널당 연속/피크 전류 허용치와 비교 |
 | **모터 구동 시 발열 (Thermal Dissipation)** | `PENDING` | BJT 구조 전압 강하(약 1.8–3.2 V 이상)에 따른 발열 및 방열판 온도 확인 |
 | **전원 공급 조건 (Power Supply Conditions)** | `PENDING` | 외부 DC 전원 전압·전류 용량 및 X/Y 동시 구동 시 전압 강하 확인 |

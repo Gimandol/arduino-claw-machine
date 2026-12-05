@@ -23,7 +23,7 @@
 - **Firmware Reliability Improvements:** 비동기 `millis()` 상태 머신 구현, 릴리즈 시퀀스(`RELEASE_DOWN`/`RELEASE_UP`) 중 득점 누락 버그 발견·수정, 시작 시 오검출 방지용 센서 Arming(`scoreSensorsArmed`) 도입 ([claw_machine.ino](firmware/current/claw_machine.ino))
 - **Hardware Safety & Procurement Readiness:** 역기전력 플라이백 다이오드, L298N 적합성 검토 기준(정격/기동/스톨 전류 및 발열)과 외부 전원 분리 기준을 정리하고 한·일 실물 BOM 및 일본어 제출본을 구축하였으며, 솔레노이드 발열 및 신뢰성은 실제 게임 주기에 맞춘 반복 작동 실험(`PENDING`)으로 검증 예정 ([BOM-notes.md](docs/bom/BOM-notes.md))
 - **End-to-End Simulation Before Fabrication:** Wokwi 4단계 회로 시뮬레이션 + MuJoCo/Blender CAD 3D 물리 시뮬레이션으로 실물 조립 전 제어 로직을 사전 검증함 (단, 시뮬레이션 검증과 실물 하드웨어 검증은 구분되며 실물 검증은 부품 수령·조립 후 진행 예정) ([simulation/mujoco-crane-sim/](simulation/mujoco-crane-sim/))
-- **2026-12-05 Latest Design Alignment:** X/Y축 조이스틱 직접 구동 확정(가상 좌표·자동 복귀 미구현, 기계적 스토퍼 사용), Z축 고정 시간 제어(`700ms`는 임시값 `TEMPORARY`), L298N 적합성·솔레노이드 반복 작동·실물 성능 검증은 `PENDING`으로 명확히 구분 ([Design Decisions DR-010](docs/development-history/design-decisions.md))
+- **2026-12-05 Latest Design Alignment:** X/Y축 조이스틱 직접 구동 확정(가상 좌표·자동 복귀 미구현, 별도 기계적 스토퍼 없음), Z축 고정 시간 제어(`700ms`는 임시값 `TEMPORARY`), L298N 적합성·솔레노이드 반복 작동·실물 성능 검증은 `PENDING`으로 명확히 구분 ([Design Decisions DR-010](docs/development-history/design-decisions.md))
 
 ---
 
@@ -192,7 +192,7 @@ stateDiagram-v2
 ### 7.1 Confirmed vs. Temporary vs. Pending Classification
 | Status | Item / 항목 | Details / 세부 내용 |
 |---|---|---|
-| **CONFIRMED** | X/Y축 조이스틱 직접 구동 | 조이스틱 입력 방향에 따라 정/역방향 구동, 중립 시 즉시 정지, 이동 범위 제한은 기계적 스토퍼 사용 |
+| **CONFIRMED** | X/Y축 조이스틱 직접 구동 | 조이스틱 입력 방향에 따라 정/역방향 구동, 중립 시 즉시 정지 (별도 기계적 스토퍼 없음) |
 | **CONFIRMED** | 가상 위치 추적·자동 복귀 미구현 | 소프트웨어 가상 좌표 계산/저장, 이동 거리 기반 위치 시스템, 자동 중앙/원점 복귀(Auto-Homing) 미구현 (`DR-010`) |
 | **CONFIRMED** | Z축 고정 시간 제어 방식 | `millis()` 기반 고정 시간 제어 (`Z_DOWN_TIME`, `Z_UP_TIME` 상단 상수로 관리) |
 | **TEMPORARY** | 기존 Z축 `700 ms` 설정값 | 현재 코드의 `700 ms`는 임시값이며 검증된 최종 사양이 아님 (부품 수령 후 실험으로 결정) |
@@ -204,7 +204,7 @@ stateDiagram-v2
 ### 7.2 Three-Stage Project Progress / 프로젝트 진행 단계
 1. **설계 및 소프트웨어 구현 완료:** 단일 Arduino Uno R3 핀 맵, `millis()` 비동기 상태 머신 펌웨어(`firmware/current/claw_machine.ino`), Wokwi 4단계 시뮬레이션 및 MuJoCo 3D 시뮬레이션, 제어·설계 문서 정렬 완료.
 2. **실제 부품 수령 후 검증 필요:** 실제 모터 정격/기동/스톨 전류 및 L298N 적합성 확인, Z축 하강/상승 시간(`Z_DOWN_TIME`/`Z_UP_TIME`) 실험, 솔레노이드 반복 작동 신뢰성 및 발열 실험, TCRT5000 극성/감도 및 릴레이 극성 확인.
-3. **실제 기계 조립 후 검증 필요:** X/Y/Z 기계적 스토퍼 동작, 실제 이동 방향·구동 속도, 센서 득점 정확도, 전원 공급 안정성 및 전체 통합 테스트(`tests/integration-test.md`).
+3. **실제 기계 조립 후 검증 필요:** X/Y/Z 실제 이동 방향·구동 속도, 프레임 끝단 동작, 센서 득점 정확도, 전원 공급 안정성 및 전체 통합 테스트(`tests/integration-test.md`).
 
 ---
 

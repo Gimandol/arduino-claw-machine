@@ -7,7 +7,7 @@ Exact dates are stated only where verified; historical stages use approximate pe
 
 ## [Unreleased] – 2026-12-05 (Design Alignment: X/Y Direct Drive, Z-Axis Temporary Timing, Pending Hardware Specs)
 - Aligned `firmware/current/claw_machine.ino` and repository documentation with the 2026-12-05 engineering decisions:
-  - **[CONFIRMED]** Direct X/Y joystick drive (forward/reverse on tilt, stop on neutral, mechanical stoppers for limits); explicitly excluded virtual coordinate tracking, distance calculation, auto-centering, and auto-homing (`DR-010`).
+  - **[CONFIRMED]** Direct X/Y joystick drive (forward/reverse on tilt, stop on neutral, no separate mechanical stoppers); explicitly excluded virtual coordinate tracking, distance calculation, auto-centering, and auto-homing (`DR-010`).
   - **[CONFIRMED]** Fixed-time Z-axis control managed via top-level constants (`Z_DOWN_TIME`, `Z_UP_TIME`).
   - **[TEMPORARY]** Labeled `700 ms` Z-axis values explicitly as uncalibrated temporary placeholders across code and all docs.
   - **[PENDING]** Added 6-point L298N suitability review (`docs/electronics/motor-driver.md`), updated solenoid thermal verification to repeated-operation reliability/heating testing (`docs/electronics/solenoid-control.md`, `tests/solenoid-test.md`), and documented 3-stage project progress in `README.md`.

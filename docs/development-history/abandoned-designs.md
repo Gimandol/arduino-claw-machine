@@ -34,4 +34,4 @@
 
 ## 7. Virtual Coordinate Position Tracking & Auto-Centering / Auto-Homing (Rejected 2026-12-05)
 - **Description:** Software-based virtual X/Y coordinate tracking, travel distance estimation, automatic center return, and automatic home-position return.
-- **Why superseded (`[CONFIRMED]` 2026-12-05):** Confirmed not to be implemented. X/Y axes use direct joystick forward/reverse drive, stop immediately when the joystick is released, and rely on physical mechanical stoppers for travel limits (`DR-010`).
+- **Why superseded (`[CONFIRMED]` 2026-12-05):** Confirmed not to be implemented. X/Y axes use direct joystick forward/reverse drive and stop immediately when the joystick is released, with no separate mechanical stoppers (`DR-010`).

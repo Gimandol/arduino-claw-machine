@@ -144,9 +144,9 @@
 - **Initial situation:** Virtual coordinate-based position tracking, distance calculation, auto-centering, and auto-homing were previously considered as options for X/Y motion.
 - **Alternatives:**
   1. Software virtual coordinate tracking + auto-centering / auto-homing.
-  2. Direct joystick drive (forward/reverse on tilt, stop on neutral) with physical mechanical stoppers for travel limits.
-- **Decision (`[CONFIRMED]` 2026-12-05):** Do **not** implement virtual coordinate tracking, distance calculation, auto-centering, or auto-homing. Drive X/Y motors directly from joystick inputs and rely on mechanical stoppers at travel limits.
+  2. Direct joystick drive (forward/reverse on tilt, stop on neutral) without virtual coordinates or separate mechanical stoppers.
+- **Decision (`[CONFIRMED]` 2026-12-05):** Do **not** implement virtual coordinate tracking, distance calculation, auto-centering, or auto-homing. Drive X/Y motors directly from joystick inputs and stop on neutral; no separate mechanical stoppers are installed.
 - **Reason:** Matches the single-Arduino open-loop architecture without encoders/limit switches, keeps firmware simple and reliable, and avoids drift-induced software position errors.
-- **Consequences:** Mechanical end-stoppers must be installed on the physical gantry; `claw_machine.ino` preserves direct `updateJoystick()` control without virtual coordinates.
+- **Consequences:** Without limit switches or separate mechanical stoppers, travel is bounded by operator joystick release and the frame's physical limits (`claw_machine.ino` preserves direct `updateJoystick()` control without virtual coordinates; stall current at frame limits must be checked in `TST-MOT-04`).
 - **Status:** **`[CONFIRMED]`** (2026-12-05).
 - **Related files:** `firmware/current/claw_machine.ino`, `docs/control-system/joystick-control.md`, `docs/mechanical/xy-gantry.md`
