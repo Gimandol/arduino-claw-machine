@@ -6,6 +6,7 @@ Exact dates are stated only where verified; historical stages use approximate pe
 ---
 
 ## [Unreleased] – 2026-12-05 (Design Alignment: X/Y Direct Drive, Z-Axis Temporary Timing, Pending Hardware Specs)
+- Archived university material & fastener specification sheets (`資料2`, `資料3`, `資料4`, `資料7`, `資料8`) into `docs/references/material-specs/` and documented their catalog numbers, dimensions, recommended specs, and on-site warehouse-check / order-if-unavailable procurement workflow in `docs/references/material-specifications.md`, `docs/mechanical/fabrication-notes.md`, `docs/bom/BOM-notes.md`, and `OPEN_ISSUES.md`.
 - Aligned `firmware/current/claw_machine.ino` and repository documentation with the 2026-12-05 engineering decisions:
   - **[CONFIRMED]** Direct X/Y joystick drive (forward/reverse on tilt, stop on neutral, no separate mechanical stoppers); explicitly excluded virtual coordinate tracking, distance calculation, auto-centering, and auto-homing (`DR-010`).
   - **[CONFIRMED]** Fixed-time Z-axis control managed via top-level constants (`Z_DOWN_TIME`, `Z_UP_TIME`).

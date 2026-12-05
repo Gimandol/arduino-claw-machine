@@ -1,16 +1,83 @@
-# Material Specifications / 지급 자재 규격 / 支給材料規格
+# Material Specifications / 학교 지정·권장 자재 규격 / 支給・推奨材料規格
 
-## School-Provided Aluminum Stock Categories / 학교 지급 알루미늄 자재 종류
-The following material categories were discussed in Phase 1:
-- Round bars (환봉 / 丸棒)
-- Flat bars (평철 / 平鋼・フラットバー)
-- Square bars (사각봉 / 角棒)
-- Hexagonal bars (육각봉 / 六角棒)
-- Equal-angle bars (등변앵글 / 等辺山形鋼)
-- Unequal-angle bars (부등변앵글 / 不等辺山形鋼)
-- Channel materials (채널재 / 溝形鋼・チャンネル)
+> **조달 및 재고 확인 원칙 (Procurement Policy):**
+> 학교 창고 및 설계상담실의 실물 재고는 수시로 변동되므로 저장소에 재고 수량을 별도로 기록하지 않습니다.
+> 실제 제작 시 **학교 창고/설계상담실에서 실물 재고를 직접 확인해 재고가 있으면 지급 자재를 사용하고, 없으면 아래 지정·권장 규격표 기준으로 발주**합니다.
 
-## Missing Source PDFs / 미회수 원본 규격표
-> **Do not invent stock dimensions.** Exact cross-sections, lengths, and available bolt/nut sizes must be copied from the original university course PDFs once uploaded to `hardware/fabrication/` or `docs/references/`:
-- [ ] Aluminum material specification PDF
-- [ ] Bolt and nut specification PDF
+---
+
+## 1. 학교 지정 알루미늄 자재 규격 (資料2 · 資料3 · 資料4)
+
+### 資料2: 알루미늄 봉재 (`00-01` ~ `00-04`)
+![資料2 알루미늄 봉재 규격](material-specs/shiryo2_aluminum_bars.jpg)
+
+| 품목 | 카탈로그 No. | 재질 | 수배 길이 | 주요 단면 치수 범위 (mm) |
+|---|---|---|---|---|
+| **アルミ丸棒 (환봉)** | `00-01` | `A2017` (φ3, φ4는 `A5052`) | `2000` | φ3 ~ φ60 |
+| **アルミ平角棒 (평각봉/평철)** | `00-02` | `A6063` | `2000 × 2本` | A(두께) 2 ~ 10 × B(폭) 10 ~ 100 |
+| **アルミ四角棒 (사각봉)** | `00-03` | `A6063` | `2000 × 2本` | A = 6, 8, 10, 12, 15, 18, 20, 25, 30 |
+| **アルミ六角棒 (육각봉)** | `00-04` | `A2011` | `2000` | A = 8, 10, 13, 17, 21 |
+
+### 資料3: 알루미늄 형재 (`00-05` ~ `00-07`)
+![資料3 알루미늄 형재 규격](material-specs/shiryo3_aluminum_angles_channels.jpg)
+
+| 품목 | 카탈로그 No. | 재질 | 수배 길이 | 주요 단면 치수 범위 (mm) |
+|---|---|---|---|---|
+| **アルミ等辺アングル (등변앵글)** | `00-05` | `A6063` | `2000 × 2本` | t = 1 ~ 5, A = 10 ~ 60 |
+| **アルミ不等辺アングル (부등변앵글)** | `00-06` | `A6063` | `2000 × 2本` | t = 1.5 ~ 5, A×B = 10×15 ~ 50×75 |
+| **アルミチャンネル (채널재)** | `00-07` | `A6063` | `2000 × 2本` | t = 1.5 ~ 5, A×B = 15×15 ~ 100×50 |
+
+### 資料4: 알루미늄 판재 및 파이프 (`00-08` ~ `00-11`)
+![資料4 알루미늄 판재 및 파이프 규격](material-specs/shiryo4_aluminum_plates_pipes.jpg)
+
+| 품목 | 카탈로그 No. | 재질 | 수배 길이 | 주요 단면 치수 범위 (mm) |
+|---|---|---|---|---|
+| **アルミ板 (알루미늄 판)** | `00-08` | `A5052` | t 0.3~1.5: `1000×1000` / t 2~5: `500×500` / t 6~30: 필요 치수 | t = 0.3 ~ 30 |
+| **丸パイプ (원형 파이프)** | `00-09` | `A6063` | `2000 × 2本` | t = 1 ~ 3, φA = 6 ~ 50 |
+| **平角パイプ (평각 파이프)** | `00-10` | `A6063` | `2500 × 2本` | t = 1.2 ~ 3, A×B = 10×15 ~ 30×40 |
+| **アルミ四角パイプ (사각 파이프)** | `00-11` | `A6063` | `2500 × 2本` | t = 1 ~ 3, A = 10 ~ 50 |
+
+---
+
+## 2. 알루미늄 프레임(압출재) 권장 규격 (資料7, `2025/07/16 版`)
+![資料7 알루미늄 프레임 권장 규격](material-specs/shiryo7_aluminum_frame_recommended.jpg)
+
+- **재질 / 표면처리:** `A6063S-T5` / 백색 아노다이징(白アルマイト処理), 미스미(MISUMI) 시판품 수배 가능
+- **길이 수배 규칙:** `L 300 mm 이상`은 `50 mm` 단위 수배 기본 (예: `HFS5-2525-550`), `L 300 mm 이하`는 설계상담실 재고품 확인
+
+| 시리즈 | 사이즈 (mm) | 형번 | 열×면 | 선정 우선도 | 취부 너트 (후입 스토퍼형) | 주요 취부 브래킷 |
+|---|---|---|---|---|---|---|
+| **5시리즈 (홈폭 6 mm)** | `20×20` | `NFS5-2020` | 1×4 | ○ | `M5` / `HNTASN5-5` (`SUS316` 상당·소결) | `HBLFSN5` (L자 1열), `HBLFSD5` (L자 2열), `HBLSS5` (평면 수직), 2525 평면 수평 접속(재고품) |
+| **5시리즈 (홈폭 6 mm)** | `25×25` | `NFS5-2525` | 1×4 | **◎ (최우선)** | `M5` / `HNTASN5-5` | 상동 |
+| **5시리즈 (홈폭 6 mm)** | `40×40` | `NFS5-4040` | 2×4 | ○ | `M5` / `HNTASN5-5` | 상동 |
+| **6시리즈 (홈폭 8 mm)** | `30×30` | `NFSL6-3030` | 1×4 | ○ | `M6` / `HNTASN6-6` (`SUS316` 상당·소결) | `HBLFSN6` (L자/크로스 1열), `HBLFSD6-50` (2열), `HBLSS6` (평면 1열), `HBLSD6-50` (평면 2열) |
+| **6시리즈 (홈폭 8 mm)** | `50×50` | `NFS6-5050` | 2×4 | △ | `M6` / `HNTASN6-6` | 상동 |
+| **6시리즈 (홈폭 8 mm)** | `100×100` | `NFS6-100100` | 4×4 | △ | `M6` / `HNTASN6-6` | 상동 |
+
+---
+
+## 3. 볼트·너트류 권장 규격 (資料8, `2026.09.15 更新`)
+![資料8 볼트·너트류 권장 규격](material-specs/shiryo8_bolts_nuts_recommended.jpg)
+
+| 종류 | 호칭경 범위 | 주요 호칭 길이 / 비고 |
+|---|---|---|
+| **六角穴付きボルト (육각 렌치 볼트)** | M2 ~ M8 | L = 5 ~ 30 mm (호칭경별 권장 길이는 원본 표 참조) |
+| **六角ボルト (육각 볼트)** | M3 ~ M8 | L = 10 ~ 30 mm |
+| **十字穴付なべ小ねじ (십자 냄비 작은나사)** | M2 ~ M6 | L = 5 ~ 25 mm (M2: L5, L8, L14) |
+| **十字穴付皿小ねじ (십자 접시 작은나사)** | M2 ~ M6 | L = 5 ~ 25 mm (M2: L5, L8 / M3: L6 포함) |
+| **六角穴付止めねじ (무두 볼트 / 평선·봉선)** | M3 ~ M8 | L = 3 ~ 15 mm |
+| **超極低頭ボルト (초극저두 볼트)** | M2, M2.5, M3 ~ M8 | L = 6 ~ 20 mm |
+| **六角ナット (육각 너트)** | M2, M3, M4, M5, M6, M8, M10 | — |
+| **平座金 / ばね座金 (평와셔 / 스프링와셔)** | 2, 3, 4, 5, 6, 8 | — |
+| **丸木ねじ (둥근머리 목나사)** | Φ3.1 / Φ4.1 | Φ3.1: L13 / Φ4.1: L16, L25 |
+
+- **조립도 부품란 / 시판품 리스트 기재 규칙:** `番号`, `名称`, `材質`(예: `SS400`, `SCM435`), `個数`, `摘要`(볼트는 `호칭경 × 호칭길이`, 예: `M8X10`)를 가능한 상세히 기재한다.
+
+---
+
+## 4. 원본 규격표 이미지 보관 목록
+- [shiryo2_aluminum_bars.jpg](material-specs/shiryo2_aluminum_bars.jpg) — 資料2 알루미늄 봉재
+- [shiryo3_aluminum_angles_channels.jpg](material-specs/shiryo3_aluminum_angles_channels.jpg) — 資料3 알루미늄 앵글·채널
+- [shiryo4_aluminum_plates_pipes.jpg](material-specs/shiryo4_aluminum_plates_pipes.jpg) — 資料4 알루미늄 판·파이프
+- [shiryo7_aluminum_frame_recommended.jpg](material-specs/shiryo7_aluminum_frame_recommended.jpg) — 資料7 알루미늄 압출 프레임 권장 규격
+- [shiryo8_bolts_nuts_recommended.jpg](material-specs/shiryo8_bolts_nuts_recommended.jpg) — 資料8 볼트·너트류 권장 규격

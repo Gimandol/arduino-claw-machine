@@ -48,8 +48,8 @@ The following original files referenced in the project history were **not presen
 - [x] `Claw_Machine_Design_Plan_KO_JA_Revised.docx` (Archived in `docs/archive/2026-10-11/01_기계설계/`, along with `_MaterialSpecs` and `_PLC` revisions)
 - [x] `크레인게임_제어플로우_한국어_편집본.docx` (Archived in `docs/archive/2026-10-26/05_제어플로차트_한일/`, along with JP edition and flowchart PNGs)
 - [ ] `인형뽑기-제어설계-A안.pdf` (Korean original PDF still unarchived; Japanese translation & technical review `.docx` are archived in `docs/archive/2026-11-03/06_제어설계_A안_일본어/`)
-- [ ] School-provided aluminum material specification PDFs (exact available stock dimensions)
-- [ ] School-provided bolt/nut specification PDFs
+- [x] School-provided aluminum material specification sheets (資料2·3·4·7 archived as photos in `docs/references/material-specs/` and summarized in `docs/references/material-specifications.md`; actual warehouse stock is checked on-site and ordered if unavailable)
+- [x] School-provided bolt/nut recommended specification sheet (資料8 archived as photo in `docs/references/material-specs/shiryo8_bolts_nuts_recommended.jpg` and summarized in `docs/references/material-specifications.md`)
 - [x] Original complete single-Arduino `.ino` source file (archived from Wokwi `480946866927629313` at `simulation/wokwi-current/sketch.ino`; hardware-adjusted version at `firmware/current/claw_machine.ino`)
 - [x] Current single-Arduino Wokwi `diagram.json` (archived from Wokwi `480946866927629313` at `simulation/wokwi-current/diagram.json`, with board screenshots for all 3 stages)
 - [ ] Final CAD / 2D mechanical drawings (`hardware/mechanical-drawings/`)
