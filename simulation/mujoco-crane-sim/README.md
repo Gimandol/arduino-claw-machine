@@ -22,3 +22,7 @@
 - [build_crane_meshes.py](build_crane_meshes.py) — Headless Blender (`bpy`) procedural CAD mesh generator
 - `meshes/*.obj` — 20 exported Blender visual CAD meshes
 - [preview.png](preview.png) — 4-panel MuJoCo physics render (Hero 3/4 view, claw lifting 42 mm ball, color-coded 10/20/30pt rings, scored ball in front tray)
+
+> **CAD Parity Note (2026-12-08):**
+> - **KR:** 본 MuJoCo 시뮬레이션(`2026-12-03`)은 팀 CAD 도면 확정 전에 제어 상태 머신·기구학(벨트 갠트리, 윈치, 솔레노이드 3발 클로, 3홀 득점 판정)을 사전 검증하기 위해 제작한 **개념 검증용 모델**입니다(`2020` 프레임, 균일 `φ72 mm` 홀 + 리턴 슈트). 이후 확정된 실물 CAD(`2026-12-08`)는 `NFSL6-3030`(`565×627×822.5 mm`), `φ80/70/60 mm` 득점 홀 등을 사용하므로, 제어/로직 검증 목적상 시뮬레이션 코드·메시 수정은 필수가 아니며 실물 CAD 치수 일치가 필요할 때만 선택적으로 재빌드하면 됩니다.
+> - **JP:** 本MuJoCoシミュレーション（`2026-12-03`）はCAD図面確定前に制御状態機械と機構動作を事前検証するための**概念検証モデル**です（`2020`フレーム、均一`φ72 mm`穴＋リターンシュート）。確定した実機CAD（`2026-12-08`）は`NFSL6-3030`（`565×627×822.5 mm`）および`φ80/70/60 mm`穴を採用していますが、制御ロジック検証上シミュレーションの修正は必須ではありません。

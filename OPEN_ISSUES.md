@@ -5,23 +5,23 @@ This file tracks all technical parameters, physical verifications, and missing s
 ---
 
 ## 1. Mechanical / 기계 설계 / 機械設計
-- [ ] Exact overall frame dimensions (W × D × H)
-- [ ] Exact X-axis and Y-axis travel distances
-- [ ] Belt type/pitch and pulley specifications (or alternative linear drive mechanism)
-- [ ] Z-axis winding drum diameter and width
-- [ ] Wire/cord material, diameter, and load rating
-- [ ] Final claw/gripper mechanical design
-- [ ] Physical mechanical coupling between solenoid and claw mechanism
-- [ ] Target ball diameter, mass, surface finish, and color
-- [ ] Scoring-hole diameters and ball-passage clearances (3 holes)
-- [ ] Physical mechanical end-stop locations for X, Y, and Z axes
-- [ ] Actual mounting dimensions for motors, L298N boards, relay, Arduino, LCD, and TCRT5000 brackets
+- [x] Exact overall frame dimensions (`565.00 × 627.00 × 822.50 mm`, `NFSL6-3030` frame; `2026/11/15` assembly drawing)
+- [ ] Exact effective X-axis and Y-axis travel distances (mm)
+- [x] Belt type/pitch and pulley specifications (`KSRM45-400` rails ×3, `430XL025` ×2 / `408XL025` ×1, `ATP31XL025-B-P10` ×4 / `ATP19XL025-B-P6` ×2, `DS1-30` spur gear)
+- [ ] Z-axis winding drum (`120 糸巻`) diameter and width
+- [ ] Wire/cord (`119 ワイヤー`) material, diameter, and load rating
+- [x] Final claw/gripper mechanical design (`10–13` 3-finger linkage claw, 3D-printed in `PETG`/`ABS` recommended)
+- [x] Physical mechanical coupling between solenoid and claw mechanism (`127 ソレノイド` + `10–13` linkage in assembly drawing; solenoid cable routing to avoid spool tangle still needs physical check)
+- [ ] Target ball diameter, mass, surface finish, and color (must clear `φ60.00 mm` minimum hole)
+- [x] Scoring-hole diameters (`φ80.00 / φ70.00 / φ60.00 mm` on `08 床板`; exact ball-passage clearance & point mapping pending ball selection)
+- [x] Physical mechanical end-stop policy (`DR-010`: no separate mechanical end-stoppers on X/Y; fixed-time Z-axis `700 ms` `TEMPORARY`)
+- [ ] Actual mounting positions/brackets for Arduino Uno R3, L298N ×2, relay, external power supplies, and buzzer (panel cutouts on `09 操作盤` confirmed: joystick `20×26`, buttons `2×φ13`, LCD `72×25`)
 
 ## 2. Electrical / 전기·회로 / 電気・回路
-- [ ] `[PENDING]` Actual DC geared motor rated voltage (X, Y, Z)
-- [ ] `[PENDING]` Actual DC geared motor rated current (no-load & loaded)
-- [ ] `[PENDING]` Actual DC geared motor startup and stall current (compare against L298N continuous/peak current limits)
-- [ ] `[PENDING]` L298N ENA/ENB jumper configuration (fixed speed vs. PWM), thermal dissipation under motor load, and overall L298N suitability (do not assume L298N is sufficient before checking actual motor specs)
+- [ ] `[PENDING]` Actual DC geared motor (`112 ギアードモーター 540` ×3) rated voltage, exact model number, and datasheet
+- [ ] `[PENDING]` Actual `540` DC geared motor rated current (no-load & loaded)
+- [ ] `[PENDING]` Actual `540` DC geared motor startup and stall current (**urgent**: compare against L298N 2 A continuous / 3 A peak limits)
+- [ ] `[PENDING]` L298N ENA/ENB jumper configuration (fixed speed vs. PWM), thermal dissipation under `540` motor load, and overall L298N suitability (evaluate higher-current driver if > 2 A)
 - [ ] `[PENDING]` Actual solenoid rated voltage and steady-state current
 - [ ] `[PENDING]` Verify solenoid repeated-operation reliability and thermal behavior under actual gameplay duty after parts arrival (do not assume zero heating before physical testing)
 - [ ] `[PENDING]` External motor DC power supply voltage and current capacity (power supply conditions)
@@ -52,6 +52,6 @@ The following original files referenced in the project history were **not presen
 - [x] School-provided bolt/nut recommended specification sheet (資料8 archived as photo in `docs/references/material-specs/shiryo8_bolts_nuts_recommended.jpg` and summarized in `docs/references/material-specifications.md`)
 - [x] Original complete single-Arduino `.ino` source file (archived from Wokwi `480946866927629313` at `simulation/wokwi-current/sketch.ino`; hardware-adjusted version at `firmware/current/claw_machine.ino`)
 - [x] Current single-Arduino Wokwi `diagram.json` (archived from Wokwi `480946866927629313` at `simulation/wokwi-current/diagram.json`, with board screenshots for all 3 stages)
-- [ ] Final CAD / 2D mechanical drawings (`hardware/mechanical-drawings/`)
+- [ ] Final CAD / 2D mechanical drawings (`hardware/mechanical-drawings/` — 2026/11/15 assembly & 2026/5/19 part drawings reviewed and documented in `docs/mechanical/`; archive raw PDF files if needed)
 - [ ] Physical circuit schematic & wiring photos (`hardware/circuit-diagrams/`, `hardware/photos/`)
 - [ ] Physical bench test records (`tests/*.md` are currently `Not tested`)

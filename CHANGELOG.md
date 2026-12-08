@@ -5,6 +5,14 @@ Exact dates are stated only where verified; historical stages use approximate pe
 
 ---
 
+## [Unreleased] – 2026-12-08 (Mechanical Assembly & Part Drawings Integration, 3D Printing Split, 540 Motor Alert)
+- Integrated SOLIDWORKS mechanical assembly (`Crane Game`, `2026/11/15`) and 9 machined part drawings (`01–09`, `2026/5/19`) into `docs/mechanical/`:
+  - Confirmed overall frame dimensions (`565.00 × 627.00 × 822.50 mm`, `NFSL6-3030` extrusions), `KSRM45-400` linear rails, `XL` timing belts/pulleys, `DS1-30` spur gear, `09 操作盤` cutouts, and `08 床板` scoring holes (`φ80.00 / φ70.00 / φ60.00 mm`).
+  - Documented `01–09` aluminum machining specs in `docs/mechanical/fabrication-notes.md` (baseline `A5052`/`A6063` materials, separate ordering for non-stock `01 PBT台` `16×16 mm` and `02 板1` `565 mm`, `04 板2` `6x φ4.50` callout fix, `05 モーター台1` `Y=16.00` pulley-alignment confirmation, and `06 ベアリングホルダー台` name confirmation).
+  - Documented 3D-printing shift for claw (`10–13`, `PETG`/`ABS` recommended due to solenoid heat) and joystick cover (`14–15`).
+- Added `ギアードモーター 540 ×3` current/stall warning against L298N (`2 A/ch`) in `docs/electronics/motor-driver.md`, `docs/bom/BOM-notes.md`, `docs/bom/BOM_KR_JP.csv`, `OPEN_ISSUES.md`, and `README.md`.
+- Added `DR-011` and Phase 10 in `docs/development-history/`, plus a CAD parity note in `simulation/mujoco-crane-sim/README.md`.
+
 ## [Unreleased] – 2026-12-05 (Design Alignment: X/Y Direct Drive, Z-Axis Temporary Timing, Pending Hardware Specs)
 - Archived university material & fastener specification sheets (`資料2`, `資料3`, `資料4`, `資料7`, `資料8`) into `docs/references/material-specs/` and documented their catalog numbers, dimensions, recommended specs, and on-site warehouse-check / order-if-unavailable procurement workflow in `docs/references/material-specifications.md`, `docs/mechanical/fabrication-notes.md`, `docs/bom/BOM-notes.md`, and `OPEN_ISSUES.md`.
 - Aligned `firmware/current/claw_machine.ino` and repository documentation with the 2026-12-05 engineering decisions:

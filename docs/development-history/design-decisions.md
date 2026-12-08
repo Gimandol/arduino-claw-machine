@@ -103,9 +103,9 @@
   2. Solenoid-driven gripping/releasing mechanism.
 - **Decision:** Current electrical/firmware architecture drives a solenoid via relay on `D13`.
 - **Reason:** Aligns with current control logic (`GRABBED` ON / `RELEASE` OFF).
-- **Consequences:** Exact mechanical coupling between the solenoid and physical claw remains **unverified** and must be finalized in mechanical drawings.
-- **Status:** Unverified / pending mechanical coupling confirmation.
-- **Related files:** `docs/mechanical/claw-mechanism.md`, `OPEN_ISSUES.md`
+- **Consequences:** Exact mechanical coupling between the solenoid and physical claw is now reflected in the 2026-11-15 assembly drawing (`127 ソレノイド` + 3-finger linkage claw `10–13`); physical repeated-operation reliability and thermal testing (`TST-SOL-03`) remain pending.
+- **Status:** Reflected in assembly drawing (3D-printed `10–13`; pending `TST-SOL-03` thermal/reliability verification).
+- **Related files:** `docs/mechanical/claw-mechanism.md`, `docs/mechanical/fabrication-notes.md`, `OPEN_ISSUES.md`
 
 ---
 
@@ -150,3 +150,16 @@
 - **Consequences:** Without limit switches or separate mechanical stoppers, travel is bounded by operator joystick release and the frame's physical limits (`claw_machine.ino` preserves direct `updateJoystick()` control without virtual coordinates; stall current at frame limits must be checked in `TST-MOT-04`).
 - **Status:** **`[CONFIRMED]`** (2026-12-05).
 - **Related files:** `firmware/current/claw_machine.ino`, `docs/control-system/joystick-control.md`, `docs/mechanical/xy-gantry.md`
+
+---
+
+## DR-011: Mechanical Drawings Adoption, Non-Stock Aluminum Ordering & 3D-Printing Split (2026-12-08)
+
+- **Topic:** Fabrication split between machined aluminum (`01–09`) and 3D-printed parts (`10–15`) / 기계 도면 반영 및 가공·3D프린팅 분담
+- **Initial situation:** Overall dimensions, gantry hardware, scoring hole sizes, and claw/joystick-cover fabrication methods were previously unconfirmed (`OPEN_ISSUES.md`).
+- **Decision (`[CONFIRMED]` 2026-12-08):**
+  1. Adopt the team's SOLIDWORKS assembly (`565×627×822.5 mm`, `NFSL6-3030`, `KSRM45-400`, `XL` belts/pulleys, `ギアードモーター 540 ×3`, `φ80/70/60` scoring holes) and 9 machined aluminum part drawings (`01–09`) using baseline stock materials (`A5052` / `A6063`), ordering non-stock dimensions (`01 PBT台` `16×16 mm`, `02 板1` `565 mm` length) separately.
+  2. Shift the claw assembly (`10–13`) and joystick cover (`14–15`) from aluminum machining to **3D printing** due to machining complexity (recommending `PETG`/`ABS` for `10–13` near the solenoid).
+- **Consequences:** Resolves major mechanical unknowns while flagging `ギアードモーター 540` stall/operating current vs. `L298N` (`2 A/ch` continuous) as an urgent electrical verification item.
+- **Status:** **`[CONFIRMED]`** (2026-12-08).
+- **Related files:** `docs/mechanical/mechanical-overview.md`, `docs/mechanical/fabrication-notes.md`, `docs/electronics/motor-driver.md`, `OPEN_ISSUES.md`

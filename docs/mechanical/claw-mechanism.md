@@ -2,9 +2,10 @@
 
 ## Design Evolution / 설계 변천 / 設計変遷
 1. **Phase 1 (Early Mechanical Concept):** 알루미늄 소재 기반 집게 구조 및 서보(Servo) 구동 방식 검토.
-2. **Current Electrical/Control Direction:** 릴레이(`D13`)로 제어되는 솔레노이드(Solenoid)를 사용하여 `GRABBED` 상태 동안 연속 ON 유지, 2차 버튼 입력 시 OFF하여 해제하는 개념.
+2. **Current Assembly & Control Direction (2026-12-08):** 조립도(`Crane Game`, `2026/11/15`) 기준 **`127 ソレノイド` + 3발 링크식 클로(`10 クレーン1` ×1, `11 クレーン2` ×1, `12 クレーン3` ×3, `13 クレーン4` ×6)** 구조로 확정. 릴레이(`D13`)로 솔레노이드를 `GRABBED` 상태 동안 연속 ON 유지하고 2차 버튼 입력 시 OFF하여 해제한다.
+3. **Fabrication Shift:** 클로 부품(`10–13`)은 알루미늄 가공 복잡도 때문에 **3D 프린팅**으로 제작한다([fabrication-notes.md](fabrication-notes.md)).
 
-## Mechanical Coupling Verification Required / 기구 결합 검증 필요 / 機構結合の検証要
-- **KR:** 솔레노이드의 직선 운동(Pull/Push)이 실제 클로의 개폐 동작으로 어떻게 전달되는지(링크 기구, 복귀 스프링, 전자석/래치 여부 등)는 아직 물리적 도면으로 확정되지 않았습니다.
-- **JP:** ソレノイドの直線動作が実際の爪の開閉機構にどのように伝達されるか（リンク機構・復帰ばね等）は、実機図面での最終確認が必要です。
-- **Continuous Duty Check:** 현재 게임 로직은 `GRABBED` 상태에서 솔레노이드를 연속 통전하므로, 기구적 유지력과 솔레노이드 발열 정격을 함께 검증해야 합니다.
+## Mechanical & Thermal Verification Required / 기구·열적 검증 필요 / 機構・熱的検証要
+- **3D Print Heat Resistance:** `GRABBED` 상태에서 `127 ソレノイド`가 연속 통전되므로 발열에 의한 PLA 연화·변형을 피하기 위해 **`PETG` 또는 `ABS/ASA` 출력**을 권장한다.
+- **Joint Clearances:** `13 クレーン4`(×6) 링크 회전 관절부는 FDM 출력 공차를 고려해 유격을 확보하고 와셔·록너트로 체결한다.
+- **Repeated-Operation Reliability (`[PENDING]` `TST-SOL-03`):** 실물 수령 후 반복 작동 시 솔레노이드 발열 및 파지·해제 신뢰성을 검증한다([solenoid-control.md](../electronics/solenoid-control.md)).

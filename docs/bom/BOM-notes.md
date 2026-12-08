@@ -21,13 +21,13 @@
 | Output | Passive buzzer | 패시브 부저 | パッシブブザー | 1 | Driven via `tone()` on `A2` |
 | Output | Relay module | 릴레이 모듈 | リレーモジュール | 1 | Driven by `D13`; verify DC inductive contact rating |
 | Motor driver | L298N | L298N 모터 드라이버 | L298Nモータドライバ | 2 | #1: X/Y axes, #2: Z axis (Ch B unused); **suitability `[PENDING]` actual motor specs from mechanical drawings** |
-| Motor | DC geared motor | DC 기어드 모터 | DCギヤードモータ | 3 | Rated voltage, rated current & startup/stall current **`[PENDING]` (measure/confirm)** |
+| Motor | DC geared motor | DC 기어드 모터 | DCギヤードモータ | 3 | Assembly drawing (`112`): **`ギアードモーター 540` ×3**; rated voltage, rated current & startup/stall current **`[PENDING]` (verify against L298N 2 A/ch limit)** |
 | Actuator | Solenoid | 솔레노이드 | ソレノイド | 1 | Voltage, current, repeated-operation reliability & heating **`[PENDING]` (verify after parts arrival)** |
 | Power | External motor DC power supply | 외부 모터용 DC 전원 | モータ用外部DC電源 | 1 | Capacity **TBD**; never use Arduino 5V |
 | Power | External solenoid DC power supply | 외부 솔레노이드용 DC 전원 | ソレノイド用外部DC電源 | 1 | Capacity **TBD**; evaluate isolation vs shared supply |
 | Protection | Solenoid flyback diode | 솔레노이드 플라이백 다이오드 | フライバックダイオード | 1 | Include if relay/solenoid lacks built-in protection; verify polarity |
 | Mechanical | Sensor mounting brackets (bare hole, no opaque cover) | 센서 고정 브래킷 (차광 커버 미사용) | センサ取付ブラケット（遮光カバーなし） | 3 sets | Bare-hole mounting without opaque cover; do not block IR emitter/receiver path and tune TCRT5000 potentiometer under actual ambient light |
-| Mechanical | Motor/driver mounting hardware | 모터/드라이버 고정용 볼트·너트 | モータ・ドライバ固定金具 | As required | University aluminum & bolt specs ([material-specifications.md](../references/material-specifications.md)); check warehouse stock on-site, order if unavailable |
+| Mechanical | Motor/driver mounting hardware | 모터/드라이버 고정용 볼트·너트 | モータ・ドライバ固定金具 | As required | University aluminum & bolt specs ([material-specifications.md](../references/material-specifications.md)); check warehouse stock on-site, order if unavailable. For full mechanical assembly BOM (`101–142`) and machined/3D-printed parts (`01–15`), see [mechanical-overview.md](../mechanical/mechanical-overview.md) and [fabrication-notes.md](../mechanical/fabrication-notes.md). |
 
 ## 2. Explicit BOM Exclusions / BOM 제외 항목 (Wokwi 테스트 전용 및 일반 소모품)
 The following items are **excluded** from the physical BOM:
