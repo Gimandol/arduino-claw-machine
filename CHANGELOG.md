@@ -5,6 +5,15 @@ Exact dates are stated only where verified; historical stages use approximate pe
 
 ---
 
+## [Unreleased] – 2026-12-09 (STEP Assembly Verification & Minimal-Change L298N Protections)
+- Archived SolidWorks 2026 full assembly CAD (`Crane Game.STEP`, 471 solid bodies) as `hardware/mechanical-drawings/Crane_Game.STEP.zip` (`9.26 MB`).
+- Verified and updated mechanical specifications across `docs/mechanical/` and `OPEN_ISSUES.md`:
+  - Corrected `02 板1` thickness (`t2 → t3`), `04 板2` motor holes (`4×φ3.50`), and `08 床板` scoring-hole PCD bolt counts (`φ80: 5×`, `φ70: 4×`, `φ60: 3×`); confirmed `09 操作盤` cutout/mounting dimensions.
+  - Confirmed `126 平歯車2` (`MISUMI GEABP1.0-30-10-B-10`), `112` CAD motor model (`540K300`, `7.2 V` / `54–55 rpm` / `1.2 A` no-load), `120 糸巻` drum (`φ30/φ20 × 30 mm`), `119 ワイヤー` (`φ2.00 mm`), claw subparts (`フタ`, `syahuto`), `110 シャフト` CAD length (`552 mm` vs `555 mm`), X/Y effective travel (`335 mm` / `~291 mm`), and Y-axis end-of-travel interference (`モーター-2` / `ATP19XL025-B-P6` vs `PBT10`).
+- Implemented minimal-change `L298N` protection strategy (`DR-012`):
+  - **Firmware (`firmware/current/claw_machine.ino`):** Added X/Y 1-axis priority (larger deflection wins) and non-blocking `80 ms` direction-reversal dead-time (`MOTOR_REVERSE_DEADTIME`), plus `540K300` Z-axis speed reference (`~56.5 mm/s`).
+  - **Electronics (`docs/electronics/motor-driver.md`):** Documented `L298N #2` Ch A + Ch B parallel wiring (`4 A` continuous / `6 A` peak) for Z-axis.
+
 ## [Unreleased] – 2026-12-08 (Mechanical Assembly & Part Drawings Integration, 3D Printing Split, 540 Motor Alert)
 - Integrated SOLIDWORKS mechanical assembly (`Crane Game`, `2026/11/15`) and 9 machined part drawings (`01–09`, `2026/5/19`) into `docs/mechanical/`:
   - Confirmed overall frame dimensions (`565.00 × 627.00 × 822.50 mm`, `NFSL6-3030` extrusions), `KSRM45-400` linear rails, `XL` timing belts/pulleys, `DS1-30` spur gear, `09 操作盤` cutouts, and `08 床板` scoring holes (`φ80.00 / φ70.00 / φ60.00 mm`).

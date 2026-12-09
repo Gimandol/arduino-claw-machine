@@ -14,7 +14,7 @@
 
 ## 2. Confirmed Overall Dimensions & Frame Hardware (2026-12-08) / 확정 외곽 치수 및 프레임 사양 / 確定外形寸法・フレーム仕様
 
-- **Overall Assembly Dimensions (W × D × H):** **`565.00 × 627.00 × 822.50 mm`** (SOLIDWORKS Assembly `Crane Game`, `2026/11/15`)
+- **Overall Assembly Dimensions (W × D × H):** **`565.00 × 627.00 × 822.50 mm`** (SOLIDWORKS Assembly `Crane Game`, `2026/11/15`; 전체 STEP 바운딩 박스 기준 **`565.00 × 628.10 × 831.51 mm`**, 후면 기어/볼트 및 상단 `120 糸巻` 돌출 포함). 전체 STEP 어셈블리는 [Crane_Game.STEP.zip](../../hardware/mechanical-drawings/Crane_Game.STEP.zip)에 보관되어 있습니다.
 - **Main Frame (`NFSL6-3030`, 6-series 30×30 aluminum extrusion):**
   - `101` `NFSL6-3030-500` ×10
   - `102` `NFSL6-3030-700` ×4
@@ -26,5 +26,5 @@
 
 ## 3. Remaining Unconfirmed Items / 잔여 미확정 항목 / 残余未確定事項
 - Target ball diameter, mass, surface finish, and color
-- Exact effective X/Y travel stroke (mm), Z-axis spool (`120 糸巻`) diameter/width, and wire (`119 ワイヤー`) specs
+- `119 ワイヤー` material and load rating (`φ2.00 mm` diameter confirmed in STEP; X/Y effective travel `335.0 mm / ~291.0 mm` and `120 糸巻` `φ30/φ20 × 30 mm` confirmed in STEP)
 - Physical mounting positions for Arduino Uno R3, L298N ×2, relay, external power supplies, and passive buzzer (see `OPEN_ISSUES.md`)

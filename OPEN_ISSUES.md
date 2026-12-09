@@ -5,11 +5,12 @@ This file tracks all technical parameters, physical verifications, and missing s
 ---
 
 ## 1. Mechanical / 기계 설계 / 機械設計
-- [x] Exact overall frame dimensions (`565.00 × 627.00 × 822.50 mm`, `NFSL6-3030` frame; `2026/11/15` assembly drawing)
-- [ ] Exact effective X-axis and Y-axis travel distances (mm)
-- [x] Belt type/pitch and pulley specifications (`KSRM45-400` rails ×3, `430XL025` ×2 / `408XL025` ×1, `ATP31XL025-B-P10` ×4 / `ATP19XL025-B-P6` ×2, `DS1-30` spur gear)
-- [ ] Z-axis winding drum (`120 糸巻`) diameter and width
-- [ ] Wire/cord (`119 ワイヤー`) material, diameter, and load rating
+- [x] Exact overall frame dimensions (`565.00 × 627.00 × 822.50 mm`, `NFSL6-3030` frame; `2026/11/15` assembly drawing; STEP overall bbox `565.00 × 628.10 × 831.51 mm`)
+- [x] Exact effective X-axis and Y-axis travel distances (`X: 335.0 mm`, `Y: ~291.0 mm` effective vs `335.0 mm` rail due to STEP end-of-travel interference — confirm Y bumper/end-stop policy)
+- [x] Belt type/pitch and pulley specifications (`KSRM45-400` rails ×3, `430XL025` ×2 / `408XL025` ×1, `ATP31XL025-B-P10` ×4 / `ATP19XL025-B-P6` ×2, `DS1-30` + `MISUMI GEABP1.0-30-10-B-10` spur gears)
+- [x] Z-axis winding drum (`120 糸巻`) diameter and width (`φ30.00 mm` flange OD, `φ20.00 mm` core OD, `φ6.00 mm` bore, `30.00 mm` total width, `24.00 mm` groove width, `3.00 mm` flanges; verified in STEP)
+- [ ] Wire/cord (`119 ワイヤー`) material, diameter, and load rating (`φ2.00 mm` diameter confirmed in STEP; material and load rating pending physical check)
+- [ ] Confirmation of `110 シャフト` cut length (`555 mm` doc vs `552.00 mm` in STEP) and fabrication method for STEP claw subparts (`フタ` ×1, `syahuto` ×1) & `05–07` tap vs through-hole nuts
 - [x] Final claw/gripper mechanical design (`10–13` 3-finger linkage claw, 3D-printed in `PETG`/`ABS` recommended)
 - [x] Physical mechanical coupling between solenoid and claw mechanism (`127 ソレノイド` + `10–13` linkage in assembly drawing; solenoid cable routing to avoid spool tangle still needs physical check)
 - [ ] Target ball diameter, mass, surface finish, and color (must clear `φ60.00 mm` minimum hole)
@@ -18,10 +19,10 @@ This file tracks all technical parameters, physical verifications, and missing s
 - [ ] Actual mounting positions/brackets for Arduino Uno R3, L298N ×2, relay, external power supplies, and buzzer (panel cutouts on `09 操作盤` confirmed: joystick `20×26`, buttons `2×φ13`, LCD `72×25`)
 
 ## 2. Electrical / 전기·회로 / 電気・回路
-- [ ] `[PENDING]` Actual DC geared motor (`112 ギアードモーター 540` ×3) rated voltage, exact model number, and datasheet
+- [ ] `[PENDING]` Actual DC geared motor (`112 ギアードモーター 540` ×3; CAD internal model `540k300_2.step` = Tamiya `540K300`, `7.2 V`, `54–55 rpm`, `1.2 A` no-load) rated voltage, exact physical model number, and datasheet
 - [ ] `[PENDING]` Actual `540` DC geared motor rated current (no-load & loaded)
-- [ ] `[PENDING]` Actual `540` DC geared motor startup and stall current (**urgent**: compare against L298N 2 A continuous / 3 A peak limits)
-- [ ] `[PENDING]` L298N ENA/ENB jumper configuration (fixed speed vs. PWM), thermal dissipation under `540` motor load, and overall L298N suitability (evaluate higher-current driver if > 2 A)
+- [ ] `[PENDING]` Actual `540` DC geared motor startup and stall current (**urgent**: L298N #2 Z-axis parallel `4 A` + firmware 1-axis priority/`80 ms` dead-time applied; verify physical stall/heat on bench)
+- [ ] `[PENDING]` L298N ENA/ENB jumper configuration (fixed speed vs. PWM), thermal dissipation under `540` motor load (with L298N #2 parallel & 1-axis priority), and whether X/Y `L298N #1` requires extra driver capacity after physical testing
 - [ ] `[PENDING]` Actual solenoid rated voltage and steady-state current
 - [ ] `[PENDING]` Verify solenoid repeated-operation reliability and thermal behavior under actual gameplay duty after parts arrival (do not assume zero heating before physical testing)
 - [ ] `[PENDING]` External motor DC power supply voltage and current capacity (power supply conditions)
@@ -52,6 +53,6 @@ The following original files referenced in the project history were **not presen
 - [x] School-provided bolt/nut recommended specification sheet (資料8 archived as photo in `docs/references/material-specs/shiryo8_bolts_nuts_recommended.jpg` and summarized in `docs/references/material-specifications.md`)
 - [x] Original complete single-Arduino `.ino` source file (archived from Wokwi `480946866927629313` at `simulation/wokwi-current/sketch.ino`; hardware-adjusted version at `firmware/current/claw_machine.ino`)
 - [x] Current single-Arduino Wokwi `diagram.json` (archived from Wokwi `480946866927629313` at `simulation/wokwi-current/diagram.json`, with board screenshots for all 3 stages)
-- [ ] Final CAD / 2D mechanical drawings (`hardware/mechanical-drawings/` — 2026/11/15 assembly & 2026/5/19 part drawings reviewed and documented in `docs/mechanical/`; archive raw PDF files if needed)
+- [x] Final CAD / 2D mechanical drawings (`hardware/mechanical-drawings/Crane_Game.STEP.zip` archived 2026-12-09 from SolidWorks 2026 STEP; 2026/11/15 assembly & 2026/5/19 part drawings documented in `docs/mechanical/`)
 - [ ] Physical circuit schematic & wiring photos (`hardware/circuit-diagrams/`, `hardware/photos/`)
 - [ ] Physical bench test records (`tests/*.md` are currently `Not tested`)

@@ -163,3 +163,19 @@
 - **Consequences:** Resolves major mechanical unknowns while flagging `ギアードモーター 540` stall/operating current vs. `L298N` (`2 A/ch` continuous) as an urgent electrical verification item.
 - **Status:** **`[CONFIRMED]`** (2026-12-08).
 - **Related files:** `docs/mechanical/mechanical-overview.md`, `docs/mechanical/fabrication-notes.md`, `docs/electronics/motor-driver.md`, `OPEN_ISSUES.md`
+
+---
+
+## DR-012: STEP CAD Verification & Minimal-Change L298N Protection Strategy (2026-12-09)
+
+- **Topic:** STEP assembly verification (`Crane Game.STEP`) and protecting existing `L298N` drivers under `540K300` motor load / STEP CAD 검증 및 기존 `L298N` 최소 변경 보호 대책
+- **Initial situation:** `Crane Game.STEP` (SolidWorks 2026, 471 solid bodies) revealed internal CAD model `540k300_2.step` (Tamiya `540K300`, `7.2 V`, `1.2 A` no-load), exact spool/gear/hole dimensions, and Y-axis end-of-travel interference (`~291 mm` effective vs `335 mm` rail).
+- **Alternatives:**
+  1. Immediately replace all `L298N` modules with higher-current drivers (`BTS7960`, etc.).
+  2. Keep the existing two `L298N` modules with minimal wiring and firmware protections, then validate thermal behavior on bench test.
+- **Decision (`[CONFIRMED]` 2026-12-09):** Keep the existing `L298N` hardware with two minimal-change protections:
+  1. **L298N #2 Parallel Wiring (Improvement #1):** Tie Ch A + Ch B in parallel (`IN1+IN3 = D11`, `IN2+IN4 = D12`, `OUT1+OUT3` / `OUT2+OUT4`) for the Z-axis (`4 A` continuous / `6 A` peak).
+  2. **Firmware 1-Axis Priority & Reversal Dead-Time (Improvement #3):** In `firmware/current/claw_machine.ino`, drive only the larger-deflection X/Y axis on diagonal joystick input and insert a non-blocking `80 ms` dead-time (`MOTOR_REVERSE_DEADTIME`) on direction reversal.
+- **Consequences:** Doubles Z-axis driver capacity and reduces `L298N #1` simultaneous heat and reversal inrush without buying new hardware; operators must still release the joystick at frame limits to avoid stall, and bench testing with a current-limited supply (`2.0–2.5 A`) remains recommended. (`simulation/wokwi-current/` remains an untouched Stage 3 reference snapshot.)
+- **Status:** **`[CONFIRMED]`** (2026-12-09).
+- **Related files:** `firmware/current/claw_machine.ino`, `docs/electronics/motor-driver.md`, `docs/control-system/joystick-control.md`, `hardware/mechanical-drawings/Crane_Game.STEP.zip`

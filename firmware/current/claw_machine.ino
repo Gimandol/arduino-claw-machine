@@ -29,6 +29,12 @@
  *     down/up times, solenoid repeated-operation reliability & heating, and
  *     full physical hardware validation.
  *
+ * 2026-12-09 L298N Protection & CAD Alignment:
+ *   - [CONFIRMED] X/Y 1-axis priority (larger joystick deflection wins) +
+ *     non-blocking 80 ms direction-reversal dead-time (MOTOR_REVERSE_DEADTIME)
+ *     to suppress L298N #1 inrush current and heat under 540K300 load.
+ *   - [CONFIRMED] L298N #2 Ch A + Ch B parallel wiring for Z-axis (4 A / 6 A).
+ *
  * Pre-operation hardware checks:
  *   - Verify LCD I2C address (0x27 vs 0x3F), SENSOR_ACTIVE_STATE,
  *     RELAY_ACTIVE_LOW, and X/Y/Z motor directions.
@@ -93,12 +99,17 @@ const int SCORE_2 = 20;
 const int SCORE_3 = 30;
 
 // [TEMPORARY] Z축 이동 시간 (임시 설정값 - 확정 사양 아님, 부품 수령 후 실험으로 결정 예정)
+// CAD(540K300 @ 54-55 rpm, φ20 mm 糸巻) 기준 약 56.5 mm/s (700 ms ≈ 40 mm 이동)
 const unsigned long Z_DOWN_TIME = 700;
 const unsigned long Z_UP_TIME   = 700;
 
 // 조이스틱 임계값
-const int JOY_LOW  = 350;
-const int JOY_HIGH = 670;
+const int JOY_LOW    = 350;
+const int JOY_CENTER = 512;
+const int JOY_HIGH   = 670;
+
+// 방향 급반전 돌입전류 방지 대기 시간 (ms)
+const unsigned long MOTOR_REVERSE_DEADTIME = 80;
 
 // 버튼 채터링 방지
 const unsigned long DEBOUNCE_TIME = 40;
@@ -151,6 +162,16 @@ unsigned long lastDisplayTime = 0;
 unsigned long lastSerialTime  = 0;
 
 // =====================================
+// Motor reversal dead-time states
+// =====================================
+int lastXDir = 0;
+int lastYDir = 0;
+bool xInDeadtime = false;
+bool yInDeadtime = false;
+unsigned long xDeadtimeStart = 0;
+unsigned long yDeadtimeStart = 0;
+
+// =====================================
 // Basic control
 // =====================================
 void allMotorLedsOff() {
@@ -162,6 +183,9 @@ void allMotorLedsOff() {
 
   digitalWrite(Z_DOWN, LOW);
   digitalWrite(Z_UP, LOW);
+
+  lastXDir = 0;
+  lastYDir = 0;
 }
 
 void relayControl(bool on) {
@@ -220,6 +244,9 @@ void startGame() {
   sensor1WasActive  = false;
   sensor2WasActive  = false;
   sensor3WasActive  = false;
+
+  xInDeadtime = false;
+  yInDeadtime = false;
 
   gameStartTime = millis();
 
@@ -308,38 +335,97 @@ void updateJoystick() {
     digitalWrite(X_BACKWARD, LOW);
     digitalWrite(Y_FORWARD, LOW);
     digitalWrite(Y_BACKWARD, LOW);
+    lastXDir = 0;
+    lastYDir = 0;
+    xInDeadtime = false;
+    yInDeadtime = false;
     return;
   }
 
   int xValue = analogRead(JOY_X);
   int yValue = analogRead(JOY_Y);
 
-  // X axis (직접 구동, 중립 시 정지; 별도 스토퍼·가상좌표 없음)
+  int xDesired = 0;
   if (xValue < JOY_LOW) {
-    digitalWrite(X_FORWARD, LOW);
-    digitalWrite(X_BACKWARD, HIGH);
-  }
-  else if (xValue > JOY_HIGH) {
-    digitalWrite(X_FORWARD, HIGH);
-    digitalWrite(X_BACKWARD, LOW);
-  }
-  else {
-    digitalWrite(X_FORWARD, LOW);
-    digitalWrite(X_BACKWARD, LOW);
+    xDesired = -1;
+  } else if (xValue > JOY_HIGH) {
+    xDesired = 1;
   }
 
-  // Y axis (직접 구동, 중립 시 정지; 별도 스토퍼·가상좌표 없음)
+  int yDesired = 0;
   if (yValue < JOY_LOW) {
+    yDesired = 1;
+  } else if (yValue > JOY_HIGH) {
+    yDesired = -1;
+  }
+
+  // 1축 우선 구동: 대각선 입력 시 변위가 더 큰 1축만 구동 (>= 시 X축 우선)
+  if (xDesired != 0 && yDesired != 0) {
+    int xMag = abs(xValue - JOY_CENTER);
+    int yMag = abs(yValue - JOY_CENTER);
+    if (xMag >= yMag) {
+      yDesired = 0;
+    } else {
+      xDesired = 0;
+    }
+  }
+
+  unsigned long now = millis();
+
+  // X axis (직접 구동 + 80 ms 방향 급반전 데드타임)
+  if (xInDeadtime) {
+    if (now - xDeadtimeStart >= MOTOR_REVERSE_DEADTIME) {
+      xInDeadtime = false;
+    }
+  }
+  if (!xInDeadtime && xDesired != 0 && lastXDir != 0 && xDesired == -lastXDir) {
+    xInDeadtime = true;
+    xDeadtimeStart = now;
+  }
+  if (xInDeadtime) {
+    digitalWrite(X_FORWARD, LOW);
+    digitalWrite(X_BACKWARD, LOW);
+    lastXDir = 0;
+  } else if (xDesired == -1) {
+    digitalWrite(X_FORWARD, LOW);
+    digitalWrite(X_BACKWARD, HIGH);
+    lastXDir = -1;
+  } else if (xDesired == 1) {
+    digitalWrite(X_FORWARD, HIGH);
+    digitalWrite(X_BACKWARD, LOW);
+    lastXDir = 1;
+  } else {
+    digitalWrite(X_FORWARD, LOW);
+    digitalWrite(X_BACKWARD, LOW);
+    lastXDir = 0;
+  }
+
+  // Y axis (직접 구동 + 80 ms 방향 급반전 데드타임)
+  if (yInDeadtime) {
+    if (now - yDeadtimeStart >= MOTOR_REVERSE_DEADTIME) {
+      yInDeadtime = false;
+    }
+  }
+  if (!yInDeadtime && yDesired != 0 && lastYDir != 0 && yDesired == -lastYDir) {
+    yInDeadtime = true;
+    yDeadtimeStart = now;
+  }
+  if (yInDeadtime) {
+    digitalWrite(Y_FORWARD, LOW);
+    digitalWrite(Y_BACKWARD, LOW);
+    lastYDir = 0;
+  } else if (yDesired == 1) {
     digitalWrite(Y_FORWARD, HIGH);
     digitalWrite(Y_BACKWARD, LOW);
-  }
-  else if (yValue > JOY_HIGH) {
+    lastYDir = 1;
+  } else if (yDesired == -1) {
     digitalWrite(Y_FORWARD, LOW);
     digitalWrite(Y_BACKWARD, HIGH);
-  }
-  else {
+    lastYDir = -1;
+  } else {
     digitalWrite(Y_FORWARD, LOW);
     digitalWrite(Y_BACKWARD, LOW);
+    lastYDir = 0;
   }
 }
 
