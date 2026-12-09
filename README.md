@@ -188,7 +188,7 @@ cd arduino-claw-machine
 
 ## 🗺️ 設計状況・安全上の注意・今後の展望
 
-### 設計確定状態（2026-12-08 時点）
+### 設計確定状態（2026-12-09 時点）
 | ステータス | 項目 | 詳細 |
 | :--- | :--- | :--- |
 | **CONFIRMED** | 機構寸法・フレーム・駆動系 | 外形 `565×627×822.5 mm`（`NFSL6-3030`）、`KSRM45-400`、`XL`ベルト/プーリー、`φ80/70/60`得点穴 |
@@ -196,10 +196,11 @@ cd arduino-claw-machine
 | **CONFIRMED** | X/Y軸ジョイスティック直接駆動 | 入力方向に応じて正逆駆動、ニュートラルで即時停止（個別機械ストッパなし） |
 | **CONFIRMED** | 仮想位置追跡・自動復帰 非実装 | ソフトウェア仮想座標・移動距離算出・自動原点復帰は未実装（`DR-010`） |
 | **CONFIRMED** | Z軸固定時間制御方式 | `millis()` ベースの固定時間制御（`Z_DOWN_TIME`, `Z_UP_TIME` を先頭定数で管理） |
+| **CONFIRMED** | 受領部品仕様（ソレノイド・LCD I2C） | タカハ機工 `CBS12400320`（`32 Ω` / `12 V`・`0.375 A`・100%連続通電対応、要外部ダイオード）および `HW-61` `PCF8574T`（`0x27` 初期値）を受領・確認 |
 | **TEMPORARY** | Z軸 `700 ms` 仮設定値 | 現行コードの `700 ms` は未校正の仮値であり確定仕様ではない |
 | **PENDING** | `540` モータ仕様とL298N適合性 | 組立図で **`ギアードモーター 540 ×3`** を確認。実部品の定格/起動/ストール電流とL298N（2A/ch）適合性を要確認 |
 | **PENDING** | 実機Z軸下降・上昇時間 | 部品受領後の動作実験（`TST-MOT-03`）で最終決定 |
-| **PENDING** | ソレノイド反復動作信頼性・発熱 | 実際のゲーム周期に沿った反復実験（`TST-SOL-03`）で検証 |
+| **PENDING** | ソレノイド反復動作・把持力・発熱 | `12 V` 実機把持力（`~1.80 N @ 10 mm`）およびゲーム周期での発熱を実験（`TST-SOL-03`）で検証 |
 | **PENDING** | 組立後の最終統合性能検証 | モータ方向・速度、センサ精度、電源安定性の実機検証（`tests/integration-test.md`） |
 
 ### 安全上の注意・制約事項
@@ -389,7 +390,7 @@ cd arduino-claw-machine
 
 ## 🗺️ Design Status, Safety Notes & Roadmap
 
-### Design Status Classification (2026-12-08)
+### Design Status Classification (2026-12-09)
 | Status | Item | Details |
 | :--- | :--- | :--- |
 | **CONFIRMED** | Mechanical frame & drive specs | Overall `565×627×822.5 mm` (`NFSL6-3030`), `KSRM45-400` rails, `XL` belts/pulleys, `φ80/70/60` scoring holes |
@@ -397,10 +398,11 @@ cd arduino-claw-machine
 | **CONFIRMED** | Direct X/Y joystick drive | Forward/reverse by joystick direction, immediate stop on neutral (no separate mechanical stoppers) |
 | **CONFIRMED** | No virtual coordinates / auto-homing | Software position/distance tracking and auto-centering/auto-homing not implemented (`DR-010`) |
 | **CONFIRMED** | Fixed-time Z-axis control | `millis()`-based timing via top-level `Z_DOWN_TIME` and `Z_UP_TIME` constants |
+| **CONFIRMED** | Received part specs (Solenoid & LCD I2C) | Received Takaha Kiko `CBS12400320` (`32 Ω`, `12 V / 0.375 A` 100% continuous duty, external flyback diode required) and `HW-61` `PCF8574T` (`0x27` default) |
 | **TEMPORARY** | `700 ms` Z-axis values | Uncalibrated placeholder, not a finalized specification |
 | **PENDING** | `540` motor specs & L298N suitability | Assembly BOM specifies **`ギアードモーター 540 ×3`**; verify rated/startup/stall current against L298N (2 A/ch) limits |
 | **PENDING** | Experimental Z-axis timings | Determine final values via `TST-MOT-03` after receiving physical parts |
-| **PENDING** | Solenoid reliability & heating | Verify under gameplay duty cycle via `TST-SOL-03` |
+| **PENDING** | Solenoid grip force, reliability & heating | Verify 12 V claw grip force (`~1.80 N @ 10 mm`) and gameplay duty thermal behavior via `TST-SOL-03` |
 | **PENDING** | Full post-assembly validation | Physical motor speed/direction, sensor accuracy, power stability ([tests/integration-test.md](tests/integration-test.md)) |
 
 ### Current Limitations & Safety Notes
@@ -590,7 +592,7 @@ cd arduino-claw-machine
 
 ## 🗺️ 설계 현황·안전 주의사항 및 향후 계획
 
-### 설계 확정 상태 (2026-12-08 기준)
+### 설계 확정 상태 (2026-12-09 기준)
 | 상태 | 항목 | 세부 내용 |
 | :--- | :--- | :--- |
 | **CONFIRMED** | 기구 치수·프레임·구동계 | 외곽 `565×627×822.5 mm` (`NFSL6-3030`), `KSRM45-400`, `XL` 벨트·풀리, `φ80/70/60` 득점 홀 |
@@ -598,10 +600,11 @@ cd arduino-claw-machine
 | **CONFIRMED** | X/Y축 조이스틱 직접 구동 | 입력 방향에 따라 정/역방향 구동, 중립 시 즉시 정지 (별도 기계적 스토퍼 없음) |
 | **CONFIRMED** | 가상 위치 추적·자동 복귀 미구현 | 소프트웨어 가상 좌표·이동 거리 계산·자동 원점 복귀 미구현 (`DR-010`) |
 | **CONFIRMED** | Z축 고정 시간 제어 방식 | `millis()` 기반 고정 시간 제어 (`Z_DOWN_TIME`, `Z_UP_TIME` 상단 상수 관리) |
+| **CONFIRMED** | 수령 부품 사양 (솔레노이드·LCD I2C) | 타카하 기공 `CBS12400320` (`32 Ω` / `12 V`·`0.375 A`·100% 연속 통전 대응, 외부 다이오드 필수) 및 `HW-61` `PCF8574T` (`0x27` 기본 주소) 실물 수령·확인 |
 | **TEMPORARY** | 기존 Z축 `700 ms` 설정값 | 미교정 임시값이며 확정 사양이 아님 |
 | **PENDING** | `540` 모터 사양 및 L298N 적합성 | 조립도상 **`ギアードモーター 540 ×3`** 확인. 정격/기동/스톨 전류 실측 후 L298N(채널당 2A) 적합성 검증 필요 |
 | **PENDING** | 실제 Z축 하강·상승 시간 | 부품 수령 후 작동 실험(`TST-MOT-03`)으로 최종 결정 |
-| **PENDING** | 솔레노이드 반복 작동 신뢰성 및 발열 | 실제 게임 주기에 맞춘 반복 실험(`TST-SOL-03`)으로 검증 |
+| **PENDING** | 솔레노이드 파지력·반복 신뢰성·발열 | `12 V` 실기 파지력(`~1.80 N @ 10 mm`) 및 게임 주기 발열을 반복 실험(`TST-SOL-03`)으로 검증 |
 | **PENDING** | 조립 후 최종 통합 성능 검증 | 모터 방향·속도, 센서 정확도, 전원 안정성 실기 검증 ([tests/integration-test.md](tests/integration-test.md)) |
 
 ### 현재 한계 및 안전 주의사항

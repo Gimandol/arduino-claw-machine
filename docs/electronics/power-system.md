@@ -3,7 +3,7 @@
 ## 1. Power Domains / 전원 계통 분리 / 電源系統の分離
 1. **Logic Domain (5V):** Arduino Uno R3, Joystick, Pushbuttons, TCRT5000 (x3), 1602 I2C LCD, Passive Buzzer, Relay logic input.
 2. **Motor Power Domain (External DC):** L298N #1 & #2 motor supply (`+12V` / `VS` terminal) powering X, Y, Z DC geared motors.
-3. **Solenoid Power Domain (External DC):** Relay switched contacts powering the solenoid coil.
+3. **Solenoid Power Domain (External DC 12 V):** Relay switched contacts powering the `CBS12400320` solenoid coil (**DC 12 V / `0.375 A` steady-state**; recommend `12 V / ≥ 1 A` regulated DC supply).
 
 ## 2. Hard Rules / 필수 준수 사항 / 厳守事項
 - **NEVER power DC motors or the solenoid from the Arduino 5V pin.**

@@ -23,13 +23,13 @@ This file tracks all technical parameters, physical verifications, and missing s
 - [ ] `[PENDING]` Actual `540` DC geared motor rated current (no-load & loaded)
 - [ ] `[PENDING]` Actual `540` DC geared motor startup and stall current (**urgent**: L298N #2 Z-axis parallel `4 A` + firmware 1-axis priority/`80 ms` dead-time applied; verify physical stall/heat on bench)
 - [ ] `[PENDING]` L298N ENA/ENB jumper configuration (fixed speed vs. PWM), thermal dissipation under `540` motor load (with L298N #2 parallel & 1-axis priority), and whether X/Y `L298N #1` requires extra driver capacity after physical testing
-- [ ] `[PENDING]` Actual solenoid rated voltage and steady-state current
-- [ ] `[PENDING]` Verify solenoid repeated-operation reliability and thermal behavior under actual gameplay duty after parts arrival (do not assume zero heating before physical testing)
+- [x] Actual solenoid rated voltage and steady-state current (Received 2026-12-09: Takaha Kiko `CBS12400320`, `32 Ω`, **DC 12 V `0.375 A` / `4.5 W` 100% continuous duty** recommended; DC 24 V `0.75 A` / 25% duty max)
+- [ ] `[PENDING]` Verify solenoid repeated-operation reliability, 12 V gripping force (`~1.80 N @ 10 mm`), push-vs-pull linkage direction, and thermal behavior under actual gameplay duty (`TST-SOL-03`)
 - [ ] `[PENDING]` External motor DC power supply voltage and current capacity (power supply conditions)
-- [ ] External solenoid DC power supply voltage and current capacity (and whether supplies can be shared or must remain isolated)
-- [ ] Relay module contact rating for DC inductive load
-- [ ] Verify whether relay module/solenoid includes a flyback diode; if not, size and install an external flyback diode with verified polarity
-- [ ] Confirm actual 1602 LCD I2C address (`0x27` default confirmed for selected KKHMF / PCF8574T module; verify via I2C scanner once assembled on physical hardware)
+- [ ] External solenoid DC power supply (`DC 12 V / ≥ 1 A` required for `CBS12400320`; evaluate whether supplies can be shared or must remain isolated after motor PSU confirmation)
+- [ ] Relay module contact rating for DC inductive load (`DC 12 V / 0.375 A`)
+- [ ] Install external reverse-parallel flyback diode (`CBS12400320` confirmed bare 2-wire coil without internal diode; e.g., `1N4007`) and verify polarity on bench
+- [ ] Confirm actual 1602 LCD I2C address (`HW-61` / `PCF8574T` 2-pack received 2026-12-09 with `A0–A2` open → `0x27` hardware default; verify via I2C scanner once soldered & energized)
 
 ## 3. Firmware / 펌웨어 / ファームウェア
 - [ ] Verify actual TCRT5000 digital output polarity (`LOW` vs. `HIGH` on ball detection)
@@ -54,5 +54,5 @@ The following original files referenced in the project history were **not presen
 - [x] Original complete single-Arduino `.ino` source file (archived from Wokwi `480946866927629313` at `simulation/wokwi-current/sketch.ino`; hardware-adjusted version at `firmware/current/claw_machine.ino`)
 - [x] Current single-Arduino Wokwi `diagram.json` (archived from Wokwi `480946866927629313` at `simulation/wokwi-current/diagram.json`, with board screenshots for all 3 stages)
 - [x] Final CAD / 2D mechanical drawings (`hardware/mechanical-drawings/Crane_Game.STEP.zip` archived 2026-12-09 from SolidWorks 2026 STEP; 2026/11/15 assembly & 2026/5/19 part drawings documented in `docs/mechanical/`)
-- [ ] Physical circuit schematic & wiring photos (`hardware/circuit-diagrams/`, `hardware/photos/`)
+- [ ] Physical circuit schematic & assembled wiring photos (`hardware/circuit-diagrams/`, `hardware/photos/`; received part photos `solenoid_CBS12400320.jpg` & `lcd_i2c_backpack_HW61_PCF8574T.jpg` archived 2026-12-09)
 - [ ] Physical bench test records (`tests/*.md` are currently `Not tested`)

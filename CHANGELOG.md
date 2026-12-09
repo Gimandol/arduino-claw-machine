@@ -5,6 +5,15 @@ Exact dates are stated only where verified; historical stages use approximate pe
 
 ---
 
+## [Unreleased] – 2026-12-09 (Received Hardware Verification: CBS12400320 Solenoid & HW-61 PCF8574T I2C Backpack)
+- Archived received physical part photos in `hardware/photos/`:
+  - `hardware/photos/solenoid_CBS12400320.jpg` (Takaha Kiko Push Solenoid `CBS12400320`, MonotaRO order code `40638439`).
+  - `hardware/photos/lcd_i2c_backpack_HW61_PCF8574T.jpg` (`HW-61` / `PCF8574T` 1602 LCD I2C backpack 2-pack, `A0–A2` open → `0x27` default).
+- Updated BOM (`docs/bom/BOM-notes.md`, `docs/bom/BOM_KR_JP.csv`, `docs/bom/generate_bom.py`) and regenerated `Crane_Game_Arduino_BOM_KR_JP.xlsx` & `Crane_Game_Arduino_BOM_JP_Submission.xlsx`:
+  - Confirmed `CBS12400320` specifications (`32 Ω`, **DC 12 V / `0.375 A` / `4.5 W` 100% continuous duty** recommended; DC 24 V `0.75 A` / 25% duty max; `24×29×40 mm`, `φ12 mm`, ~`148 g`, `10 mm` nominal / `16 mm` max stroke, ~`1.80 N` @ 10 mm, `4×M3` mount & `M3` push bar).
+  - Updated solenoid external PSU target to **DC 12 V / ≥ 1 A** and marked external flyback diode (e.g., `1N4007`) as mandatory for the bare 2-wire coil.
+- Synced `docs/electronics/solenoid-control.md`, `docs/electronics/power-system.md`, `docs/electronics/safety-checklist.md`, `docs/mechanical/claw-mechanism.md`, `hardware/README.md`, `OPEN_ISSUES.md`, and `README.md` (keeping bench tests `TST-SOL-03` and `TST-LCD-01` as `PENDING` / `Not tested`).
+
 ## [Unreleased] – 2026-12-09 (STEP Assembly Verification & Minimal-Change L298N Protections)
 - Archived SolidWorks 2026 full assembly CAD (`Crane Game.STEP`, 471 solid bodies) as `hardware/mechanical-drawings/Crane_Game.STEP.zip` (`9.26 MB`).
 - Verified and updated mechanical specifications across `docs/mechanical/` and `OPEN_ISSUES.md`:
