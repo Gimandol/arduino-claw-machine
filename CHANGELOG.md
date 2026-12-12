@@ -5,6 +5,14 @@ Exact dates are stated only where verified; historical stages use approximate pe
 
 ---
 
+## [Unreleased] – 2026-12-12 (Machining Completion Sync, Pre-Assembly Checklist & Standalone Bench Test Sketches)
+- Synced 2026-12-11 machining completion (milling of machined aluminum parts `01–09`) and transition from simulation to physical assembly into `docs/mechanical/fabrication-notes.md`, `docs/electronics/safety-checklist.md`, and `docs/development-history/timeline.md` (Phase 11).
+- Documented the 3-stage pre-assembly & bring-up workflow (dry mechanical fit check → harness clearance & power-off continuity check → staged single-module bench verification before full `claw_machine.ino` integration).
+- Added standalone single-Arduino Uno R3 bench-test sketches matching the verified pin map (`docs/electronics/arduino-pin-map.md`):
+  - `firmware/prototypes/lcd-test/lcd_i2c_test.ino` (+ fixed UTF-8 `README.md`): I2C bus scanner (`0x27` / `0x3F`), 1602 LCD verification, and passive buzzer (`A2`) check (`TST-LCD-01`, `TST-LCD-02`, `TST-BUZ-01`).
+  - `firmware/prototypes/sensor-test/tcrt5000_test.ino` (+ updated `README.md`): `TCRT5000` ×3 (`D4–D6`) polarity & threshold calibration monitor (`TST-SEN-01`–`04`).
+  - `firmware/prototypes/actuator-test/actuator_bench_test.ino` (+ `README.md`): Serial-controlled short-pulse bench test for X/Y/Z motors (`D7–D12`, `80 ms` reversal dead-time), `CBS12400320` solenoid relay (`D13`), and buzzer (`A2`) with instant all-stop (`TST-MOT-01`–`03`, `TST-SOL-01`–`02`).
+
 ## [Unreleased] – 2026-12-09 (Received Hardware Verification: CBS12400320 Solenoid & HW-61 PCF8574T I2C Backpack)
 - Archived received physical part photos in `hardware/photos/`:
   - `hardware/photos/solenoid_CBS12400320.jpg` (Takaha Kiko Push Solenoid `CBS12400320`, MonotaRO order code `40638439`).

@@ -47,3 +47,28 @@
 | **15** | `Cover Stick` | 3 | 조이스틱 스틱 커버 | `PLA` / `PETG` 모두 가능, 스틱 최대 틸트 각도 간섭 확인 |
 | *(추가)* | `フタ` | 1 | 클로 상부 덮개 (`49×49×23 mm`) | STEP 어셈블리(`アーム-1`) 내 확인 — `PETG`/`ABS` 3D 프린팅 권장 |
 | *(추가)* | `syahuto` | 1 | 클로 내부 연결 축 (`φ12×30 mm`) | STEP 어셈블리(`アーム-1`) 내 확인 — 3D 프린팅 또는 환봉 가공 여부 확정 필요 |
+
+---
+
+## Machining Completion & Pre-Assembly Checklist (2026-12-11) / 가공 완료 및 실기 조립 전 점검
+
+> **진행 상태:** 가공 부품도(`01–09`) 기준 **밀링 머신(フライス盤) 등 기계가공 완료(2026-12-11)** 확인. 설계·시뮬레이션(Wokwi / MuJoCo) 단계에서 **실기 가조립 및 하드웨어-펌웨어 단계별 통합 단계**로 전환한다.
+
+가공 완료 직후 전장·펌웨어를 바로 연결하면 기구 간섭 문제와 전기/제어 문제를 분리해 디버깅하기 어려우므로, 아래 **3단계 순서**로 조립 및 검증을 진행한다.
+
+### 1. 기구/치수 가조립 점검 (Mechanical Fit Check — 전원 미연결)
+- [ ] 가공면 버(Burr) 제거 여부 및 날카로운 모서리 마감 확인
+- [ ] 도면 공차, 나사산·관통홀(`04–07`), 체결 볼트/너트 간섭 여부 확인
+- [ ] X/Y 갠트리(`KSRM45-400` 레일·타이밍 벨트·풀리) 및 Z축 드럼 수동 이동 시 걸림·마찰 확인
+
+### 2. 전장/배선 여유 점검 (Electrical & Harness Check)
+- [ ] `L298N` ×2, `CBS12400320` 솔레노이드, `TCRT5000` ×3 장착 시 가동 범위 전체(X/Y/Z 끝단)에서 배선 길이 여유 확보
+- [ ] 가동부 끼임·단선·쇼트 방지 및 솔레노이드 케이블 권취 엉킴 여부 확인
+- [ ] 전원 분리 상태에서 멀티미터로 전원 레일(`5 V` / `12 V` / `GND`) 간 쇼트 및 공통 `GND` 도통 확인
+
+### 3. 단계별 무부하·단품 동작 검증 (Staged Bring-Up)
+- [ ] **LCD & 부저 단품:** [`firmware/prototypes/lcd-test/lcd_i2c_test.ino`](../../firmware/prototypes/lcd-test/lcd_i2c_test.ino)로 `HW-61 PCF8574T` I2C 주소(`0x27`) 및 부저(`A2`) 확인 (`TST-LCD-01`, `TST-BUZ-01`)
+- [ ] **IR 센서 단품:** [`firmware/prototypes/sensor-test/tcrt5000_test.ino`](../../firmware/prototypes/sensor-test/tcrt5000_test.ino)로 `TCRT5000` (`D4–D6`) 출력 극성(`LOW`/`HIGH`) 및 감도 가변저항 조정 (`TST-SEN-01`~`04`)
+- [ ] **모터·솔레노이드 무부하 단품:** [`firmware/prototypes/actuator-test/actuator_bench_test.ino`](../../firmware/prototypes/actuator-test/actuator_bench_test.ino)로 `D7–D12` 회전 방향 및 `D13` 릴레이/솔레노이드(`1N4007` 플라이백 다이오드 장착) 확인 (`TST-MOT-01`~`03`, `TST-SOL-01`~`02`)
+- [ ] **통합 펌웨어 연동:** 단품 검증 통과 후 [`firmware/current/claw_machine.ino`](../../firmware/current/claw_machine.ino) 업로드 및 `Z_DOWN_TIME`/`Z_UP_TIME` 실측 보정
+
