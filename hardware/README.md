@@ -8,3 +8,7 @@ Place physical engineering artifacts in the appropriate subdirectories as the bu
 - `photos/` – Physical assembly, received part verification, sensor bracket, and bench-test photos
   - `solenoid_CBS12400320.jpg` – Takaha Kiko Push Solenoid `CBS12400320` (MonotaRO `40638439`, received 2026-12-09)
   - `lcd_i2c_backpack_HW61_PCF8574T.jpg` – 1602 LCD I2C Backpack `HW-61` / `PCF8574T` 2-pack (`0x27` default, received 2026-12-09)
+  - `control_board_wiring_2026-12-16.jpg` – MDF control board internal wiring (`15 A / 30 mA` ELCB, dual SMPS, Arduino Uno R3 + `Screw Shield 1.0`, `IBT-4 ×3`, 1-ch relay, WAGO lever sockets, blue battery)
+  - `driver_IBT4_relay_closeup_2026-12-16.jpg` – Close-up of `IBT-4` Z-axis MOSFET driver (`100uF 63V` cap, `470` inductor, 4-pin header) and red 1-ch relay (`H/L` jumper)
+  - `lcd_1602_HW61_breadboard_2026-12-16.jpg` – `1602 LCD` + `HW-61` (`PCF8574T`) I2C backpack aligned 1:1 on mini breadboard (`LED` jumper installed, `A0–A2` open → `0x27`)
+  - `joystick_module_spacers_2026-12-16.jpg` – 5-pin analog joystick (`GND/+5V/VRX/VRY/SW`) with 4 nylon mounting spacers

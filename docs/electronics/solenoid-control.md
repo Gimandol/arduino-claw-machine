@@ -9,9 +9,9 @@
 - **Dimensions & Force:** Frame `24 × 29 × 40 mm`, plunger `φ12 mm`, mass ~`148 g`, `10 mm` nominal stroke (`16 mm` max), ~`1.80 N` (~`183 gf`) push force at `10 mm` (DC 12 V continuous), `4×M3` tapped mounting holes on both faces.
 
 ## 2. Electrical Interface / 전기적 연결 / 電気接続
-- **Control Pin:** Arduino `D13` → Relay Module `IN`
-- **Load:** `CBS12400320` powered by dedicated External Solenoid DC Power Supply (**DC 12 V / ≥ 1 A recommended**) through relay contacts, with an external reverse-parallel flyback diode (e.g., `1N4007`) across the coil terminals.
-- **Verify Trigger Polarity `[PENDING]`:** 릴레이 모듈이 Active HIGH인지 Active LOW인지 실물 테스트(`TST-SOL-01`) 후 `claw_machine.ino` 상단의 `RELAY_ACTIVE_LOW` (`false` = Active HIGH, `true` = Active LOW) 값을 맞춘다.
+- **Control Pin:** Arduino `D13` → Red 1-Channel Relay Module `IN`
+- **Load:** `CBS12400320` powered by dedicated External Solenoid DC Power Supply (`ソレノイド` silver SMPS — **must verify `DC 12 V` output with multimeter before connecting coil**) through relay contacts, with an external reverse-parallel flyback diode (e.g., `1N4007`) across the coil terminals.
+- **Verify Trigger Polarity & `H/L` Jumper (`2026-12-16` Inspection `[PENDING]`):** 제어 보드 사진([driver_IBT4_relay_closeup_2026-12-16.jpg](../../hardware/photos/driver_IBT4_relay_closeup_2026-12-16.jpg))상 빨간 릴레이 모듈의 `H/L` 선택 점퍼에서 **`H` 쪽 핀이 노출(즉 `L` = Active LOW 설정 추정)**되어 있으나, 현재 `claw_machine.ino` 상단은 `RELAY_ACTIVE_LOW = false` (Active HIGH)이다. 다음 작업 시 점퍼를 `H`로 옮기거나 코드의 `RELAY_ACTIVE_LOW`를 `true`로 맞추고, 솔레노이드 SMPS OFF 상태에서 `bench_test.ino` (`h`/`l`/`t`)로 먼저 확인한다. *(참고: `D13`은 업로드/리셋 시 부트로더가 깜빡이므로 업로드 중에는 솔레노이드 SMPS 전원을 끈다.)*
 
 ## 3. Operational Requirement & Thermal Policy (2026-12-05) / 동작 요구사항 및 발열 평가
 - **Gameplay Duty:** 1차 GRAB/RELEASE 버튼 입력 시 솔레노이드를 ON하고(`GRABBED`), 2차 버튼 입력(또는 60초 게임 종료) 시 OFF한다.

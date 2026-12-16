@@ -21,15 +21,18 @@ This file tracks all technical parameters, physical verifications, and missing s
 ## 2. Electrical / 전기·회로 / 電気・回路
 - [ ] `[PENDING]` Actual DC geared motor (`112 ギアードモーター 540` ×3; CAD internal model `540k300_2.step` = Tamiya `540K300`, `7.2 V`, `54–55 rpm`, `1.2 A` no-load) rated voltage, exact physical model number, and datasheet
 - [ ] `[PENDING]` Actual `540` DC geared motor rated current (no-load & loaded)
-- [ ] `[PENDING]` Actual `540` DC geared motor startup and stall current (**urgent**: L298N #2 Z-axis parallel `4 A` + firmware 1-axis priority/`80 ms` dead-time applied; verify physical stall/heat on bench)
-- [ ] `[PENDING]` L298N ENA/ENB jumper configuration (fixed speed vs. PWM), thermal dissipation under `540` motor load (with L298N #2 parallel & 1-axis priority), and whether X/Y `L298N #1` requires extra driver capacity after physical testing
+- [ ] `[PENDING]` Actual `540` DC geared motor startup and stall current (control board upgraded to `IBT-4 ×3` per `DR-013`; verify physical stall/heat and `5 V / 5 A` SMPS OCP on bench)
+- [ ] `[PENDING]` `IBT-4 ×3` (`DR-013`) pre-power-on checks: confirm `digitalWrite(HIGH)` 100% duty compatibility (5–10 s single-axis test), verify 4-pin header/terminal polarity & common `GND`, add ≥ 2 diagonal mounting screws per board, and upgrade `SMPS ↔ IBT-4 ↔ motor` wire gauge (`AWG 18–20+`)
 - [x] Actual solenoid rated voltage and steady-state current (Received 2026-12-09: Takaha Kiko `CBS12400320`, `32 Ω`, **DC 12 V `0.375 A` / `4.5 W` 100% continuous duty** recommended; DC 24 V `0.75 A` / 25% duty max)
 - [ ] `[PENDING]` Verify solenoid repeated-operation reliability, 12 V gripping force (`~1.80 N @ 10 mm`), push-vs-pull linkage direction, and thermal behavior under actual gameplay duty (`TST-SOL-03`)
-- [ ] `[PENDING]` External motor DC power supply voltage and current capacity (power supply conditions)
-- [ ] External solenoid DC power supply (`DC 12 V / ≥ 1 A` required for `CBS12400320`; evaluate whether supplies can be shared or must remain isolated after motor PSU confirmation)
+- [ ] `[PENDING]` External motor DC PSU (`AC-DC 5 V / 5 A`, `4.2–5.9 V` adjustable, mounted `2026-12-16`): set near `5.8–5.9 V` and verify startup current margin
+- [ ] `[PENDING]` External solenoid DC PSU (`ソレノイド` silver SMPS mounted `2026-12-16`): **measure output with multimeter next session to confirm `DC 12 V` (not `24 V`)** before connecting `CBS12400320`
+- [ ] `[PENDING]` Arduino blue battery (`~8 V` est. per user recollection) & black DC barrel plug: confirm exact voltage and verify it feeds **DC barrel jack / `VIN` only (never `5V` pin)**
+- [ ] `[PENDING]` AC 100V safety (`15 A / 30 mA` ELCB + 2-prong plug): insulate exposed SMPS `AC L/N` screw terminals and secure loose AC WAGO 221 away from low-voltage wires
+- [ ] `[PENDING]` Relay module `H/L` jumper vs `claw_machine.ino` (`RELAY_ACTIVE_LOW = false`): photo shows `H` pin exposed (likely Active LOW) — verify & align before energizing solenoid
 - [ ] Relay module contact rating for DC inductive load (`DC 12 V / 0.375 A`)
 - [ ] Install external reverse-parallel flyback diode (`CBS12400320` confirmed bare 2-wire coil without internal diode; e.g., `1N4007`) and verify polarity on bench
-- [ ] Confirm actual 1602 LCD I2C address (`HW-61` / `PCF8574T` 2-pack received 2026-12-09 with `A0–A2` open → `0x27` hardware default; verify via I2C scanner once soldered & energized)
+- [ ] Confirm actual 1602 LCD I2C address (`HW-61` / `PCF8574T` aligned 1:1 on mini breadboard jig `2026-12-16` with `A0–A2` open → `0x27` hardware default; verify via I2C scanner)
 
 ## 3. Firmware / 펌웨어 / ファームウェア
 - [ ] Verify actual TCRT5000 digital output polarity (`LOW` vs. `HIGH` on ball detection)
@@ -54,5 +57,5 @@ The following original files referenced in the project history were **not presen
 - [x] Original complete single-Arduino `.ino` source file (archived from Wokwi `480946866927629313` at `simulation/wokwi-current/sketch.ino`; hardware-adjusted version at `firmware/current/claw_machine.ino`)
 - [x] Current single-Arduino Wokwi `diagram.json` (archived from Wokwi `480946866927629313` at `simulation/wokwi-current/diagram.json`, with board screenshots for all 3 stages)
 - [x] Final CAD / 2D mechanical drawings (`hardware/mechanical-drawings/Crane_Game.STEP.zip` archived 2026-12-09 from SolidWorks 2026 STEP; 2026/11/15 assembly & 2026/5/19 part drawings documented in `docs/mechanical/`)
-- [ ] Physical circuit schematic & assembled wiring photos (`hardware/circuit-diagrams/`, `hardware/photos/`; received part photos `solenoid_CBS12400320.jpg` & `lcd_i2c_backpack_HW61_PCF8574T.jpg` archived 2026-12-09)
+- [ ] Physical circuit schematic & final full-machine assembly photos (`hardware/circuit-diagrams/`; control board internal wiring photos `control_board_wiring_2026-12-16.jpg`, `driver_IBT4_relay_closeup_2026-12-16.jpg`, `lcd_1602_HW61_breadboard_2026-12-16.jpg`, `joystick_module_spacers_2026-12-16.jpg` archived `2026-12-16` in `hardware/photos/`)
 - [ ] Physical bench test records (`tests/*.md` are currently `Not tested`)

@@ -70,5 +70,6 @@
 - [ ] **LCD & 부저 단품:** [`firmware/prototypes/lcd-test/lcd_i2c_test.ino`](../../firmware/prototypes/lcd-test/lcd_i2c_test.ino)로 `HW-61 PCF8574T` I2C 주소(`0x27`) 및 부저(`A2`) 확인 (`TST-LCD-01`, `TST-BUZ-01`)
 - [ ] **IR 센서 단품:** [`firmware/prototypes/sensor-test/tcrt5000_test.ino`](../../firmware/prototypes/sensor-test/tcrt5000_test.ino)로 `TCRT5000` (`D4–D6`) 출력 극성(`LOW`/`HIGH`) 및 감도 가변저항 조정 (`TST-SEN-01`~`04`)
 - [ ] **모터·솔레노이드 무부하 단품:** [`firmware/prototypes/actuator-test/actuator_bench_test.ino`](../../firmware/prototypes/actuator-test/actuator_bench_test.ino)로 `D7–D12` 회전 방향 및 `D13` 릴레이/솔레노이드(`1N4007` 플라이백 다이오드 장착) 확인 (`TST-MOT-01`~`03`, `TST-SOL-01`~`02`)
+- [ ] **통합 단품 벤치 검증 (`9600 baud` 올인원):** 위 3종 분리 스케치 대신(또는 병행하여) [`firmware/prototypes/bench_test/bench_test.ino`](../../firmware/prototypes/bench_test/bench_test.ino)로 조이스틱·버튼·`TCRT5000` 실시간 모니터, I2C LCD, 부저, 릴레이 극성 토글(`h`/`l`/`t`)·5회 펄스(`p`), X/Y/Z 안전 버스트(`1000 ms`/`700 ms`)를 한 번에 점검
 - [ ] **통합 펌웨어 연동:** 단품 검증 통과 후 [`firmware/current/claw_machine.ino`](../../firmware/current/claw_machine.ino) 업로드 및 `Z_DOWN_TIME`/`Z_UP_TIME` 실측 보정
 

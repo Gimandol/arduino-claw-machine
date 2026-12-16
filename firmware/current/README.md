@@ -15,6 +15,11 @@
 3. **Reduced LCD flicker:** Pads fixed-width lines (`16` chars) directly instead of clearing with spaces before printing.
 4. **Glitch-free joystick output (`updateJoystick()`):** Uses explicit `if / else if / else` per axis so L298N `IN1–IN4` do not receive microsecond `LOW` glitches on every `loop()` cycle while the joystick is held.
 
+## 2026-12-09 L298N Protection & CAD Alignment (`DR-012`) → 2026-12-16 `IBT-4 ×3` Upgrade (`DR-013`)
+- **[CONFIRMED] X/Y 1-Axis Priority & Reversal Dead-Time:** `updateJoystick()` drives only the larger-deflection X/Y axis on diagonal input (`xMag >= yMag`) and enforces a non-blocking `80 ms` dead-time (`MOTOR_REVERSE_DEADTIME`) on direction reversal to suppress inrush current and heating under `540K300` load.
+- **[CONFIRMED] `IBT-4 ×3` Hardware Upgrade (`2026-12-16`, `DR-013`):** The physical control board upgraded from `L298N ×2` (Z-axis Ch A+B parallel) to **3× `IBT-4` MOSFET H-bridge drivers** (1 per axis: `D7/D8`, `D9/D10`, `D11/D12`), retaining the 1-axis priority and `80 ms` dead-time protections. Before full operation, verify `IBT-4` `digitalWrite(HIGH)` 100% duty compatibility and align `RELAY_ACTIVE_LOW` with the red relay module's `H/L` jumper.
+- **Z-Axis CAD Speed Reference:** `540K300` (`54–55 rpm`, `φ20 mm` drum) yields `~56.5 mm/s` (`700 ms ≈ 40 mm`, still `[TEMPORARY]` until hardware calibration).
+
 ## Dependencies / 필요 라이브러리 / 必要ライブラリ
 - `Wire` (built-in)
 - `LiquidCrystal_I2C`

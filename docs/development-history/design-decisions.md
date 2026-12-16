@@ -177,5 +177,19 @@
   1. **L298N #2 Parallel Wiring (Improvement #1):** Tie Ch A + Ch B in parallel (`IN1+IN3 = D11`, `IN2+IN4 = D12`, `OUT1+OUT3` / `OUT2+OUT4`) for the Z-axis (`4 A` continuous / `6 A` peak).
   2. **Firmware 1-Axis Priority & Reversal Dead-Time (Improvement #3):** In `firmware/current/claw_machine.ino`, drive only the larger-deflection X/Y axis on diagonal joystick input and insert a non-blocking `80 ms` dead-time (`MOTOR_REVERSE_DEADTIME`) on direction reversal.
 - **Consequences:** Doubles Z-axis driver capacity and reduces `L298N #1` simultaneous heat and reversal inrush without buying new hardware; operators must still release the joystick at frame limits to avoid stall, and bench testing with a current-limited supply (`2.0–2.5 A`) remains recommended. (`simulation/wokwi-current/` remains an untouched Stage 3 reference snapshot.)
-- **Status:** **`[CONFIRMED]`** (2026-12-09).
+- **Status:** Superseded for motor-driver hardware by **`DR-013`** (`2026-12-16`); firmware 1-axis priority and `80 ms` dead-time remain active.
 - **Related files:** `firmware/current/claw_machine.ino`, `docs/electronics/motor-driver.md`, `docs/control-system/joystick-control.md`, `hardware/mechanical-drawings/Crane_Game.STEP.zip`
+
+---
+
+## DR-013: Physical Control Board Assembly & Upgrade to `IBT-4 ×3`, `15 A / 30 mA` ELCB, Dual SMPS & Modular Lever Sockets (2026-12-16)
+
+- **Topic:** Physical control board hardware upgrade & modular wiring / 실물 제어 보드 구성 및 `IBT-4 ×3` 업그레이드
+- **Initial situation:** `DR-012` mitigated `L298N` current limits under `540K300` load via Z-axis parallel wiring, but `L298N #1` (X/Y) still had `2 A/ch` BJT limits and significant voltage drop.
+- **Decision (`[CONFIRMED]` 2026-12-16):** During MDF control board internal wiring:
+  1. **Upgrade motor drivers to `IBT-4 ×3`** (1 dedicated MOSFET H-bridge driver per axis: `X = D7/D8`, `Y = D9/D10`, `Z = D11/D12`), eliminating the `L298N` current/thermal bottleneck while retaining firmware 1-axis priority and `80 ms` reversal dead-time (`MOTOR_REVERSE_DEADTIME`).
+  2. **Mount `15 A / 30 mA` ELCB** on the Japanese 2-prong AC 100V input, feeding a dedicated **`AC-DC 5 V / 5 A` (`4.2–5.9 V`) SMPS** for motors and a separate silver SMPS (`ソレノイド`, `DC 12 V` verification `PENDING`) for the solenoid.
+  3. **Use `Screw Shield 1.0` + edge-mounted WAGO-style lever terminal sockets** (`X`, `Y`, `Z`, `SW1`, etc.) for modular external device connections, and prepare `HW-61` LCD on a mini breadboard jig + 5-pin joystick with nylon spacers.
+- **Consequences:** Resolves `L298N` current margin concerns, but introduces specific pre-power-on checks for the next session (AC `L/N` terminal insulation, confirming `~8 V` battery → DC barrel/`VIN` only, measuring `ソレノイド` SMPS = `12 V`, aligning relay `H/L` jumper vs `RELAY_ACTIVE_LOW`, testing `IBT-4` `digitalWrite(HIGH)` 100% duty compatibility, and upgrading `SMPS ↔ IBT-4 ↔ motor` wire gauge).
+- **Status:** **`[CONFIRMED]`** internal board wiring complete (`2026-12-16`); pre-power-on verification & bench tests **`[PENDING]`**.
+- **Related files:** `hardware/photos/control_board_wiring_2026-12-16.jpg`, `docs/electronics/motor-driver.md`, `docs/electronics/power-system.md`, `docs/electronics/safety-checklist.md`, `OPEN_ISSUES.md`

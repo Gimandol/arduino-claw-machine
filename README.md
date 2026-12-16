@@ -9,7 +9,7 @@
 > Single-Arduino Uno R3 claw machine designed for Doshisha University Mechanical Systems Engineering, verified with Wokwi & MuJoCo 3D simulations.
 
 🔗 **Demo:** [Wokwi Stage 3 Final Simulation](https://wokwi.com/projects/480946866927629313) | [MuJoCo 3D Simulation](simulation/mujoco-crane-sim/)  
-🛠️ **Tech Stack:** `Arduino (C/C++)` `Arduino Uno R3` `Wokwi` `Python` `MuJoCo` `Blender (bpy)` `L298N` `TCRT5000` `I2C 1602 LCD`
+🛠️ **Tech Stack:** `Arduino (C/C++)` `Arduino Uno R3` `Wokwi` `Python` `MuJoCo` `Blender (bpy)` `IBT-4` `TCRT5000` `I2C 1602 LCD`
 
 <p align="center">
   <img src="simulation/mujoco-crane-sim/demo.gif" alt="MuJoCo 3D Crane Game Simulation Demo" width="72%">
@@ -33,7 +33,7 @@
 * **統合 `D3` ボタンとZ軸・ソレノイド制御:** `D3`（`GRAB/RELEASE`）1回目押下でソレノイドを連続ON（`GRABBED`）、2回目押下でソレノイドOFF＋Z軸固定時間下降・上昇（`Z_DOWN_TIME` / `Z_UP_TIME` = `700 ms` は **TEMPORARY** 仮値）を実行します。
 * **非接触IR得点判定と60秒タイマー:** 3つの `TCRT5000` 反射型IRセンサ（`D4` / `D5` / `D6`、10/20/30点）がボール通過を検出し、開始時誤検出防止の `scoreSensorsArmed` とリリース中の得点見逃し防止を備えています。`1602 I2C LCD`（`0x27` 暫定）とパッシブブザー（`A2`）で状態・スコア・残り時間（`60 s`）を通知します。
 
-> **Note:** 下図は現行 **単一Arduino Uno R3** 構成の概念図です。実機通電前に外部電源レール、共通GND、L298N `ENA/ENB` ジャンパを必ず確認してください。
+> **Note:** 下図は現行 **単一Arduino Uno R3** 構成の概念図です（`2026-12-16` 制御ボード内部配線で `IBT-4 ×3`・`15 A / 30 mA` 漏電遮断器・デュアルSMPSへ更新、`DR-013`）。実機通電前にAC端子絶縁、共通GND、リレー `H/L` ジャンパ、ソレノイドSMPS `12 V` 出力を必ず確認してください。
 
 ```mermaid
 flowchart TD
@@ -43,17 +43,18 @@ flowchart TD
         D[TCRT5000 IR Sensors x3<br/>D4 / D5 / D6]
     end
 
-    A[Arduino Uno R3]
+    A[Arduino Uno R3<br/>Screw Shield 1.0]
 
-    subgraph Actuation["Actuation & External Power"]
-        E1[L298N Driver #1<br/>X: D7-D8 / Y: D9-D10]
-        E2[L298N Driver #2<br/>Z: D11-D12]
+    subgraph Actuation["Actuation & External Power (15A/30mA ELCB)"]
+        E1[IBT-4 Driver #1<br/>X: D7-D8]
+        E2[IBT-4 Driver #2<br/>Y: D9-D10]
+        E3[IBT-4 Driver #3<br/>Z: D11-D12]
         F1[DC Geared Motors<br/>X-Axis & Y-Axis]
         F2[DC Geared Motor<br/>Z-Axis Drum]
         G[Relay Module<br/>D13]
         H[Solenoid<br/>Continuous ON in GRABBED]
-        P1[External Motor DC Power]
-        P2[External Solenoid DC Power]
+        P1[Motor SMPS<br/>AC-DC 5V / 5A]
+        P2[Solenoid SMPS<br/>Verify 12V]
     end
 
     subgraph Feedback["UI Feedback (Uno Direct)"]
@@ -66,10 +67,13 @@ flowchart TD
     D --> A
     A --> E1
     A --> E2
+    A --> E3
     P1 --> E1
     P1 --> E2
+    P1 --> E3
     E1 --> F1
-    E2 --> F2
+    E2 --> F1
+    E3 --> F2
     A --> G
     P2 --> G
     G --> H
@@ -87,9 +91,9 @@ flowchart TD
 | 得点センサ 1 | `D4` | TCRT5000 `OUT` | 10点（設定変更可） |
 | 得点センサ 2 | `D5` | TCRT5000 `OUT` | 20点（設定変更可） |
 | 得点センサ 3 | `D6` | TCRT5000 `OUT` | 30点（設定変更可） |
-| X軸モータ | `D7` / `D8` | L298N #1 `IN1` / `IN2` | Channel A |
-| Y軸モータ | `D9` / `D10` | L298N #1 `IN3` / `IN4` | Channel B |
-| Z軸モータ | `D11` / `D12` | L298N #2 `IN1` / `IN2` | Channel A（Channel B 未使用） |
+| X軸モータ | `D7` / `D8` | `IBT-4 #1` `IN1` / `IN2` | MOSFET Hブリッジ（`DR-013`） |
+| Y軸モータ | `D9` / `D10` | `IBT-4 #2` `IN1` / `IN2` | MOSFET Hブリッジ（`DR-013`） |
+| Z軸モータ | `D11` / `D12` | `IBT-4 #3` `IN1` / `IN2` | MOSFET Hブリッジ（`DR-013`） |
 | ソレノイドリレー | `D13` | Relay `IN` | `GRABBED` 中は連続ON |
 | ブザー | `A2` | パッシブブザー | `tone()` 出力 |
 | 予備 | `A3` | 未使用 | リザーブ |
@@ -122,7 +126,7 @@ stateDiagram-v2
 | :--- | :--- |
 | **言語** | Arduino (C/C++) / Python |
 | **ライブラリ・エンジン** | `Wire` / `LiquidCrystal_I2C` / `MuJoCo` / `Blender (bpy)` |
-| **ハードウェア** | Arduino Uno R3 / L298N ×2 / DCギヤードモータ ×3 / TCRT5000 ×3 / リレー＋ソレノイド / 1602 I2C LCD / パッシブブザー |
+| **ハードウェア** | Arduino Uno R3 (`Screw Shield 1.0`) / `IBT-4` ×3 / `540K300` DCギヤードモータ ×3 / `15A/30mA`漏電遮断器・デュアルSMPS / TCRT5000 ×3 / リレー＋`CBS12400320`ソレノイド / 1602 I2C LCD / パッシブブザー |
 | **シミュレーション・検証** | Wokwi (4段階回路検証) / MuJoCo Studio (3D物理シミュレーション) |
 
 ## 💡 工夫した点・技術的な挑戦
@@ -151,7 +155,7 @@ stateDiagram-v2
 | コントローラ | Arduino Uno 2台（UART連携 → 入出力独立） | 単一 Arduino Uno R3（`D0/D1` リザーブ） |
 | 各軸リミットスイッチ | X/Y/Z リミットスイッチあり | 全軸エンドストップ廃止 |
 | 得点センサ | Wokwi フォトレジスタ（LDR）モジュール | TCRT5000 反射型IRモジュール ×3 |
-| モータ模擬/駆動 | LED ×6 ＋ 220Ω 抵抗 | L298N ドライバ ×2 ＋ DCギヤードモータ ×3 |
+| モータ模擬/駆動 | LED ×6 ＋ 220Ω 抵抗 | `IBT-4` ドライバ ×3 ＋ DCギヤードモータ ×3（`DR-013`） |
 | Z軸制御 | 上下リミットスイッチ（`A2/A3`） | 固定時間制御（`700ms` **TEMPORARY**、実測 **PENDING**） |
 | GRAB/RELEASE | 初期フローチャートでは分離・逐次ロジック | 単一統合ボタン（`D3`） |
 | ソレノイド駆動 | 初期テストで 500 ms パルス | `GRABBED` 状態中 連続ON |
@@ -188,17 +192,18 @@ cd arduino-claw-machine
 
 ## 🗺️ 設計状況・安全上の注意・今後の展望
 
-### 設計確定状態（2026-12-09 時点）
+### 設計確定状態（2026-12-16 時点）
 | ステータス | 項目 | 詳細 |
 | :--- | :--- | :--- |
 | **CONFIRMED** | 機構寸法・フレーム・駆動系 | 外形 `565×627×822.5 mm`（`NFSL6-3030`）、`KSRM45-400`、`XL`ベルト/プーリー、`φ80/70/60`得点穴 |
-| **CONFIRMED** | アルミ加工(01–09) / 3Dプリント(10–15) | `01–09`アルミ加工（規格外寸は別注）、爪(`10–13`)・カバー(`14–15`)は3Dプリント製作（[fabrication-notes.md](docs/mechanical/fabrication-notes.md)） |
+| **CONFIRMED** | アルミ加工(01–09)完了 / 3Dプリント(10–15) | `01–09`アルミ機械加工完了（`2026-12-11`）、単体/統合ベンチテストスケッチ（`lcd-test` / `sensor-test` / `actuator-test` / `bench_test`）準備完了。爪(`10–13`)・カバー(`14–15`)は3Dプリント製作（[fabrication-notes.md](docs/mechanical/fabrication-notes.md)） |
 | **CONFIRMED** | X/Y軸ジョイスティック直接駆動 | 入力方向に応じて正逆駆動、ニュートラルで即時停止（個別機械ストッパなし） |
 | **CONFIRMED** | 仮想位置追跡・自動復帰 非実装 | ソフトウェア仮想座標・移動距離算出・自動原点復帰は未実装（`DR-010`） |
 | **CONFIRMED** | Z軸固定時間制御方式 | `millis()` ベースの固定時間制御（`Z_DOWN_TIME`, `Z_UP_TIME` を先頭定数で管理） |
 | **CONFIRMED** | 受領部品仕様（ソレノイド・LCD I2C） | タカハ機工 `CBS12400320`（`32 Ω` / `12 V`・`0.375 A`・100%連続通電対応、要外部ダイオード）および `HW-61` `PCF8574T`（`0x27` 初期値）を受領・確認 |
 | **TEMPORARY** | Z軸 `700 ms` 仮設定値 | 現行コードの `700 ms` は未校正の仮値であり確定仕様ではない |
-| **PENDING** | `540` モータ仕様とL298N適合性 | 組立図で **`ギアードモーター 540 ×3`** を確認。実部品の定格/起動/ストール電流とL298N（2A/ch）適合性を要確認 |
+| **CONFIRMED** | 制御ボード内部配線完了（`2026-12-16`） | MDFボード上に `15 A / 30 mA` 漏電遮断器、デュアルSMPS、`Screw Shield 1.0`、`IBT-4 ×3`（`DR-013`）、リレー、ブザー、レバー式端子台ソケットを配線完了（[hardware/photos/](hardware/photos/)） |
+| **PENDING** | `540K300` モータ・`IBT-4`・電源実機確認 | `IBT-4` `HIGH` 100%駆動確認、`5 V / 5 A` SMPS電圧調整、ソレノイドSMPS `12 V` 実測、`~8 V`電池接続確認、リレー `H/L` ジャンパ整合、AC端子絶縁を次回実施 |
 | **PENDING** | 実機Z軸下降・上昇時間 | 部品受領後の動作実験（`TST-MOT-03`）で最終決定 |
 | **PENDING** | ソレノイド反復動作・把持力・発熱 | `12 V` 実機把持力（`~1.80 N @ 10 mm`）およびゲーム周期での発熱を実験（`TST-SOL-03`）で検証 |
 | **PENDING** | 組立後の最終統合性能検証 | モータ方向・速度、センサ精度、電源安定性の実機検証（`tests/integration-test.md`） |
@@ -210,10 +215,11 @@ cd arduino-claw-machine
 * **シミュレーションと実機検証の区分:** Wokwi・MuJoCo はロジックと運動学の検証であり、`tests/` の全実機テストは部品受領・組立まで `Not tested` です（詳細: [docs/electronics/safety-checklist.md](docs/electronics/safety-checklist.md) / [OPEN_ISSUES.md](OPEN_ISSUES.md)）。
 
 ### 今後の計画
-* [ ] 部品受領後の実機モータ・L298N適合性確認および `Z_DOWN_TIME` / `Z_UP_TIME` 実験校正（`TST-MOT-03`）
+* [x] SolidWorks STEP CADアーカイブ（`hardware/mechanical-drawings/Crane_Game.STEP.zip`、`2026-12-09`）、アルミ部品 `01–09` 機械加工（`2026-12-11`）、および制御ボード内部配線（`2026-12-16`、`hardware/photos/`）完了
+* [ ] 通電前安全確認（AC端子絶縁、`~8 V` 電池→DCジャック確認、ソレノイドSMPS `12 V` 実測、リレー `H/L` 整合）および `IBT-4` / `Z_DOWN_TIME`・`Z_UP_TIME` 実験校正（`TST-MOT-03`）
 * [ ] ソレノイド反復動作・発熱試験（`TST-SOL-03`）および `TCRT5000` 感度・極性校正
 * [ ] 組立後の実機ベンチテスト・統合テスト実施（[tests/integration-test.md](tests/integration-test.md)）
-* [ ] 2D/CAD図面（`hardware/mechanical-drawings/`）および実機配線図・写真の追加（[OPEN_ISSUES.md](OPEN_ISSUES.md)）
+* [ ] 実機配線図・組立写真の追加（[OPEN_ISSUES.md](OPEN_ISSUES.md)）
 
 </details>
 
@@ -235,7 +241,7 @@ Detailed docs: [docs/project-overview/project-overview.md](docs/project-overview
 * **Combined `D3` Button & Z/Solenoid Sequencing:** First press of `GRAB/RELEASE` (`D3`) turns the solenoid continuously ON (`GRABBED`); second press turns the solenoid OFF and runs fixed-time Z-axis descent/ascent (`Z_DOWN_TIME` / `Z_UP_TIME` = `700 ms` **TEMPORARY** placeholder).
 * **IR Scoring & 60 s Non-Blocking Timer:** Three `TCRT5000` reflective IR sensors (`D4` / `D5` / `D6`, `10 / 20 / 30` pts) detect scored balls with startup sensor-arming (`scoreSensorsArmed`) and release-phase scoring enabled. A `1602 I2C LCD` (`0x27` provisional) and passive buzzer (`A2`) display game state, score, and remaining `60 s` time.
 
-> **Note:** Conceptual diagram for the **current single-Arduino Uno R3 direction**. Verify exact power rails, common ground, and L298N `ENA/ENB` jumpers on physical hardware before energizing.
+> **Note:** Conceptual diagram for the **current single-Arduino Uno R3 direction** (upgraded on `2026-12-16` during MDF control-board internal wiring to `IBT-4 ×3`, `15 A / 30 mA` ELCB, and dual SMPS per `DR-013`). Before first power-on, insulate AC terminals and verify common GND, relay `H/L` jumper, and `12 V` solenoid SMPS output.
 
 ```mermaid
 flowchart TD
@@ -245,17 +251,18 @@ flowchart TD
         D[TCRT5000 IR Sensors x3<br/>D4 / D5 / D6]
     end
 
-    A[Arduino Uno R3]
+    A[Arduino Uno R3<br/>Screw Shield 1.0]
 
-    subgraph Actuation["Actuation & External Power"]
-        E1[L298N Driver #1<br/>X: D7-D8 / Y: D9-D10]
-        E2[L298N Driver #2<br/>Z: D11-D12]
+    subgraph Actuation["Actuation & External Power (15A/30mA ELCB)"]
+        E1[IBT-4 Driver #1<br/>X: D7-D8]
+        E2[IBT-4 Driver #2<br/>Y: D9-D10]
+        E3[IBT-4 Driver #3<br/>Z: D11-D12]
         F1[DC Geared Motors<br/>X-Axis & Y-Axis]
         F2[DC Geared Motor<br/>Z-Axis Drum]
         G[Relay Module<br/>D13]
         H[Solenoid<br/>Continuous ON in GRABBED]
-        P1[External Motor DC Power]
-        P2[External Solenoid DC Power]
+        P1[Motor SMPS<br/>AC-DC 5V / 5A]
+        P2[Solenoid SMPS<br/>Verify 12V]
     end
 
     subgraph Feedback["UI Feedback (Uno Direct)"]
@@ -268,10 +275,13 @@ flowchart TD
     D --> A
     A --> E1
     A --> E2
+    A --> E3
     P1 --> E1
     P1 --> E2
+    P1 --> E3
     E1 --> F1
-    E2 --> F2
+    E2 --> F1
+    E3 --> F2
     A --> G
     P2 --> G
     G --> H
@@ -289,9 +299,9 @@ flowchart TD
 | Scoring sensor 1 | `D4` | TCRT5000 `OUT` | 10 pts (configurable) |
 | Scoring sensor 2 | `D5` | TCRT5000 `OUT` | 20 pts (configurable) |
 | Scoring sensor 3 | `D6` | TCRT5000 `OUT` | 30 pts (configurable) |
-| X-axis motor | `D7` / `D8` | L298N #1 `IN1` / `IN2` | Channel A |
-| Y-axis motor | `D9` / `D10` | L298N #1 `IN3` / `IN4` | Channel B |
-| Z-axis motor | `D11` / `D12` | L298N #2 `IN1` / `IN2` | Channel A (Channel B unused) |
+| X-axis motor | `D7` / `D8` | `IBT-4 #1` `IN1` / `IN2` | MOSFET H-bridge (`DR-013`) |
+| Y-axis motor | `D9` / `D10` | `IBT-4 #2` `IN1` / `IN2` | MOSFET H-bridge (`DR-013`) |
+| Z-axis motor | `D11` / `D12` | `IBT-4 #3` `IN1` / `IN2` | MOSFET H-bridge (`DR-013`) |
 | Solenoid relay | `D13` | Relay `IN` | Continuous ON in `GRABBED` |
 | Buzzer | `A2` | Passive buzzer | `tone()` output |
 | Spare | `A3` | Unused | Reserved |
@@ -324,7 +334,7 @@ Control system docs: [docs/control-system/game-flow.md](docs/control-system/game
 | :--- | :--- |
 | **Languages** | Arduino (C/C++) / Python |
 | **Libraries & Engines** | `Wire` / `LiquidCrystal_I2C` / `MuJoCo` / `Blender (bpy)` |
-| **Hardware** | Arduino Uno R3 / 2× L298N / 3× DC Geared Motors / 3× TCRT5000 / Relay + Solenoid / 1602 I2C LCD / Passive Buzzer |
+| **Hardware** | Arduino Uno R3 (`Screw Shield 1.0`) / 3× `IBT-4` / 3× `540K300` DC Geared Motors / `15A/30mA` ELCB & Dual SMPS / 3× TCRT5000 / Relay + `CBS12400320` Solenoid / 1602 I2C LCD / Passive Buzzer |
 | **Simulation & Tools** | Wokwi (4-stage circuit simulation) / MuJoCo Studio (3D physics simulation) |
 
 ## 💡 Technical Highlights & Development History
@@ -353,7 +363,7 @@ Control system docs: [docs/control-system/game-flow.md](docs/control-system/game
 | Controller | Two Arduino Uno boards (linked UART → independent I/O split) | Single Arduino Uno R3 (`D0/D1` reserved) |
 | Axis Limit Switches | X/Y/Z limit switches included | All axis end-stop limit switches removed |
 | Scoring Sensors | Wokwi photoresistor (LDR) modules | TCRT5000 reflective IR modules (x3) |
-| Motor Simulation / Drive | 6 LEDs + 220Ω resistors | 2× L298N drivers + 3× DC geared motors |
+| Motor Simulation / Drive | 6 LEDs + 220Ω resistors | 3× `IBT-4` drivers + 3× DC geared motors (`DR-013`) |
 | Z-Axis Control | Upper/lower limit switches (`A2/A3`) | Fixed time-based movement (`700ms` **TEMPORARY**, final value **PENDING** experiment) |
 | GRAB/RELEASE | Separate/sequential logic in early flowchart | Single combined button (`D3`) |
 | Solenoid Actuation | 500 ms pulse in early test | Continuous ON throughout `GRABBED` state |
@@ -390,17 +400,18 @@ cd arduino-claw-machine
 
 ## 🗺️ Design Status, Safety Notes & Roadmap
 
-### Design Status Classification (2026-12-09)
+### Design Status Classification (2026-12-16)
 | Status | Item | Details |
 | :--- | :--- | :--- |
 | **CONFIRMED** | Mechanical frame & drive specs | Overall `565×627×822.5 mm` (`NFSL6-3030`), `KSRM45-400` rails, `XL` belts/pulleys, `φ80/70/60` scoring holes |
-| **CONFIRMED** | Machining (01–09) & 3D print (10–15) | `01–09` machined aluminum (non-stock sizes ordered separately); claw (`10–13`) & joystick cover (`14–15`) 3D-printed ([fabrication-notes.md](docs/mechanical/fabrication-notes.md)) |
+| **CONFIRMED** | Machining (01–09) done & 3D print (10–15) | `01–09` aluminum machining completed (`2026-12-11`); standalone & all-in-one bench test sketches (`lcd-test`, `sensor-test`, `actuator-test`, `bench_test`) ready; claw (`10–13`) & joystick cover (`14–15`) 3D-printed ([fabrication-notes.md](docs/mechanical/fabrication-notes.md)) |
 | **CONFIRMED** | Direct X/Y joystick drive | Forward/reverse by joystick direction, immediate stop on neutral (no separate mechanical stoppers) |
 | **CONFIRMED** | No virtual coordinates / auto-homing | Software position/distance tracking and auto-centering/auto-homing not implemented (`DR-010`) |
 | **CONFIRMED** | Fixed-time Z-axis control | `millis()`-based timing via top-level `Z_DOWN_TIME` and `Z_UP_TIME` constants |
 | **CONFIRMED** | Received part specs (Solenoid & LCD I2C) | Received Takaha Kiko `CBS12400320` (`32 Ω`, `12 V / 0.375 A` 100% continuous duty, external flyback diode required) and `HW-61` `PCF8574T` (`0x27` default) |
 | **TEMPORARY** | `700 ms` Z-axis values | Uncalibrated placeholder, not a finalized specification |
-| **PENDING** | `540` motor specs & L298N suitability | Assembly BOM specifies **`ギアードモーター 540 ×3`**; verify rated/startup/stall current against L298N (2 A/ch) limits |
+| **CONFIRMED** | Control board internal wiring (`2026-12-16`) | Internal MDF board wiring completed: `15 A / 30 mA` ELCB, dual SMPS, `Screw Shield 1.0`, `IBT-4 ×3` (`DR-013`), relay, buzzer, and lever-type terminal sockets ([hardware/photos/](hardware/photos/)) |
+| **PENDING** | `540K300` motor, `IBT-4` & PSU verification | Pre-power-on checks pending: `IBT-4` `HIGH` 100% duty test, `5 V / 5 A` SMPS trim, solenoid SMPS `12 V` measurement, `~8 V` battery → DC jack check, relay `H/L` alignment, and AC terminal insulation |
 | **PENDING** | Experimental Z-axis timings | Determine final values via `TST-MOT-03` after receiving physical parts |
 | **PENDING** | Solenoid grip force, reliability & heating | Verify 12 V claw grip force (`~1.80 N @ 10 mm`) and gameplay duty thermal behavior via `TST-SOL-03` |
 | **PENDING** | Full post-assembly validation | Physical motor speed/direction, sensor accuracy, power stability ([tests/integration-test.md](tests/integration-test.md)) |
@@ -412,10 +423,11 @@ cd arduino-claw-machine
 * **Simulation vs. physical hardware:** Wokwi and MuJoCo verify logic/kinematics only; all physical tests in `tests/` remain `Not tested` until parts arrival and assembly (see [docs/electronics/safety-checklist.md](docs/electronics/safety-checklist.md) and [OPEN_ISSUES.md](OPEN_ISSUES.md)).
 
 ### Roadmap
-* [ ] Verify actual DC motor specs / L298N suitability and calibrate `Z_DOWN_TIME` / `Z_UP_TIME` (`TST-MOT-03`)
+* [x] Archive SolidWorks STEP CAD (`hardware/mechanical-drawings/Crane_Game.STEP.zip`, `2026-12-09`), complete `01–09` aluminum machining (`2026-12-11`), and finish MDF control board internal wiring (`2026-12-16`, `hardware/photos/`)
+* [ ] Complete pre-power-on safety checks (AC insulation, `~8 V` battery → DC jack, `12 V` solenoid SMPS, relay `H/L` jumper) and verify `IBT-4` / calibrate `Z_DOWN_TIME` & `Z_UP_TIME` (`TST-MOT-03`)
 * [ ] Run solenoid repeated-operation & thermal test (`TST-SOL-03`) and calibrate `TCRT5000` thresholds
 * [ ] Execute physical bench and integration tests ([tests/integration-test.md](tests/integration-test.md))
-* [ ] Add final CAD / 2D drawings (`hardware/mechanical-drawings/`) and physical wiring photos ([OPEN_ISSUES.md](OPEN_ISSUES.md))
+* [ ] Add physical wiring diagrams and assembly photos ([OPEN_ISSUES.md](OPEN_ISSUES.md))
 
 </details>
 
@@ -437,7 +449,7 @@ cd arduino-claw-machine
 * **통합 `D3` 버튼 및 Z축·솔레노이드 제어:** `GRAB/RELEASE`(`D3`) 1회 입력 시 솔레노이드를 연속 ON(`GRABBED`)하고, 2회 입력 시 솔레노이드 OFF 후 고정 시간 Z축 하강·상승(`Z_DOWN_TIME` / `Z_UP_TIME` = `700 ms`, **TEMPORARY** 임시값)을 수행합니다.
 * **비접촉 IR 득점 판정 및 60초 타이머:** 3개의 `TCRT5000` 반사형 IR 센서(`D4` / `D5` / `D6`, 10/20/30점)로 공 통과를 감지하며, 시작 시 오검출 방지(`scoreSensorsArmed`)와 릴리즈 구간 득점 누락 방지를 지원합니다. `1602 I2C LCD`(`0x27` 잠정)와 패시브 부저(`A2`)로 상태·점수·남은 시간(`60 s`)을 출력합니다.
 
-> **참고:** 아래 다이어그램은 **현재 단일 Arduino Uno R3** 구성의 개념도입니다. 실물 통전 전 외부 전원 레일, 공통 GND, L298N `ENA/ENB` 점퍼를 반드시 확인하세요.
+> **참고:** 아래 다이어그램은 **현재 단일 Arduino Uno R3** 구성의 개념도입니다(`2026-12-16` 제어 보드 내부 배선 시 `IBT-4 ×3`·`15 A / 30 mA` 누전차단기·듀얼 SMPS로 업그레이드, `DR-013`). 실물 통전 전 AC 단자 절연, 공통 GND, 릴레이 `H/L` 점퍼, 솔레노이드 SMPS `12 V` 출력을 반드시 확인하세요.
 
 ```mermaid
 flowchart TD
@@ -447,17 +459,18 @@ flowchart TD
         D[TCRT5000 IR Sensors x3<br/>D4 / D5 / D6]
     end
 
-    A[Arduino Uno R3]
+    A[Arduino Uno R3<br/>Screw Shield 1.0]
 
-    subgraph Actuation["Actuation & External Power"]
-        E1[L298N Driver #1<br/>X: D7-D8 / Y: D9-D10]
-        E2[L298N Driver #2<br/>Z: D11-D12]
+    subgraph Actuation["Actuation & External Power (15A/30mA ELCB)"]
+        E1[IBT-4 Driver #1<br/>X: D7-D8]
+        E2[IBT-4 Driver #2<br/>Y: D9-D10]
+        E3[IBT-4 Driver #3<br/>Z: D11-D12]
         F1[DC Geared Motors<br/>X-Axis & Y-Axis]
         F2[DC Geared Motor<br/>Z-Axis Drum]
         G[Relay Module<br/>D13]
         H[Solenoid<br/>Continuous ON in GRABBED]
-        P1[External Motor DC Power]
-        P2[External Solenoid DC Power]
+        P1[Motor SMPS<br/>AC-DC 5V / 5A]
+        P2[Solenoid SMPS<br/>Verify 12V]
     end
 
     subgraph Feedback["UI Feedback (Uno Direct)"]
@@ -470,10 +483,13 @@ flowchart TD
     D --> A
     A --> E1
     A --> E2
+    A --> E3
     P1 --> E1
     P1 --> E2
+    P1 --> E3
     E1 --> F1
-    E2 --> F2
+    E2 --> F1
+    E3 --> F2
     A --> G
     P2 --> G
     G --> H
@@ -491,9 +507,9 @@ flowchart TD
 | 득점 센서 1 | `D4` | TCRT5000 `OUT` | 10점 (설정 가능) |
 | 득점 센서 2 | `D5` | TCRT5000 `OUT` | 20점 (설정 가능) |
 | 득점 센서 3 | `D6` | TCRT5000 `OUT` | 30점 (설정 가능) |
-| X축 모터 | `D7` / `D8` | L298N #1 `IN1` / `IN2` | Channel A |
-| Y축 모터 | `D9` / `D10` | L298N #1 `IN3` / `IN4` | Channel B |
-| Z축 모터 | `D11` / `D12` | L298N #2 `IN1` / `IN2` | Channel A (Channel B 미사용) |
+| X축 모터 | `D7` / `D8` | `IBT-4 #1` `IN1` / `IN2` | MOSFET H-브리지 (`DR-013`) |
+| Y축 모터 | `D9` / `D10` | `IBT-4 #2` `IN1` / `IN2` | MOSFET H-브리지 (`DR-013`) |
+| Z축 모터 | `D11` / `D12` | `IBT-4 #3` `IN1` / `IN2` | MOSFET H-브리지 (`DR-013`) |
 | 솔레노이드 릴레이 | `D13` | Relay `IN` | `GRABBED` 중 연속 ON |
 | 부저 | `A2` | 패시브 부저 | `tone()` 출력 |
 | 예비 | `A3` | 미사용 | 예약 |
@@ -526,7 +542,7 @@ stateDiagram-v2
 | :--- | :--- |
 | **언어** | Arduino (C/C++) / Python |
 | **라이브러리·엔진** | `Wire` / `LiquidCrystal_I2C` / `MuJoCo` / `Blender (bpy)` |
-| **하드웨어** | Arduino Uno R3 / L298N ×2 / DC 기어드 모터 ×3 / TCRT5000 ×3 / 릴레이＋솔레노이드 / 1602 I2C LCD / 패시브 부저 |
+| **하드웨어** | Arduino Uno R3 (`Screw Shield 1.0`) / `IBT-4` ×3 / `540K300` DC 기어드 모터 ×3 / `15A/30mA` 누전차단기·듀얼 SMPS / TCRT5000 ×3 / 릴레이＋`CBS12400320` 솔레노이드 / 1602 I2C LCD / 패시브 부저 |
 | **시뮬레이션·도구** | Wokwi (4단계 회로 검증) / MuJoCo Studio (3D 물리 시뮬레이션) |
 
 ## 💡 기술적 고민 및 개발 이력
@@ -555,7 +571,7 @@ stateDiagram-v2
 | 컨트롤러 | Arduino Uno 2대 (UART 연동 → 입출력 독립) | 단일 Arduino Uno R3 (`D0/D1` 예약) |
 | 축 리미트 스위치 | X/Y/Z 리미트 스위치 포함 | 모든 축 엔드스톱 리미트 스위치 제거 |
 | 득점 센서 | Wokwi 포토레지스터(LDR) 모듈 | TCRT5000 반사형 IR 모듈 ×3 |
-| 모터 모사/구동 | LED ×6 + 220Ω 저항 | L298N 드라이버 ×2 + DC 기어드 모터 ×3 |
+| 모터 모사/구동 | LED ×6 + 220Ω 저항 | `IBT-4` 드라이버 ×3 + DC 기어드 모터 ×3 (`DR-013`) |
 | Z축 제어 | 상/하단 리미트 스위치 (`A2/A3`) | 고정 시간 제어 (`700ms` **TEMPORARY**, 실측 **PENDING**) |
 | GRAB/RELEASE | 초기 플로차트의 분리/순차 로직 | 단일 통합 버튼 (`D3`) |
 | 솔레노이드 구동 | 초기 테스트 500 ms 펄스 | `GRABBED` 상태 동안 연속 ON |
@@ -592,17 +608,18 @@ cd arduino-claw-machine
 
 ## 🗺️ 설계 현황·안전 주의사항 및 향후 계획
 
-### 설계 확정 상태 (2026-12-09 기준)
+### 설계 확정 상태 (2026-12-16 기준)
 | 상태 | 항목 | 세부 내용 |
 | :--- | :--- | :--- |
 | **CONFIRMED** | 기구 치수·프레임·구동계 | 외곽 `565×627×822.5 mm` (`NFSL6-3030`), `KSRM45-400`, `XL` 벨트·풀리, `φ80/70/60` 득점 홀 |
-| **CONFIRMED** | 알루미늄 가공(01–09) / 3D프린팅(10–15) | `01–09` 알루미늄 가공(규격 외 치수 별도 발주), 클로(`10–13`)·조이스틱 커버(`14–15`) 3D 프린팅 제작 ([fabrication-notes.md](docs/mechanical/fabrication-notes.md)) |
+| **CONFIRMED** | 알루미늄 가공(01–09) 완료 / 3D프린팅(10–15) | `01–09` 알루미늄 기계가공 완료(`2026-12-11`), 단품·통합 벤치 테스트 스케치(`lcd-test`, `sensor-test`, `actuator-test`, `bench_test`) 준비 완료. 클로(`10–13`)·조이스틱 커버(`14–15`) 3D 프린팅 제작 ([fabrication-notes.md](docs/mechanical/fabrication-notes.md)) |
 | **CONFIRMED** | X/Y축 조이스틱 직접 구동 | 입력 방향에 따라 정/역방향 구동, 중립 시 즉시 정지 (별도 기계적 스토퍼 없음) |
 | **CONFIRMED** | 가상 위치 추적·자동 복귀 미구현 | 소프트웨어 가상 좌표·이동 거리 계산·자동 원점 복귀 미구현 (`DR-010`) |
 | **CONFIRMED** | Z축 고정 시간 제어 방식 | `millis()` 기반 고정 시간 제어 (`Z_DOWN_TIME`, `Z_UP_TIME` 상단 상수 관리) |
 | **CONFIRMED** | 수령 부품 사양 (솔레노이드·LCD I2C) | 타카하 기공 `CBS12400320` (`32 Ω` / `12 V`·`0.375 A`·100% 연속 통전 대응, 외부 다이오드 필수) 및 `HW-61` `PCF8574T` (`0x27` 기본 주소) 실물 수령·확인 |
 | **TEMPORARY** | 기존 Z축 `700 ms` 설정값 | 미교정 임시값이며 확정 사양이 아님 |
-| **PENDING** | `540` 모터 사양 및 L298N 적합성 | 조립도상 **`ギアードモーター 540 ×3`** 확인. 정격/기동/스톨 전류 실측 후 L298N(채널당 2A) 적합성 검증 필요 |
+| **CONFIRMED** | 제어 보드 내부 배선 완료 (`2026-12-16`) | MDF 보드 내 `15 A / 30 mA` 누전차단기, 듀얼 SMPS, `Screw Shield 1.0`, `IBT-4 ×3`(`DR-013`), 릴레이, 부저, 레버식 단자대 소켓 배선 완료 ([hardware/photos/](hardware/photos/)) |
+| **PENDING** | `540K300` 모터·`IBT-4`·전원 실기 확인 | `IBT-4` `HIGH` 100% 구동 테스트, `5 V / 5 A` SMPS 조정, 솔레노이드 SMPS `12 V` 실측, `~8 V` 배터리→DC잭 확인, 릴레이 `H/L` 점퍼 일치, AC 단자 절연 차회 진행 예정 |
 | **PENDING** | 실제 Z축 하강·상승 시간 | 부품 수령 후 작동 실험(`TST-MOT-03`)으로 최종 결정 |
 | **PENDING** | 솔레노이드 파지력·반복 신뢰성·발열 | `12 V` 실기 파지력(`~1.80 N @ 10 mm`) 및 게임 주기 발열을 반복 실험(`TST-SOL-03`)으로 검증 |
 | **PENDING** | 조립 후 최종 통합 성능 검증 | 모터 방향·속도, 센서 정확도, 전원 안정성 실기 검증 ([tests/integration-test.md](tests/integration-test.md)) |
@@ -614,9 +631,10 @@ cd arduino-claw-machine
 * **시뮬레이션 vs. 실물 검증 구분:** Wokwi·MuJoCo는 로직/기구학 검증용이며, `tests/`의 모든 실물 테스트는 부품 수령 및 조립 전까지 `Not tested` 상태입니다(상세: [docs/electronics/safety-checklist.md](docs/electronics/safety-checklist.md) / [OPEN_ISSUES.md](OPEN_ISSUES.md)).
 
 ### 향후 계획
-* [ ] 부품 수령 후 실제 모터 사양·L298N 적합성 검증 및 `Z_DOWN_TIME` / `Z_UP_TIME` 실험 교정 (`TST-MOT-03`)
+* [x] SolidWorks STEP CAD 아카이브(`hardware/mechanical-drawings/Crane_Game.STEP.zip`, `2026-12-09`), 알루미늄 부품 `01–09` 기계가공(`2026-12-11`), 및 제어 보드 내부 배선(`2026-12-16`, `hardware/photos/`) 완료
+* [ ] 통전 전 안전 점검(AC 절연, `~8 V` 배터리→DC잭 확인, 솔레노이드 SMPS `12 V` 실측, 릴레이 `H/L` 점퍼 일치) 및 `IBT-4` / `Z_DOWN_TIME`·`Z_UP_TIME` 실험 교정 (`TST-MOT-03`)
 * [ ] 솔레노이드 반복 작동·발열 실험 (`TST-SOL-03`) 및 `TCRT5000` 감도·극성 교정
 * [ ] 조립 완료 후 실물 벤치 및 통합 테스트 수행 ([tests/integration-test.md](tests/integration-test.md))
-* [ ] 최종 CAD/2D 도면 (`hardware/mechanical-drawings/`) 및 실물 배선도·사진 추가 ([OPEN_ISSUES.md](OPEN_ISSUES.md))
+* [ ] 실물 배선도·조립 사진 추가 ([OPEN_ISSUES.md](OPEN_ISSUES.md))
 
 </details>

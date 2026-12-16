@@ -5,6 +5,12 @@ Exact dates are stated only where verified; historical stages use approximate pe
 
 ---
 
+## [Unreleased] – 2026-12-16 (Control Board Internal Wiring `DR-013`, All-in-One Bench Test Sketch & Obsidian Sync)
+- Completed internal wiring on the physical MDF control board (`DR-013`): upgraded motor drivers from `L298N ×2` to **`IBT-4 ×3`** (1 dedicated MOSFET H-bridge per axis: `X=D7/D8`, `Y=D9/D10`, `Z=D11/D12`), mounted `15 A / 30 mA` ELCB (2-prong AC 100V plug), dual SMPS (`5 V / 5 A` motor SMPS + separate `ソレノイド` SMPS), `Arduino Uno R3` (`Screw Shield 1.0`) + `~8 V` est. battery/DC plug, red 1-ch relay, passive buzzer, and WAGO-style lever terminal sockets (`X`, `Y`, `Z`, `SW1`); prepared `1602 LCD + HW-61` breadboard jig and 5-pin joystick with nylon spacers.
+- Archived 4 control-board/module photos in `hardware/photos/` (`control_board_wiring_2026-12-16.jpg`, `driver_IBT4_relay_closeup_2026-12-16.jpg`, `lcd_1602_HW61_breadboard_2026-12-16.jpg`, `joystick_module_spacers_2026-12-16.jpg`) and recorded 5 pre-power-on verification items (AC terminal insulation, `~8 V` battery → DC jack/`VIN` only, `ソレノイド` SMPS `12 V` multimeter check, relay `H/L` jumper vs `RELAY_ACTIVE_LOW`, and `IBT-4` `HIGH` 100% duty & wire-gauge check) across `docs/electronics/`, `docs/bom/BOM-notes.md`, `docs/development-history/`, `OPEN_ISSUES.md`, and `README.md`.
+- Added all-in-one single-Arduino Uno R3 bench verification sketch (`firmware/prototypes/bench_test/bench_test.ino`, created `2026-12-15`, `9600 baud`) and `firmware/prototypes/bench_test/README.md` (I2C scanner + 1602 LCD, live Joystick/Button/`TCRT5000` monitor, buzzer, relay polarity toggle + 5x pulse, and X/Y/Z auto-stop bursts with `80 ms` dead-time).
+- Synchronized Obsidian vault project notes (`G:\내 드라이브\Obsidian_Vault\20_学業\04_설계_재료_관리\기계설계제작_인형뽑기\*.md`) with the latest GitHub repository state.
+
 ## [Unreleased] – 2026-12-12 (Machining Completion Sync, Pre-Assembly Checklist & Standalone Bench Test Sketches)
 - Synced 2026-12-11 machining completion (milling of machined aluminum parts `01–09`) and transition from simulation to physical assembly into `docs/mechanical/fabrication-notes.md`, `docs/electronics/safety-checklist.md`, and `docs/development-history/timeline.md` (Phase 11).
 - Documented the 3-stage pre-assembly & bring-up workflow (dry mechanical fit check → harness clearance & power-off continuity check → staged single-module bench verification before full `claw_machine.ino` integration).
