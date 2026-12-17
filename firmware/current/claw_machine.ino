@@ -35,6 +35,12 @@
  *     to suppress L298N #1 inrush current and heat under 540K300 load.
  *   - [CONFIRMED] L298N #2 Ch A + Ch B parallel wiring for Z-axis (4 A / 6 A).
  *
+ * 2026-12-17 Scoring Buzzer Melodies (Non-Blocking):
+ *   - Replaced single scoring beeps on SENSOR_1/2/3 with Super Mario-style
+ *     melodies (Low: Coin, Mid: Fanfare, High: 1UP) driven by a millis()-based
+ *     non-blocking sequencer so Z-axis timing, joystick control, and sensors
+ *     are never blocked by delay().
+ *
  * Pre-operation hardware checks:
  *   - Verify LCD I2C address (0x27 vs 0x3F), SENSOR_ACTIVE_STATE,
  *     RELAY_ACTIVE_LOW, and X/Y/Z motor directions.
@@ -115,6 +121,24 @@ const unsigned long MOTOR_REVERSE_DEADTIME = 80;
 const unsigned long DEBOUNCE_TIME = 40;
 
 // =====================================
+// Buzzer melodies (Super Mario style)
+// =====================================
+// 【低】SCORE_1 (+10): コイン音風（シ5 → ミ6）
+const int MELODY_COIN_NOTES[]     = { 988, 1319 };
+const int MELODY_COIN_DURATIONS[] = { 100, 400  };
+const int MELODY_COIN_LENGTH      = 2;
+
+// 【中】SCORE_2 (+20): 中当たり・ファンファーレ風（ド5 → ミ5 → ソ5 → ド6）
+const int MELODY_MID_NOTES[]     = { 523, 659, 784, 1047 };
+const int MELODY_MID_DURATIONS[] = { 90,  90,  90,  350  };
+const int MELODY_MID_LENGTH      = 4;
+
+// 【高】SCORE_3 (+30): 大当たり・1UP音（ミ6 → ソ6 → ミ7 → ド7 → レ7 → ソ7）
+const int MELODY_1UP_NOTES[]     = { 1319, 1568, 2637, 2093, 2349, 3136 };
+const int MELODY_1UP_DURATIONS[] = { 125,  125,  125,  125,  125,  125  };
+const int MELODY_1UP_LENGTH      = 6;
+
+// =====================================
 // Game state
 // =====================================
 enum GameState {
@@ -172,6 +196,92 @@ unsigned long xDeadtimeStart = 0;
 unsigned long yDeadtimeStart = 0;
 
 // =====================================
+// Buzzer melody states (non-blocking)
+// =====================================
+const int *activeMelodyNotes     = nullptr;
+const int *activeMelodyDurations = nullptr;
+int activeMelodyLength           = 0;
+int activeMelodyIndex            = 0;
+unsigned long melodyNoteStart    = 0;
+unsigned long melodyNoteStepMs   = 0;
+bool melodyPlaying               = false;
+
+// =====================================
+// Buzzer control (non-blocking)
+// =====================================
+void stopMelody() {
+  melodyPlaying         = false;
+  activeMelodyNotes     = nullptr;
+  activeMelodyDurations = nullptr;
+  activeMelodyLength    = 0;
+  activeMelodyIndex     = 0;
+  melodyNoteStepMs      = 0;
+  noTone(BUZZER_PIN);
+}
+
+void startMelodyNote(int index, unsigned long now) {
+  int freq     = activeMelodyNotes[index];
+  int duration = activeMelodyDurations[index];
+
+  if (freq > 0) {
+    tone(BUZZER_PIN, freq, duration);
+  } else {
+    noTone(BUZZER_PIN);
+  }
+
+  melodyNoteStart  = now;
+  // 元の提案の delay(durations[i] * 1.1) と同等の音間インターバル
+  melodyNoteStepMs = ((unsigned long)duration * 11UL) / 10UL;
+}
+
+void startMelody(const int melody[], const int durations[], int length) {
+  if (melody == nullptr || durations == nullptr || length <= 0) {
+    stopMelody();
+    return;
+  }
+
+  noTone(BUZZER_PIN);
+  activeMelodyNotes     = melody;
+  activeMelodyDurations = durations;
+  activeMelodyLength    = length;
+  activeMelodyIndex     = 0;
+  melodyPlaying         = true;
+
+  startMelodyNote(0, millis());
+}
+
+void playCoinSound() {
+  startMelody(MELODY_COIN_NOTES, MELODY_COIN_DURATIONS, MELODY_COIN_LENGTH);
+}
+
+void playMidSound() {
+  startMelody(MELODY_MID_NOTES, MELODY_MID_DURATIONS, MELODY_MID_LENGTH);
+}
+
+void play1UPSound() {
+  startMelody(MELODY_1UP_NOTES, MELODY_1UP_DURATIONS, MELODY_1UP_LENGTH);
+}
+
+void updateBuzzer() {
+  if (!melodyPlaying) {
+    return;
+  }
+
+  unsigned long now = millis();
+  if (now - melodyNoteStart < melodyNoteStepMs) {
+    return;
+  }
+
+  activeMelodyIndex++;
+  if (activeMelodyIndex >= activeMelodyLength) {
+    stopMelody();
+    return;
+  }
+
+  startMelodyNote(activeMelodyIndex, now);
+}
+
+// =====================================
 // Basic control
 // =====================================
 void allMotorLedsOff() {
@@ -199,7 +309,7 @@ void relayControl(bool on) {
 void stopAllOutputs() {
   allMotorLedsOff();
   relayControl(false);
-  noTone(BUZZER_PIN);
+  stopMelody();
 }
 
 // =====================================
@@ -268,7 +378,9 @@ void handleGrabRelease() {
 
     gameState = GRABBED;
 
-    tone(BUZZER_PIN, 1200, 100);
+    if (!melodyPlaying) {
+      tone(BUZZER_PIN, 1200, 100);
+    }
 
     Serial.println("GRAB: SOLENOID ON");
   }
@@ -285,7 +397,9 @@ void handleGrabRelease() {
     gameState = RELEASE_DOWN;
     stateStartTime = millis();
 
-    tone(BUZZER_PIN, 800, 100);
+    if (!melodyPlaying) {
+      tone(BUZZER_PIN, 800, 100);
+    }
 
     Serial.println("RELEASE: SOLENOID OFF, Z DOWN");
   }
@@ -454,24 +568,24 @@ void updateSensors() {
     return;
   }
 
-  // Sensor 1
+  // Sensor 1 (難易度：低 / 大きい穴 / +10)
   if (s1 && !sensor1WasActive) {
     score += SCORE_1;
-    tone(BUZZER_PIN, 1000, 150);
+    playCoinSound();
     Serial.println("SENSOR 1: +10");
   }
 
-  // Sensor 2
+  // Sensor 2 (難易度：中 / 中くらいの穴 / +20)
   if (s2 && !sensor2WasActive) {
     score += SCORE_2;
-    tone(BUZZER_PIN, 1300, 150);
+    playMidSound();
     Serial.println("SENSOR 2: +20");
   }
 
-  // Sensor 3
+  // Sensor 3 (難易度：高 / 小さい穴 / +30)
   if (s3 && !sensor3WasActive) {
     score += SCORE_3;
-    tone(BUZZER_PIN, 1600, 150);
+    play1UPSound();
     Serial.println("SENSOR 3: +30");
   }
 
@@ -633,6 +747,7 @@ void loop() {
   }
 
   updateGameTimer();
+  updateBuzzer();
 
   // 게임 종료 시 나머지 제어 중단
   if (gameState != GAME_OVER) {

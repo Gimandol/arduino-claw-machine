@@ -214,13 +214,37 @@ void printLiveInputs() {
 // =====================================
 // 3. Buzzer Test (TST-BUZ-01)
 // =====================================
-void runBuzzerTest() {
-  Serial.println(F("\n[TST-BUZ-01] Playing 4 test tones on A2..."));
-  const int freqs[4] = {1000, 1400, 1800, 600};
-  for (int i = 0; i < 4; i++) {
-    tone(BUZZER_PIN, freqs[i], 180);
-    if (safeDelayCheckAbort(260)) return;
+bool playTestMelody(const __FlashStringHelper *label, const int melody[], const int durations[], int length) {
+  Serial.print(F("  Playing "));
+  Serial.println(label);
+  for (int i = 0; i < length; i++) {
+    if (melody[i] > 0) {
+      tone(BUZZER_PIN, melody[i], durations[i]);
+    }
+    unsigned long stepMs = ((unsigned long)durations[i] * 11UL) / 10UL;
+    if (safeDelayCheckAbort(stepMs)) return true;
   }
+  noTone(BUZZER_PIN);
+  return false;
+}
+
+void runBuzzerTest() {
+  Serial.println(F("\n[TST-BUZ-01] Playing scoring melodies on A2 (Low / Mid / High)..."));
+
+  const int coinMelody[]    = { 988, 1319 };
+  const int coinDurations[] = { 100, 400  };
+  if (playTestMelody(F("LOW (+10) Coin"), coinMelody, coinDurations, 2)) return;
+  if (safeDelayCheckAbort(400)) return;
+
+  const int midMelody[]    = { 523, 659, 784, 1047 };
+  const int midDurations[] = { 90,  90,  90,  350  };
+  if (playTestMelody(F("MID (+20) Fanfare"), midMelody, midDurations, 4)) return;
+  if (safeDelayCheckAbort(400)) return;
+
+  const int highMelody[]    = { 1319, 1568, 2637, 2093, 2349, 3136 };
+  const int highDurations[] = { 125,  125,  125,  125,  125,  125  };
+  if (playTestMelody(F("HIGH (+30) 1UP"), highMelody, highDurations, 6)) return;
+
   noTone(BUZZER_PIN);
   Serial.println(F("  [OK] Buzzer test done."));
 }

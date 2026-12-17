@@ -5,6 +5,14 @@ Exact dates are stated only where verified; historical stages use approximate pe
 
 ---
 
+## [Unreleased] – 2026-12-17 (Non-Blocking Super Mario-Style Scoring Buzzer Melodies `DR-014`)
+- Replaced single scoring tones in `firmware/current/claw_machine.ino` with a `millis()`-based non-blocking melody sequencer (`updateBuzzer()`, `startMelody()`, `stopMelody()`) playing 3-tier Super Mario-style melodies on `BUZZER_PIN = A2` with `duration * 1.1` (`duration * 11 / 10`) inter-note spacing:
+  - `SENSOR_1` (`D4`, +10 pts, Low): Coin (`988 Hz / 100 ms` → `1319 Hz / 400 ms`)
+  - `SENSOR_2` (`D5`, +20 pts, Mid): Fanfare (`523 → 659 → 784` @ `90 ms` → `1047 Hz / 350 ms`)
+  - `SENSOR_3` (`D6`, +30 pts, High): 1UP (`1319 → 1568 → 2637 → 2093 → 2349 → 3136 Hz` @ `125 ms`)
+- Preserved non-blocking safety for open-loop Z-axis timing (`700 ms`), instant joystick stop, sensor arming, and `GAME_OVER` cutoff; guarded GRAB/RELEASE button beeps (`!melodyPlaying`) so active scoring melodies are not truncated.
+- Updated `firmware/prototypes/bench_test/bench_test.ino` (`runBuzzerTest()`, command `'3'`) to audition all 3 melodies on physical hardware with `'0'` instant abort, and synced `firmware/current/README.md` and Obsidian vault notes.
+
 ## [Unreleased] – 2026-12-16 (Control Board Internal Wiring `DR-013`, All-in-One Bench Test Sketch & Obsidian Sync)
 - Completed internal wiring on the physical MDF control board (`DR-013`): upgraded motor drivers from `L298N ×2` to **`IBT-4 ×3`** (1 dedicated MOSFET H-bridge per axis: `X=D7/D8`, `Y=D9/D10`, `Z=D11/D12`), mounted `15 A / 30 mA` ELCB (2-prong AC 100V plug), dual SMPS (`5 V / 5 A` motor SMPS + separate `ソレノイド` SMPS), `Arduino Uno R3` (`Screw Shield 1.0`) + `~8 V` est. battery/DC plug, red 1-ch relay, passive buzzer, and WAGO-style lever terminal sockets (`X`, `Y`, `Z`, `SW1`); prepared `1602 LCD + HW-61` breadboard jig and 5-pin joystick with nylon spacers.
 - Archived 4 control-board/module photos in `hardware/photos/` (`control_board_wiring_2026-12-16.jpg`, `driver_IBT4_relay_closeup_2026-12-16.jpg`, `lcd_1602_HW61_breadboard_2026-12-16.jpg`, `joystick_module_spacers_2026-12-16.jpg`) and recorded 5 pre-power-on verification items (AC terminal insulation, `~8 V` battery → DC jack/`VIN` only, `ソレノイド` SMPS `12 V` multimeter check, relay `H/L` jumper vs `RELAY_ACTIVE_LOW`, and `IBT-4` `HIGH` 100% duty & wire-gauge check) across `docs/electronics/`, `docs/bom/BOM-notes.md`, `docs/development-history/`, `OPEN_ISSUES.md`, and `README.md`.
