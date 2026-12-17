@@ -229,7 +229,12 @@ bool playTestMelody(const __FlashStringHelper *label, const int melody[], const 
 }
 
 void runBuzzerTest() {
-  Serial.println(F("\n[TST-BUZ-01] Playing scoring melodies on A2 (Low / Mid / High)..."));
+  Serial.println(F("\n[TST-BUZ-01] Playing Mario-style melodies on A2 (Start / Low / Mid / High / Game Over)..."));
+
+  const int startMelody[]    = { 659, 659, 0,   659, 0,   523, 659, 784 };
+  const int startDurations[] = { 135, 135, 135, 135, 135, 135, 270, 420 };
+  if (playTestMelody(F("START Intro"), startMelody, startDurations, 8)) return;
+  if (safeDelayCheckAbort(400)) return;
 
   const int coinMelody[]    = { 988, 1319 };
   const int coinDurations[] = { 100, 400  };
@@ -244,6 +249,21 @@ void runBuzzerTest() {
   const int highMelody[]    = { 1319, 1568, 2637, 2093, 2349, 3136 };
   const int highDurations[] = { 125,  125,  125,  125,  125,  125  };
   if (playTestMelody(F("HIGH (+30) 1UP"), highMelody, highDurations, 6)) return;
+  if (safeDelayCheckAbort(400)) return;
+
+  const int gameOverMelody[]    = {
+    523, 0,  392, 0,  330,
+    440, 494, 440,
+    415, 466, 415,
+    392, 370, 392
+  };
+  const int gameOverDurations[] = {
+    260, 120, 260, 120, 380,
+    210, 210, 210,
+    210, 210, 210,
+    170, 170, 650
+  };
+  if (playTestMelody(F("GAME OVER"), gameOverMelody, gameOverDurations, 14)) return;
 
   noTone(BUZZER_PIN);
   Serial.println(F("  [OK] Buzzer test done."));

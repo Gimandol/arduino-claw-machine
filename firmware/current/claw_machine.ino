@@ -35,11 +35,11 @@
  *     to suppress L298N #1 inrush current and heat under 540K300 load.
  *   - [CONFIRMED] L298N #2 Ch A + Ch B parallel wiring for Z-axis (4 A / 6 A).
  *
- * 2026-12-17 Scoring Buzzer Melodies (Non-Blocking):
- *   - Replaced single scoring beeps on SENSOR_1/2/3 with Super Mario-style
- *     melodies (Low: Coin, Mid: Fanfare, High: 1UP) driven by a millis()-based
- *     non-blocking sequencer so Z-axis timing, joystick control, and sensors
- *     are never blocked by delay().
+ * 2026-12-17 Mario-Style Buzzer Melodies (Non-Blocking):
+ *   - Replaced single tones on GAME START, SENSOR_1/2/3, and GAME OVER with
+ *     Super Mario-style melodies (Start Intro, Coin, Mid Fanfare, 1UP,
+ *     Game Over) driven by a millis()-based non-blocking sequencer so Z-axis
+ *     timing, joystick control, and sensors are never blocked by delay().
  *
  * Pre-operation hardware checks:
  *   - Verify LCD I2C address (0x27 vs 0x3F), SENSOR_ACTIVE_STATE,
@@ -123,6 +123,11 @@ const unsigned long DEBOUNCE_TIME = 40;
 // =====================================
 // Buzzer melodies (Super Mario style)
 // =====================================
+// 【START】マリオ地上BGMイントロ風（ミ5-ミ5-休-ミ5-休-ド5-ミ5-ソ5, 実機テンポ ~200 BPM）
+const int MELODY_START_NOTES[]     = { 659, 659, 0,   659, 0,   523, 659, 784 };
+const int MELODY_START_DURATIONS[] = { 135, 135, 135, 135, 135, 135, 270, 420 };
+const int MELODY_START_LENGTH      = 8;
+
 // 【低】SCORE_1 (+10): コイン音風（シ5 → ミ6）
 const int MELODY_COIN_NOTES[]     = { 988, 1319 };
 const int MELODY_COIN_DURATIONS[] = { 100, 400  };
@@ -137,6 +142,21 @@ const int MELODY_MID_LENGTH      = 4;
 const int MELODY_1UP_NOTES[]     = { 1319, 1568, 2637, 2093, 2349, 3136 };
 const int MELODY_1UP_DURATIONS[] = { 125,  125,  125,  125,  125,  125  };
 const int MELODY_1UP_LENGTH      = 6;
+
+// 【GAME OVER】マリオ ゲームオーバー風（実機テンポ ~3.7 s）
+const int MELODY_GAME_OVER_NOTES[]     = {
+  523, 0,   392, 0,   330,
+  440, 494, 440,
+  415, 466, 415,
+  392, 370, 392
+};
+const int MELODY_GAME_OVER_DURATIONS[] = {
+  260, 120, 260, 120, 380,
+  210, 210, 210,
+  210, 210, 210,
+  170, 170, 650
+};
+const int MELODY_GAME_OVER_LENGTH      = 14;
 
 // =====================================
 // Game state
@@ -250,6 +270,10 @@ void startMelody(const int melody[], const int durations[], int length) {
   startMelodyNote(0, millis());
 }
 
+void playStartSound() {
+  startMelody(MELODY_START_NOTES, MELODY_START_DURATIONS, MELODY_START_LENGTH);
+}
+
 void playCoinSound() {
   startMelody(MELODY_COIN_NOTES, MELODY_COIN_DURATIONS, MELODY_COIN_LENGTH);
 }
@@ -260,6 +284,10 @@ void playMidSound() {
 
 void play1UPSound() {
   startMelody(MELODY_1UP_NOTES, MELODY_1UP_DURATIONS, MELODY_1UP_LENGTH);
+}
+
+void playGameOverSound() {
+  startMelody(MELODY_GAME_OVER_NOTES, MELODY_GAME_OVER_DURATIONS, MELODY_GAME_OVER_LENGTH);
 }
 
 void updateBuzzer() {
@@ -362,7 +390,7 @@ void startGame() {
 
   gameState = READY;
 
-  tone(BUZZER_PIN, 1500, 150);
+  playStartSound();
 
   Serial.println("GAME START");
 }
@@ -616,7 +644,7 @@ void updateGameTimer() {
 
     Serial.println("GAME OVER");
 
-    tone(BUZZER_PIN, 500, 500);
+    playGameOverSound();
 
     return;
   }

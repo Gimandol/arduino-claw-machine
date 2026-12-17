@@ -20,11 +20,13 @@
 - **[CONFIRMED] `IBT-4 ×3` Hardware Upgrade (`2026-12-16`, `DR-013`):** The physical control board upgraded from `L298N ×2` (Z-axis Ch A+B parallel) to **3× `IBT-4` MOSFET H-bridge drivers** (1 per axis: `D7/D8`, `D9/D10`, `D11/D12`), retaining the 1-axis priority and `80 ms` dead-time protections. Before full operation, verify `IBT-4` `digitalWrite(HIGH)` 100% duty compatibility and align `RELAY_ACTIVE_LOW` with the red relay module's `H/L` jumper.
 - **Z-Axis CAD Speed Reference:** `540K300` (`54–55 rpm`, `φ20 mm` drum) yields `~56.5 mm/s` (`700 ms ≈ 40 mm`, still `[TEMPORARY]` until hardware calibration).
 
-## 2026-12-17 Scoring Buzzer Melodies (Non-Blocking)
-- **3-Tier Super Mario-Style Scoring Melodies (`BUZZER_PIN = A2`):**
-  - `SENSOR_1` (`D4`, +10 pts, Low): Coin (`B5 988 Hz / 100 ms` → `E6 1319 Hz / 400 ms`)
-  - `SENSOR_2` (`D5`, +20 pts, Mid): Fanfare (`C5 523` → `E5 659` → `G5 784` / `90 ms` each → `C6 1047 Hz / 350 ms`)
-  - `SENSOR_3` (`D6`, +30 pts, High): 1UP (`E6 1319` → `G6 1568` → `E7 2637` → `C7 2093` → `D7 2349` → `G7 3136 Hz`, `125 ms` each)
+## 2026-12-17 Mario-Style Buzzer Melodies (Non-Blocking, `DR-014`)
+- **5-Event Super Mario-Style Melodies (`BUZZER_PIN = A2`):**
+  - `GAME START`: Overworld Intro (`E5-E5-休-E5-休-C5-E5-G5`, NES tempo `~1.65 s`)
+  - `SENSOR_1` (`D4`, +10 pts, Low): Coin (`B5 988 Hz / 100 ms` → `E6 1319 Hz / 400 ms`, `550 ms`)
+  - `SENSOR_2` (`D5`, +20 pts, Mid): Fanfare (`C5 523` → `E5 659` → `G5 784` / `90 ms` each → `C6 1047 Hz / 350 ms`, `682 ms`)
+  - `SENSOR_3` (`D6`, +30 pts, High): 1UP (`E6 1319` → `G6 1568` → `E7 2637` → `C7 2093` → `D7 2349` → `G7 3136 Hz`, `125 ms` each, `822 ms`)
+  - `GAME OVER`: Mario Game Over Jingle (`C5→G4→E4 · A4-B4-A4 · G#4-A#4-G#4 · G4-F#4-G4`, NES tempo `~3.73 s`)
 - **Non-Blocking Implementation (`updateBuzzer()`):** Uses `millis()` with `duration * 1.1` inter-note spacing (`duration * 11 / 10`) instead of `delay()`, ensuring `updateZAxis()`, `updateJoystick()`, `updateGameTimer()`, and `updateSensors()` remain unblocked during playback.
 
 ## Dependencies / 필요 라이브러리 / 必要ライブラリ
