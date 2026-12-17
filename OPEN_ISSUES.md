@@ -46,16 +46,7 @@ This file tracks all technical parameters, physical verifications, and missing s
 - [ ] Define and test behavior if a ball remains stationary inside a scoring hole
 - [ ] Verify clean shutdown behavior if the 60 s timer expires while in `GRABBED`, `RELEASE_DOWN`, or `RELEASE_UP`
 
-## 4. Missing Source Materials & Documentation / 누락된 원본 자료 / 未回収の原本資料
-The following original files referenced in the project history were **not present** in the cloned repository and must be added by the team when available:
-- [x] `Claw_Machine_Design_Plan_KO_JA.docx` (Archived in `docs/archive/2026-10-11/01_기계설계/`)
-- [x] `Claw_Machine_Design_Plan_KO_JA_Revised.docx` (Archived in `docs/archive/2026-10-11/01_기계설계/`, along with `_MaterialSpecs` and `_PLC` revisions)
-- [x] `크레인게임_제어플로우_한국어_편집본.docx` (Archived in `docs/archive/2026-10-26/05_제어플로차트_한일/`, along with JP edition and flowchart PNGs)
-- [ ] `인형뽑기-제어설계-A안.pdf` (Korean original PDF still unarchived; Japanese translation & technical review `.docx` are archived in `docs/archive/2026-11-03/06_제어설계_A안_일본어/`)
-- [x] School-provided aluminum material specification sheets (資料2·3·4·7 archived as photos in `docs/references/material-specs/` and summarized in `docs/references/material-specifications.md`; actual warehouse stock is checked on-site and ordered if unavailable)
-- [x] School-provided bolt/nut recommended specification sheet (資料8 archived as photo in `docs/references/material-specs/shiryo8_bolts_nuts_recommended.jpg` and summarized in `docs/references/material-specifications.md`)
-- [x] Original complete single-Arduino `.ino` source file (archived from Wokwi `480946866927629313` at `simulation/wokwi-current/sketch.ino`; hardware-adjusted version at `firmware/current/claw_machine.ino`)
-- [x] Current single-Arduino Wokwi `diagram.json` (archived from Wokwi `480946866927629313` at `simulation/wokwi-current/diagram.json`, with board screenshots for all 3 stages)
-- [x] Final CAD / 2D mechanical drawings (`hardware/mechanical-drawings/Crane_Game.STEP.zip` archived 2026-12-09 from SolidWorks 2026 STEP; 2026/11/15 assembly & 2026/5/19 part drawings documented in `docs/mechanical/`)
-- [ ] Physical circuit schematic & final full-machine assembly photos (`hardware/circuit-diagrams/`; control board internal wiring photos `control_board_wiring_2026-12-16.jpg`, `driver_IBT4_relay_closeup_2026-12-16.jpg`, `lcd_1602_HW61_breadboard_2026-12-16.jpg`, `joystick_module_spacers_2026-12-16.jpg` archived `2026-12-16` in `hardware/photos/`)
-- [ ] Physical bench test records (`tests/*.md` are currently `Not tested`)
+## 4. Remaining Physical Documentation & Test Records / 잔여 실물 기록 / 残存実機記録
+All needed historical design documents, material/fastener specs, Wokwi files, SolidWorks STEP CAD, and control-board internal wiring photos have been archived (`docs/archive/`, `docs/references/source-inventory.md`, `hardware/`). Only post-assembly records remain:
+- [ ] Final full-machine assembled photos (`hardware/photos/`; control board wiring & received-part photos already archived)
+- [ ] Physical bench & integration test records (`tests/*.md` are currently `Not tested`)

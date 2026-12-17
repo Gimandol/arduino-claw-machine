@@ -219,7 +219,7 @@ cd arduino-claw-machine
 * [ ] 通電前安全確認（AC端子絶縁、`~8 V` 電池→DCジャック確認、ソレノイドSMPS `12 V` 実測、リレー `H/L` 整合）および `IBT-4` / `Z_DOWN_TIME`・`Z_UP_TIME` 実験校正（`TST-MOT-03`）
 * [ ] ソレノイド反復動作・発熱試験（`TST-SOL-03`）および `TCRT5000` 感度・極性校正
 * [ ] 組立後の実機ベンチテスト・統合テスト実施（[tests/integration-test.md](tests/integration-test.md)）
-* [ ] 実機配線図・組立写真の追加（[OPEN_ISSUES.md](OPEN_ISSUES.md)）
+* [ ] 最終完製品組立写真の追加（[OPEN_ISSUES.md](OPEN_ISSUES.md)）
 
 </details>
 
@@ -427,7 +427,7 @@ cd arduino-claw-machine
 * [ ] Complete pre-power-on safety checks (AC insulation, `~8 V` battery → DC jack, `12 V` solenoid SMPS, relay `H/L` jumper) and verify `IBT-4` / calibrate `Z_DOWN_TIME` & `Z_UP_TIME` (`TST-MOT-03`)
 * [ ] Run solenoid repeated-operation & thermal test (`TST-SOL-03`) and calibrate `TCRT5000` thresholds
 * [ ] Execute physical bench and integration tests ([tests/integration-test.md](tests/integration-test.md))
-* [ ] Add physical wiring diagrams and assembly photos ([OPEN_ISSUES.md](OPEN_ISSUES.md))
+* [ ] Add final assembled machine photos ([OPEN_ISSUES.md](OPEN_ISSUES.md))
 
 </details>
 
@@ -635,6 +635,6 @@ cd arduino-claw-machine
 * [ ] 통전 전 안전 점검(AC 절연, `~8 V` 배터리→DC잭 확인, 솔레노이드 SMPS `12 V` 실측, 릴레이 `H/L` 점퍼 일치) 및 `IBT-4` / `Z_DOWN_TIME`·`Z_UP_TIME` 실험 교정 (`TST-MOT-03`)
 * [ ] 솔레노이드 반복 작동·발열 실험 (`TST-SOL-03`) 및 `TCRT5000` 감도·극성 교정
 * [ ] 조립 완료 후 실물 벤치 및 통합 테스트 수행 ([tests/integration-test.md](tests/integration-test.md))
-* [ ] 실물 배선도·조립 사진 추가 ([OPEN_ISSUES.md](OPEN_ISSUES.md))
+* [ ] 최종 완제품 조립 사진 추가 ([OPEN_ISSUES.md](OPEN_ISSUES.md))
 
 </details>
