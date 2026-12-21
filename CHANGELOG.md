@@ -5,6 +5,13 @@ Exact dates are stated only where verified; historical stages use approximate pe
 
 ---
 
+## [Unreleased] – 2026-12-21 (Main Frame & Gantry Structural Assembly Progress)
+- Archived main aluminum frame & X/Y gantry structural assembly photo as `hardware/photos/frame_gantry_assembly_2026-12-21.jpg` and updated `hardware/README.md`, `docs/references/source-inventory.md`, `docs/development-history/timeline.md` (Phase 12), `OPEN_ISSUES.md`, and `README.md`:
+  - **Assembled:** `NFSL6-3030` main frame & corner brackets (`HBLFSN6`), `KSRM45-400` linear rails ×3, `01–09` machined aluminum parts (`01 PBT台`, `02 板1` bridge, `04 板2` carriage, `05`/`07` motor mounts, `06` + `116` bearing holder, `08 床板` with `φ80/70/60` holes & 5/4/3 PCD bolts, and `09 操作盤` panel).
+  - **Pending:** X/Y drivetrain (`PBT10` ×4, shafts, pulleys, `XL` timing belts, spur gears), 3× `540K300` motors, Z-axis drum/wire/solenoid/3D-printed claw (`10–13`), and electrical/UI/sensor integration.
+- Added on-site mechanical-electrical integration check items in `docs/mechanical/fabrication-notes.md` and `OPEN_ISSUES.md`: manual rail parallelism/Y-end clearance, physical separation between balls dropping through `08 床板` and the MDF control board, PCD bolt vs claw/`TCRT5000` (`1–25 mm`) clearance, and `09 操作盤` rear `NFSL6-3030` clearance (~30–35 mm mini-breadboard overhang on `1602 LCD + HW-61`), aluminum-plate insulation (LCD front 16-pin / joystick 5-pin), and vibration retention.
+- Synchronized Obsidian vault project notes (`G:\내 드라이브\Obsidian_Vault\20_学業\04_설계_재료_관리\기계설계제작_인형뽑기\*.md`) and archived the assembly photo in `assets/`.
+
 ## [Unreleased] – 2026-12-17 (Non-Blocking Super Mario-Style Buzzer Melodies `DR-014`)
 - Replaced single tones on `GAME START`, `SENSOR_1/2/3`, and `GAME OVER` in `firmware/current/claw_machine.ino` with a `millis()`-based non-blocking melody sequencer (`updateBuzzer()`, `startMelody()`, `stopMelody()`) on `BUZZER_PIN = A2` with `duration * 1.1` (`duration * 11 / 10`) inter-note spacing:
   - `GAME START`: Mario Overworld Intro (`E5-E5-休-E5-休-C5-E5-G5`, NES tempo `~1.65 s`)

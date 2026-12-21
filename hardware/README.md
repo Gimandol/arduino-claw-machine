@@ -12,3 +12,4 @@ Place physical engineering artifacts in the appropriate subdirectories as the bu
   - `driver_IBT4_relay_closeup_2026-12-16.jpg` – Close-up of `IBT-4` Z-axis MOSFET driver (`100uF 63V` cap, `470` inductor, 4-pin header) and red 1-ch relay (`H/L` jumper)
   - `lcd_1602_HW61_breadboard_2026-12-16.jpg` – `1602 LCD` + `HW-61` (`PCF8574T`) I2C backpack aligned 1:1 on mini breadboard (`LED` jumper installed, `A0–A2` open → `0x27`)
   - `joystick_module_spacers_2026-12-16.jpg` – 5-pin analog joystick (`GND/+5V/VRX/VRY/SW`) with 4 nylon mounting spacers
+  - `frame_gantry_assembly_2026-12-21.jpg` – Main aluminum frame (`NFSL6-3030`) & gantry structural assembly (`01–09` machined parts, `KSRM45-400` linear rails ×3, `116` bearing holder, `08 床板` 3-hole scoring board with 5/4/3 PCD bolts, and `09 操作盤` control panel; drivetrain, 3× `540K300` motors, Z-drum/claw, and electronics pending)

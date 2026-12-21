@@ -16,7 +16,7 @@ This file tracks all technical parameters, physical verifications, and missing s
 - [ ] Target ball diameter, mass, surface finish, and color (must clear `φ60.00 mm` minimum hole)
 - [x] Scoring-hole diameters (`φ80.00 / φ70.00 / φ60.00 mm` on `08 床板`; exact ball-passage clearance & point mapping pending ball selection)
 - [x] Physical mechanical end-stop policy (`DR-010`: no separate mechanical end-stoppers on X/Y; fixed-time Z-axis `700 ms` `TEMPORARY`)
-- [ ] Actual mounting positions/brackets for Arduino Uno R3, L298N ×2, relay, external power supplies, and buzzer (panel cutouts on `09 操作盤` confirmed: joystick `20×26`, buttons `2×φ13`, LCD `72×25`)
+- [ ] Actual mounting positions/brackets for Arduino Uno R3, `IBT-4 ×3`, relay, external power supplies, and buzzer (panel cutouts on `09 操作盤` confirmed: joystick `20×26`, buttons `2×φ13`, LCD `72×25`; verify physical separation/isolation between balls dropping through `08 床板` and the MDF control board, plus `09 操作盤` rear `NFSL6-3030` clearance, vibration retention, and aluminum-plate insulation for the `1602 LCD + HW-61` mini-breadboard jig and joystick 5-pin header)
 
 ## 2. Electrical / 전기·회로 / 電気・回路
 - [ ] `[PENDING]` Actual DC geared motor (`112 ギアードモーター 540` ×3; CAD internal model `540k300_2.step` = Tamiya `540K300`, `7.2 V`, `54–55 rpm`, `1.2 A` no-load) rated voltage, exact physical model number, and datasheet
@@ -48,5 +48,5 @@ This file tracks all technical parameters, physical verifications, and missing s
 
 ## 4. Remaining Physical Documentation & Test Records / 잔여 실물 기록 / 残存実機記録
 All needed historical design documents, material/fastener specs, Wokwi files, SolidWorks STEP CAD, and control-board internal wiring photos have been archived (`docs/archive/`, `docs/references/source-inventory.md`, `hardware/`). Only post-assembly records remain:
-- [ ] Final full-machine assembled photos (`hardware/photos/`; control board wiring & received-part photos already archived)
+- [ ] Final full-machine assembled photos (`hardware/photos/`; `2026-12-21` structural frame/gantry assembly photo archived, while final full-machine photos with drivetrain, claw, and wired electronics remain pending)
 - [ ] Physical bench & integration test records (`tests/*.md` are currently `Not tested`)

@@ -19,5 +19,5 @@ This inventory records every known project file—whether recovered, generated d
 | `docs/references/material-specs/shiryo*.jpg` (資料2·3·4·7·8) | Image | Doshisha University Course | Oct 2026 | Original | Reference | Present |
 | `simulation/wokwi-current/sketch.ino` & `diagram.json` | `.ino` / JSON | Wokwi `480946866927629313` | Late 2026 | Original (Recovered) | Current | Present |
 | `hardware/mechanical-drawings/Crane_Game.STEP.zip` | STEP CAD | Team SolidWorks 2026 | 2026-12-09 | Original | Current | Present |
-| `hardware/photos/*.jpg` (received parts + `2026-12-16` control board) | Images | Team Physical Build | 2026-12-09 ~ 12-16 | Original | Current | Present |
+| `hardware/photos/*.jpg` (received parts + `2026-12-16` control board + `2026-12-21` frame/gantry assembly) | Images | Team Physical Build | 2026-12-09 ~ 12-21 | Original | Current | Present |
 | Final full-machine assembled photos & `tests/*.md` records | Images / Markdown | Team Physical Build | TBD | Original | Current | **Pending (post-assembly)** |

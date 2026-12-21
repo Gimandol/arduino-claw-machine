@@ -192,7 +192,7 @@ cd arduino-claw-machine
 
 ## 🗺️ 設計状況・安全上の注意・今後の展望
 
-### 設計確定状態（2026-12-16 時点）
+### 設計確定状態（2026-12-21 時点）
 | ステータス | 項目 | 詳細 |
 | :--- | :--- | :--- |
 | **CONFIRMED** | 機構寸法・フレーム・駆動系 | 外形 `565×627×822.5 mm`（`NFSL6-3030`）、`KSRM45-400`、`XL`ベルト/プーリー、`φ80/70/60`得点穴 |
@@ -203,6 +203,7 @@ cd arduino-claw-machine
 | **CONFIRMED** | 受領部品仕様（ソレノイド・LCD I2C） | タカハ機工 `CBS12400320`（`32 Ω` / `12 V`・`0.375 A`・100%連続通電対応、要外部ダイオード）および `HW-61` `PCF8574T`（`0x27` 初期値）を受領・確認 |
 | **TEMPORARY** | Z軸 `700 ms` 仮設定値 | 現行コードの `700 ms` は未校正の仮値であり確定仕様ではない |
 | **CONFIRMED** | 制御ボード内部配線完了（`2026-12-16`） | MDFボード上に `15 A / 30 mA` 漏電遮断器、デュアルSMPS、`Screw Shield 1.0`、`IBT-4 ×3`（`DR-013`）、リレー、ブザー、レバー式端子台ソケットを配線完了（[hardware/photos/](hardware/photos/)） |
+| **CONFIRMED** | メインフレーム・ガントリー骨格組立（`2026-12-21`） | `NFSL6-3030` フレーム、`KSRM45-400` ×3、`01–09`（`08 床板`・`09 操作盤` 含む）、`116 ベアリングホルダー` を組立完了（[frame_gantry_assembly_2026-12-21.jpg](hardware/photos/frame_gantry_assembly_2026-12-21.jpg)；駆動系・モータ・爪・電装は未装着） |
 | **PENDING** | `540K300` モータ・`IBT-4`・電源実機確認 | `IBT-4` `HIGH` 100%駆動確認、`5 V / 5 A` SMPS電圧調整、ソレノイドSMPS `12 V` 実測、`~8 V`電池接続確認、リレー `H/L` ジャンパ整合、AC端子絶縁を次回実施 |
 | **PENDING** | 実機Z軸下降・上昇時間 | 部品受領後の動作実験（`TST-MOT-03`）で最終決定 |
 | **PENDING** | ソレノイド反復動作・把持力・発熱 | `12 V` 実機把持力（`~1.80 N @ 10 mm`）およびゲーム周期での発熱を実験（`TST-SOL-03`）で検証 |
@@ -215,7 +216,7 @@ cd arduino-claw-machine
 * **シミュレーションと実機検証の区分:** Wokwi・MuJoCo はロジックと運動学の検証であり、`tests/` の全実機テストは部品受領・組立まで `Not tested` です（詳細: [docs/electronics/safety-checklist.md](docs/electronics/safety-checklist.md) / [OPEN_ISSUES.md](OPEN_ISSUES.md)）。
 
 ### 今後の計画
-* [x] SolidWorks STEP CADアーカイブ（`hardware/mechanical-drawings/Crane_Game.STEP.zip`、`2026-12-09`）、アルミ部品 `01–09` 機械加工（`2026-12-11`）、および制御ボード内部配線（`2026-12-16`、`hardware/photos/`）完了
+* [x] SolidWorks STEP CADアーカイブ（`hardware/mechanical-drawings/Crane_Game.STEP.zip`、`2026-12-09`）、アルミ部品 `01–09` 機械加工（`2026-12-11`）、制御ボード内部配線（`2026-12-16`）、およびメインフレーム・ガントリー骨格組立（`2026-12-21`、`hardware/photos/`）完了
 * [ ] 通電前安全確認（AC端子絶縁、`~8 V` 電池→DCジャック確認、ソレノイドSMPS `12 V` 実測、リレー `H/L` 整合）および `IBT-4` / `Z_DOWN_TIME`・`Z_UP_TIME` 実験校正（`TST-MOT-03`）
 * [ ] ソレノイド反復動作・発熱試験（`TST-SOL-03`）および `TCRT5000` 感度・極性校正
 * [ ] 組立後の実機ベンチテスト・統合テスト実施（[tests/integration-test.md](tests/integration-test.md)）
@@ -400,7 +401,7 @@ cd arduino-claw-machine
 
 ## 🗺️ Design Status, Safety Notes & Roadmap
 
-### Design Status Classification (2026-12-16)
+### Design Status Classification (2026-12-21)
 | Status | Item | Details |
 | :--- | :--- | :--- |
 | **CONFIRMED** | Mechanical frame & drive specs | Overall `565×627×822.5 mm` (`NFSL6-3030`), `KSRM45-400` rails, `XL` belts/pulleys, `φ80/70/60` scoring holes |
@@ -411,6 +412,7 @@ cd arduino-claw-machine
 | **CONFIRMED** | Received part specs (Solenoid & LCD I2C) | Received Takaha Kiko `CBS12400320` (`32 Ω`, `12 V / 0.375 A` 100% continuous duty, external flyback diode required) and `HW-61` `PCF8574T` (`0x27` default) |
 | **TEMPORARY** | `700 ms` Z-axis values | Uncalibrated placeholder, not a finalized specification |
 | **CONFIRMED** | Control board internal wiring (`2026-12-16`) | Internal MDF board wiring completed: `15 A / 30 mA` ELCB, dual SMPS, `Screw Shield 1.0`, `IBT-4 ×3` (`DR-013`), relay, buzzer, and lever-type terminal sockets ([hardware/photos/](hardware/photos/)) |
+| **CONFIRMED** | Main frame & gantry structural assembly (`2026-12-21`) | Assembled `NFSL6-3030` frame, `KSRM45-400` rails ×3, `01–09` machined parts (incl. `08 床板` & `09 操作盤`), and `116` bearing holder ([frame_gantry_assembly_2026-12-21.jpg](hardware/photos/frame_gantry_assembly_2026-12-21.jpg); drivetrain, motors, claw & electronics pending) |
 | **PENDING** | `540K300` motor, `IBT-4` & PSU verification | Pre-power-on checks pending: `IBT-4` `HIGH` 100% duty test, `5 V / 5 A` SMPS trim, solenoid SMPS `12 V` measurement, `~8 V` battery → DC jack check, relay `H/L` alignment, and AC terminal insulation |
 | **PENDING** | Experimental Z-axis timings | Determine final values via `TST-MOT-03` after receiving physical parts |
 | **PENDING** | Solenoid grip force, reliability & heating | Verify 12 V claw grip force (`~1.80 N @ 10 mm`) and gameplay duty thermal behavior via `TST-SOL-03` |
@@ -423,7 +425,7 @@ cd arduino-claw-machine
 * **Simulation vs. physical hardware:** Wokwi and MuJoCo verify logic/kinematics only; all physical tests in `tests/` remain `Not tested` until parts arrival and assembly (see [docs/electronics/safety-checklist.md](docs/electronics/safety-checklist.md) and [OPEN_ISSUES.md](OPEN_ISSUES.md)).
 
 ### Roadmap
-* [x] Archive SolidWorks STEP CAD (`hardware/mechanical-drawings/Crane_Game.STEP.zip`, `2026-12-09`), complete `01–09` aluminum machining (`2026-12-11`), and finish MDF control board internal wiring (`2026-12-16`, `hardware/photos/`)
+* [x] Archive SolidWorks STEP CAD (`hardware/mechanical-drawings/Crane_Game.STEP.zip`, `2026-12-09`), complete `01–09` aluminum machining (`2026-12-11`), finish MDF control board internal wiring (`2026-12-16`), and complete main frame/gantry structural assembly (`2026-12-21`, `hardware/photos/`)
 * [ ] Complete pre-power-on safety checks (AC insulation, `~8 V` battery → DC jack, `12 V` solenoid SMPS, relay `H/L` jumper) and verify `IBT-4` / calibrate `Z_DOWN_TIME` & `Z_UP_TIME` (`TST-MOT-03`)
 * [ ] Run solenoid repeated-operation & thermal test (`TST-SOL-03`) and calibrate `TCRT5000` thresholds
 * [ ] Execute physical bench and integration tests ([tests/integration-test.md](tests/integration-test.md))
@@ -608,7 +610,7 @@ cd arduino-claw-machine
 
 ## 🗺️ 설계 현황·안전 주의사항 및 향후 계획
 
-### 설계 확정 상태 (2026-12-16 기준)
+### 설계 확정 상태 (2026-12-21 기준)
 | 상태 | 항목 | 세부 내용 |
 | :--- | :--- | :--- |
 | **CONFIRMED** | 기구 치수·프레임·구동계 | 외곽 `565×627×822.5 mm` (`NFSL6-3030`), `KSRM45-400`, `XL` 벨트·풀리, `φ80/70/60` 득점 홀 |
@@ -619,6 +621,7 @@ cd arduino-claw-machine
 | **CONFIRMED** | 수령 부품 사양 (솔레노이드·LCD I2C) | 타카하 기공 `CBS12400320` (`32 Ω` / `12 V`·`0.375 A`·100% 연속 통전 대응, 외부 다이오드 필수) 및 `HW-61` `PCF8574T` (`0x27` 기본 주소) 실물 수령·확인 |
 | **TEMPORARY** | 기존 Z축 `700 ms` 설정값 | 미교정 임시값이며 확정 사양이 아님 |
 | **CONFIRMED** | 제어 보드 내부 배선 완료 (`2026-12-16`) | MDF 보드 내 `15 A / 30 mA` 누전차단기, 듀얼 SMPS, `Screw Shield 1.0`, `IBT-4 ×3`(`DR-013`), 릴레이, 부저, 레버식 단자대 소켓 배선 완료 ([hardware/photos/](hardware/photos/)) |
+| **CONFIRMED** | 메인 프레임·갠트리 골격 조립 (`2026-12-21`) | `NFSL6-3030` 프레임, `KSRM45-400` 레일 ×3, `01–09` 가공품(`08 床板`·`09 操作盤` 포함), `116 ベアリングホルダー` 조립 완료 ([frame_gantry_assembly_2026-12-21.jpg](hardware/photos/frame_gantry_assembly_2026-12-21.jpg); 구동계·모터·클로·전장부 미장착) |
 | **PENDING** | `540K300` 모터·`IBT-4`·전원 실기 확인 | `IBT-4` `HIGH` 100% 구동 테스트, `5 V / 5 A` SMPS 조정, 솔레노이드 SMPS `12 V` 실측, `~8 V` 배터리→DC잭 확인, 릴레이 `H/L` 점퍼 일치, AC 단자 절연 차회 진행 예정 |
 | **PENDING** | 실제 Z축 하강·상승 시간 | 부품 수령 후 작동 실험(`TST-MOT-03`)으로 최종 결정 |
 | **PENDING** | 솔레노이드 파지력·반복 신뢰성·발열 | `12 V` 실기 파지력(`~1.80 N @ 10 mm`) 및 게임 주기 발열을 반복 실험(`TST-SOL-03`)으로 검증 |
@@ -631,7 +634,7 @@ cd arduino-claw-machine
 * **시뮬레이션 vs. 실물 검증 구분:** Wokwi·MuJoCo는 로직/기구학 검증용이며, `tests/`의 모든 실물 테스트는 부품 수령 및 조립 전까지 `Not tested` 상태입니다(상세: [docs/electronics/safety-checklist.md](docs/electronics/safety-checklist.md) / [OPEN_ISSUES.md](OPEN_ISSUES.md)).
 
 ### 향후 계획
-* [x] SolidWorks STEP CAD 아카이브(`hardware/mechanical-drawings/Crane_Game.STEP.zip`, `2026-12-09`), 알루미늄 부품 `01–09` 기계가공(`2026-12-11`), 및 제어 보드 내부 배선(`2026-12-16`, `hardware/photos/`) 완료
+* [x] SolidWorks STEP CAD 아카이브(`hardware/mechanical-drawings/Crane_Game.STEP.zip`, `2026-12-09`), 알루미늄 부품 `01–09` 기계가공(`2026-12-11`), 제어 보드 내부 배선(`2026-12-16`), 및 메인 프레임·갠트리 골격 조립(`2026-12-21`, `hardware/photos/`) 완료
 * [ ] 통전 전 안전 점검(AC 절연, `~8 V` 배터리→DC잭 확인, 솔레노이드 SMPS `12 V` 실측, 릴레이 `H/L` 점퍼 일치) 및 `IBT-4` / `Z_DOWN_TIME`·`Z_UP_TIME` 실험 교정 (`TST-MOT-03`)
 * [ ] 솔레노이드 반복 작동·발열 실험 (`TST-SOL-03`) 및 `TCRT5000` 감도·극성 교정
 * [ ] 조립 완료 후 실물 벤치 및 통합 테스트 수행 ([tests/integration-test.md](tests/integration-test.md))
