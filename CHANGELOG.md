@@ -5,6 +5,15 @@ Exact dates are stated only where verified; historical stages use approximate pe
 
 ---
 
+## [Unreleased] – 2026-12-23 (Arduino Uno R3 Firmware Compile CI)
+- Added GitHub Actions workflow `.github/workflows/firmware-ci.yml` using `arduino-cli` (`arduino:avr:uno`, `LiquidCrystal I2C`) to automatically compile-verify all 5 active single-Arduino Uno R3 sketches on `push` / `pull_request` (when `firmware/**` or the workflow changes) and via manual `workflow_dispatch`:
+  - `firmware/current/claw_machine.ino`
+  - `firmware/prototypes/bench_test/bench_test.ino`
+  - `firmware/prototypes/lcd-test/lcd_i2c_test.ino`
+  - `firmware/prototypes/sensor-test/tcrt5000_test.ino`
+  - `firmware/prototypes/actuator-test/actuator_bench_test.ino`
+- Added the `Firmware CI` status badge to `README.md`.
+
 ## [Unreleased] – 2026-12-21 (Main Frame & Gantry Structural Assembly Progress)
 - Archived main aluminum frame & X/Y gantry structural assembly photo as `hardware/photos/frame_gantry_assembly_2026-12-21.jpg` and updated `hardware/README.md`, `docs/references/source-inventory.md`, `docs/development-history/timeline.md` (Phase 12), `OPEN_ISSUES.md`, and `README.md`:
   - **Assembled:** `NFSL6-3030` main frame & corner brackets (`HBLFSN6`), `KSRM45-400` linear rails ×3, `01–09` machined aluminum parts (`01 PBT台`, `02 板1` bridge, `04 板2` carriage, `05`/`07` motor mounts, `06` + `116` bearing holder, `08 床板` with `φ80/70/60` holes & 5/4/3 PCD bolts, and `09 操作盤` panel).

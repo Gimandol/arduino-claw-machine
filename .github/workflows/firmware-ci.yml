@@ -1,0 +1,65 @@
+name: Firmware CI
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'firmware/**'
+      - '.github/workflows/firmware-ci.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'firmware/**'
+      - '.github/workflows/firmware-ci.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: firmware-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  compile-uno-r3:
+    name: Compile Arduino Uno R3 Sketches
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install arduino-cli
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/arduino/arduino-cli/master/install.sh | sudo BINDIR=/usr/local/bin sh
+          arduino-cli version
+
+      - name: Install Arduino AVR core & LiquidCrystal I2C
+        run: |
+          arduino-cli core update-index
+          arduino-cli core install arduino:avr
+          arduino-cli lib install "LiquidCrystal I2C"
+
+      - name: Compile active Uno R3 sketches
+        run: |
+          set -euo pipefail
+          FQBN="arduino:avr:uno"
+          SKETCHES=(
+            "firmware/current/claw_machine.ino"
+            "firmware/prototypes/bench_test/bench_test.ino"
+            "firmware/prototypes/lcd-test/lcd_i2c_test.ino"
+            "firmware/prototypes/sensor-test/tcrt5000_test.ino"
+            "firmware/prototypes/actuator-test/actuator_bench_test.ino"
+          )
+
+          for sketch in "${SKETCHES[@]}"; do
+            stem="$(basename "$sketch" .ino)"
+            stage="/tmp/sketch-build/${stem}"
+            rm -rf "$stage"
+            mkdir -p "$stage"
+            cp "$sketch" "${stage}/${stem}.ino"
+
+            echo "::group::Compiling ${sketch} (${FQBN})"
+            arduino-cli compile --fqbn "$FQBN" --warnings default "$stage"
+            echo "::endgroup::"
+          done

@@ -1,6 +1,7 @@
 # 🚀 Doshisha University – Arduino Claw Machine Project
 
 ![Status](https://img.shields.io/badge/Status-In%20Progress%20(Fabrication)-blue)
+[![Firmware CI](https://github.com/Gimandol/arduino-claw-machine/actions/workflows/firmware-ci.yml/badge.svg)](https://github.com/Gimandol/arduino-claw-machine/actions/workflows/firmware-ci.yml)
 ![Controller](https://img.shields.io/badge/Controller-Arduino%20Uno%20R3-00979D)
 ![Simulation](https://img.shields.io/badge/Simulation-Wokwi%20%7C%20MuJoCo%203D-orange)
 ![Role](https://img.shields.io/badge/My%20Role-Control%20%26%20Embedded%20Lead%20(4--Member%20Team)-green)
